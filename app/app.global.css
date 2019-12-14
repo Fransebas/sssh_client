@@ -1,0 +1,22 @@
+/*
+ * @NOTE: Prepend a `~` to css file paths that are in your node_modules
+ *        See https://github.com/webpack-contrib/sass-loader#imports
+ @import '~@fortawesome/fontawesome-free/css/all.css';
+ */
+
+body {
+  color: white;
+  background-color: black;
+  font-family: Arial, Helvetica, Helvetica Neue, serif;
+  margin: 0;
+}
+
+html,
+body {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  height: 100%;
+  width: 100%;
+}

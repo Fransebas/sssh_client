@@ -1,0 +1,116 @@
+import React, { Component } from 'react';
+import { connect } from 'react-redux';
+import { Text } from '../GUI/Text';
+import globalVariables from '../../Services/GlobalVariables';
+import { Input } from '../GUI/Input';
+import CloudDownload from '@material-ui/core/SvgIcon/SvgIcon';
+import { Theme } from '../../Themes/Themes';
+import IconButton from '@material-ui/core/IconButton';
+import { CIconButton } from '../GUI/IconButton';
+import { Subtitle } from '../GUI/Subtitle';
+import { CopyToClipboard } from 'react-copy-to-clipboard';
+
+const divStyle = {
+  //height: "25px",
+  overflowX: 'scroll',
+  display: 'flex',
+  justifyContent: 'space-between',
+  alignItems: 'center'
+  // height : "30px"
+};
+
+export class Variable extends Component {
+
+  constructor(props) {
+    super(props);
+    this.state = {
+      isEditing: false
+    };
+  }
+
+  onEditClick() {
+    const { isEditing } = this.state;
+    this.setState({ isEditing: !isEditing });
+  }
+
+  onCheckClick(){
+    const { dispatch } = this.props;
+    dispatch(globalVariables.actions.setVar())
+  }
+
+  render(): React.ReactElement<any, string | React.JSXElementConstructor<any>> | string | number | {} | React.ReactNodeArray | React.ReactPortal | boolean | null | undefined {
+    const { name, value } = this.props;
+    const { isEditing } = this.state;
+
+
+    return (
+      <div style={divStyle}>
+        {!isEditing ?
+          <>
+            {/* Nomral view */}
+            <div className="item">
+              <Subtitle> {name}={value} </Subtitle>
+            </div>
+            <div className="item">
+              <CIconButton type="edit" onClick={() => this.onEditClick()}> </CIconButton>
+              <CopyToClipboard text={value}>
+                <CIconButton type="copy"> </CIconButton>
+              </CopyToClipboard>
+            </div>
+          </>
+          :
+          <>
+            {/* Editing view */}
+            <div className="item">
+              <Input name={name} value={value} type="text" sep="="> {name} </Input>
+            </div>
+            <div className="item">
+              <CIconButton type="clear" onClick={() => this.onEditClick()}> </CIconButton>
+              <CIconButton type="check" onClick={() => this.onEditClick()}> </CIconButton>
+            </div>
+          </>
+        }
+      </div>
+    );
+  }
+}
+
+export class GlobalVariables extends Component {
+
+  constructor(props) {
+    super(props);
+  }
+
+  componentDidMount(): void {
+    const { dispatch } = this.props;
+    dispatch(globalVariables.actions.getGlobalVars());
+  }
+
+  render() {
+    const { globalVars } = this.props;
+
+    var vars = [];
+    for (let i = 0; i < globalVars.length; i++) {
+      var vvar = globalVars[i];
+      vars.push(
+        <Variable name={vvar.Name} value={vvar.Value}> </Variable>
+      );
+    }
+
+    return (
+      <>
+        {vars}
+      </>
+    );
+  }
+
+}
+
+
+function mapStateToProps(state) {
+  return {
+    ...state.globalVariables
+  };
+}
+
+export default connect(mapStateToProps)(GlobalVariables);

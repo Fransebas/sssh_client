@@ -1,0 +1,4 @@
+.hoverable:hover {
+  background-color: #646464;
+  cursor: pointer;
+}
