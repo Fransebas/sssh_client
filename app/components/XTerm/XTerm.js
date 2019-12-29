@@ -44,7 +44,7 @@ class XTerm extends React.Component {
     }
     this.xterm = new Terminal(this.props.options);
     this.xterm.on('resize', (e) => {
-      //console.log("resize event", e)
+      this.onResize()
     });
     Terminal.applyAddon(fit);
 
@@ -64,6 +64,7 @@ class XTerm extends React.Component {
     if (this.props.value) {
       this.xterm.write(this.props.value);
     }
+    this.onResize()
   }
 
   componentWillUnmount() {
@@ -135,31 +136,16 @@ class XTerm extends React.Component {
 
   onResize() {
     // Send a socket message here of a resize
-    this.xterm && sshClient.sendInChannel('terminal.resize', JSON.stringify({
-      X: 100,
-      Y: 100,
-      Cols: this.xterm.cols,
-      Rows: this.xterm.rows
-    }));
-    this.xterm && console.log('cols and rows ' + this.xterm.cols + ' ' + this.xterm.rows);
-    this.xterm && this.xterm.fit();
-  }
-
-  resize(cols, rows) {
-    // Send a socket message here of a resize
-    sshClient.sendInChannel('terminal.resize', JSON.stringify({
-      X: 100,
-      Y: 100,
-      Cols: Math.round(cols),
-      Rows: Math.round(rows)
-    }));
-    // .Emit('terminal.resize', JSON.stringify({
-    //   X: 100,
-    //   Y: 100,
-    //   Cols: Math.round(cols),
-    //   Rows: Math.round(rows)
-    // }));
-    this.xterm && this.xterm.resize(Math.round(cols), Math.round(rows));
+    if (this.xterm) {
+      this.xterm && sshClient.sendRequest('terminal.resize', JSON.stringify({
+        X: this.container.clientWidth,
+        Y: this.container.clientHeight,
+        Cols: this.xterm.cols,
+        Rows: this.xterm.rows
+      }));
+      this.xterm.fit();
+      this.xterm.resize(Math.round(this.xterm.cols), Math.round(this.xterm.rows));
+    }
   }
 
   setOption(key, value) {

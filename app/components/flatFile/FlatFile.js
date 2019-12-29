@@ -3,6 +3,7 @@ import { connect } from 'react-redux';
 import Files from '../../Services/SFTP';
 import Icon from '@material-ui/core/Icon';
 import './FlatFile.css';
+
 import { Theme } from '../../Themes/Themes';
 import FileCopy from '@material-ui/icons/FileCopy';
 import CloudDownload from '@material-ui/icons/CloudDownload';
@@ -12,6 +13,7 @@ import IconButton from '@material-ui/core/IconButton/IconButton';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import { SelectableItem } from '../GUI/SelectableItem';
 import { Text } from '../GUI/Text';
+import { CIconButton } from '../GUI/IconButton';
 
 
 const childStyle = {
@@ -40,34 +42,36 @@ class FlatFile extends Component {
           style={{ ...textStyle, ...divStyle }}
           onDoubleClick={() => this.fileSelected()}>*/}
 
-          <SelectableItem onClick={() => this.fileSelected()}>
+        <SelectableItem onClick={() => this.fileSelected()}>
 
 
-            <React.Fragment>
-              <span>{file.isDirectory ? <Icon> folder </Icon> : null} </span>
-              <Text> {file.name} </Text>
-            </React.Fragment>
+          <React.Fragment>
+            <span>{file.isDirectory ? <Icon> folder </Icon> : null} </span>
+            <Text> {file.name} </Text>
+          </React.Fragment>
 
 
-            <React.Fragment>
+          <React.Fragment>
 
-              <IconButton aria-label="input" size="small" onClick={(e) => {
-                e.stopPropagation();
+            <CIconButton type="download" onClick={() => {
+              onDownload && onDownload(file.absolutePath);
+            }}>
+
+            </CIconButton>
+
+            <CopyToClipboard text={file.absolutePath}>
+
+              <CIconButton type="copy" onClick={() => {
                 onDownload && onDownload(file.absolutePath);
               }}>
-                <CloudDownload htmlColor={Theme.plugin.color} fontSize="small"/>
-              </IconButton>
-              <CopyToClipboard text={file.absolutePath}>
-                <IconButton aria-label="input" size="small" onClick={(e) => {
-                  e.stopPropagation();
-                }}>
-                  <FileCopy htmlColor={Theme.plugin.color} fontSize="small"/>
-                </IconButton>
-              </CopyToClipboard>
 
-            </React.Fragment>
+              </CIconButton>
 
-          </SelectableItem>
+            </CopyToClipboard>
+
+          </React.Fragment>
+
+        </SelectableItem>
 
 
         <div style={childStyle}>

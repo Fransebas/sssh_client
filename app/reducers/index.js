@@ -11,6 +11,7 @@ import terminal from "../Services/Terminal"
 import recentCommands from '../Services/RecentCommands';
 import { ssh } from '../Services/SSH';
 import localStorage from '../Services/LocalStorage';
+import globalVariables from '../Services/GlobalVariables';
 
 export default function createRootReducer(history: History) {
   var reducers = {
@@ -19,6 +20,7 @@ export default function createRootReducer(history: History) {
     commandsList,
     man,
   };
+  reducers[globalVariables.name] = globalVariables.reducer;
   reducers[localStorage.name] = localStorage.reducer;
   reducers[ssh.name] = ssh.reducer;
   reducers[recentCommands.name] = recentCommands.reducer;

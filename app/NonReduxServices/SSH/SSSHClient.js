@@ -24,6 +24,7 @@ export class MultiSessionSSSHCLient  {
   constructor(){   }
 
   startClient(server : Server){
+    console.log("abc", SSHConfig.FromServer(server));
     this.ssshClient = new SSSHClient(SSHConfig.FromServer(server));
     return this.ssshClient.start();
   }
@@ -38,12 +39,14 @@ export class MultiSessionSSSHCLient  {
 
   // Send a request, trying to emulate http request
   sendRequest(tag: string, payload: string): Promise<T> {
+    if (payload == null)
+      payload = "";
     return this.ssshClient.sendRequest(tag, payload);
   }
 
- isConnected(){
+  isConnected(){
     return this.ssshClient.isConnected;
- }
+  }
 
 
   // Opens a communication channel with the server,
@@ -53,7 +56,7 @@ export class MultiSessionSSSHCLient  {
     return this.ssshClient.openChannel(tag, f);
   }
 
-
+  // Send message through channel
   sendInChannel(tag: string, data: string) {
     return this.ssshClient.sendInChannel(tag, data);
   }
@@ -81,35 +84,35 @@ export class SSSHClient {
     if (! options.host)
       options.host = "localhost";
 
-    options['authHandler'] = (methodsLeft : string[], partialSuccess : boolean, callback) => {
-      if (methodsLeft == null)
-        return 'none';
-      if (methodsLeft.includes('none')){
-        return 'none';
-      }
-      if (methodsLeft.includes('publickey')){
-        return 'publickey';
-      }
-      if (methodsLeft.includes('password')){
-        return 'password';
-      }
-
-      if (methodsLeft.includes('password')){
-        return 'password';
-      }
-
-      if (methodsLeft.includes('agent')){
-        return 'agent';
-      }
-
-      if (methodsLeft.includes('keyboard-interactive')){
-        return 'keyboard-interactive'
-      }
-
-      if (methodsLeft.includes('keyboard-interactive')){
-        return 'hostbased'
-      }
-    };
+    // options['authHandler'] = (methodsLeft : string[], partialSuccess : boolean, callback) => {
+    //   console.log("methodsLeft",methodsLeft);
+    //   if (methodsLeft == null) {
+    //     callback('none');
+    //   }
+    //   else if (methodsLeft.includes('none')){
+    //     callback('none');
+    //   }
+    //   else if (methodsLeft.includes('publickey')){
+    //     callback('publickey')
+    //   }
+    //   else if (methodsLeft.includes('password')){
+    //     callback('password')
+    //   }
+    //   else if (methodsLeft.includes('password')){
+    //     callback('password')
+    //   }
+    //   else if (methodsLeft.includes('agent')){
+    //     callback('agent')
+    //   }
+    //   else if (methodsLeft.includes('keyboard-interactive')){
+    //     callback('keyboard-interactive')
+    //   }
+    //   else if (methodsLeft.includes('keyboard-interactive')){
+    //     callback('hostbased')
+    //   } else {
+    //     callback(false)
+    //   }
+    // };
 
     console.log("options",options);
 
@@ -151,12 +154,15 @@ export class SSSHClient {
 
   // Send a request, trying to emulate http request
   sendRequest(tag: string, payload: string): Promise<T> {
+    while (!this.isConnected) {}
     return new Promise((resolve, reject) => {
       // Here we can use any type of call, they are ignored in the server
       // i.e. shell, exec, etc..
       // but I'm going to use sell because only receives one argument namely the function
       this.conn.exec(tag, (err, channel) => {
+        console.log("channel created", { err, channel });
         channel.on('data', (data) => {
+          //console.log("message  recieved", { tag, data });
           const encoder = new util.TextDecoder();
           data = encoder.decode(data);
           this.packageAssembler.addPackage(JSON.parse(data), resolve);
@@ -173,6 +179,7 @@ export class SSSHClient {
     let received = false;
     return new Promise((resolve, reject) => {
       this.conn.exec(tag, (err, channel) => {
+        console.log("chanel open", { err, channel })
         channel.on('data', (data) => {
           const encoder = new util.TextDecoder();
           data = encoder.decode(data);

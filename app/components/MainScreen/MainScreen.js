@@ -9,7 +9,7 @@ import Files from '../Files/Files';
 import XTerm from '../XTerm/XTerm';
 import { Container, Section, Bar } from 'react-simple-resizer';
 import terminal from '../../Services/Terminal';
-import { TopBar } from '../TopBar/TopVar';
+import { TopBar } from '../TopBar/TopBar';
 import AdminMenu from '../AdminMenu/AdminMenu';
 
 import CommandList from '../CommandList/CommandList'

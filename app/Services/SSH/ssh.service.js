@@ -6,6 +6,15 @@ export const sshService = {
     console.log("options",options);
     await sshClient.startClient(options);
     await sftpClient.start();
+
+    console.log("sending request");
+    try {
+      await sshClient.sendRequest("session", "1234");
+    } catch (e) {
+      console.log("e", e)
+    }
+    console.log("request sended");
+
     return true;
   }
 };

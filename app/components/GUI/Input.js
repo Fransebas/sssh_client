@@ -9,12 +9,12 @@ const divStyle = {
   padding : "10px"
 };
 
-export function Input({ name, value, type, onChange, children }) {
+export function Input({ name, value, type, onChange, children, sep = ":" }) {
 
   if (type === "textarea"){
     return (
       <div style={divStyle}>
-        <Subtitle >{children}: </Subtitle>
+        <Subtitle >{children}{sep} </Subtitle>
         <textarea value={value} onChange={(e) =>{
           var val = {};
           val[name] = e.target.value;
@@ -27,7 +27,7 @@ export function Input({ name, value, type, onChange, children }) {
 
   return (
     <div style={divStyle}>
-      <Subtitle style={inline} >{children}: </Subtitle>
+      <Subtitle style={inline} >{children}{sep} </Subtitle>
       <input style={inline} type={type} value={value} onChange={(e) =>{
         var val = {};
         val[name] = e.target.value;

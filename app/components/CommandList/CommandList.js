@@ -6,6 +6,7 @@ import { commandListActions } from  '../../Services/CommandList/CommandList.serv
 import { Command } from '../ComonComponents/Command'
 import terminal from '../../Services/Terminal'
 import { manActions } from '../../Services/Man/Man.service'
+import { FastList } from '../AbstractionLayer/List';
 
 const parentDiv = {
     width : "100%",
@@ -57,7 +58,8 @@ class CommandsList extends Component {
 
         return (
             <div id="lamacarena" style={parentDiv}>
-                {DOMCommands}
+                {/*{DOMCommands}*/}
+              <FastList elementSize={35} elements={DOMCommands}  > </FastList>
             </div>
         );
     }
