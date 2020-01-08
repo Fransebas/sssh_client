@@ -1,5 +1,6 @@
 import React from 'react';
 import {Theme} from '../../Themes/Themes';
+import type { ComponentInterface } from '../../Models/model.utils';
 
 const style = {
   color : Theme.plugin.color,
@@ -8,7 +9,7 @@ const style = {
 };
 
 
-export function Title({children}) {
+export function Title({children} : ComponentInterface) {
   return (
     <h3 style={style}>
       {children}

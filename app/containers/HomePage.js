@@ -9,6 +9,13 @@ export default class HomePage extends Component<Props> {
   props: Props;
 
   render() {
-    return <MainScreen />;
+    return (
+    	<div style={{
+		    height: '100vh',
+		    width: '100vw'
+	    }}>
+    	    <MainScreen />
+	    </div>
+    );
   }
 }

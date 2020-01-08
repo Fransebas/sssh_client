@@ -1,0 +1,88 @@
+import React, { Component, Dispatch } from 'react';
+import { connect } from 'react-redux';
+import type { DispatchableComponentInterface } from '../../Models/model.utils';
+import type { SessionModel } from '../../Models/Session';
+import ssh from '../../Services/SSH';
+import { Session } from '../Session/Session';
+import { HorizontalLayout, VerticalLayout } from '../GUI/Layouts/Layouts';
+import { CIconButton } from '../GUI/IconButton';
+import { ClickableDiv } from '../GUI/ClickableDiv';
+
+export interface SessionProps extends DispatchableComponentInterface {
+	sessions?: SessionModel[];
+}
+
+
+class SessionSelect extends React.Component<SessionProps, any> {
+
+	props: SessionProps;
+
+	componentWillMount() {
+		const { dispatch } = this.props;
+		dispatch(ssh.actions.getSessions());
+	}
+
+	onClick(id: string) {
+		const { dispatch } = this.props;
+		dispatch(ssh.actions.selectSession(id));
+	}
+
+	onNewSessionClick(){
+		const { dispatch } = this.props;
+		dispatch(ssh.actions.selectSession());
+	}
+
+	render() {
+		const { sessions } = this.props;
+		const { dispatch } = this.props;
+		//var session : SessionModel;
+
+		if (!sessions) {
+			return (
+				<p>Loading...</p>
+			);
+		}
+
+		if (sessions.length === 0) {
+			dispatch(ssh.actions.selectSession());
+		}
+
+		var sessionDOM: JSX.Element[] = [];
+		sessions.forEach((session: SessionModel) => {
+			sessionDOM.push(
+				<Session flex={1} onClick={(id: string) => this.onClick(id)} session={session}> </Session>
+			);
+		});
+		return (
+			<VerticalLayout>
+				<ClickableDiv flex={5} style={{height:"100%"}}>
+					<HorizontalLayout>
+						<CIconButton type={'back'}/>
+						back
+					</HorizontalLayout>
+				</ClickableDiv>
+				<HorizontalLayout flex={95}>
+					{sessionDOM}
+				</HorizontalLayout>
+				<ClickableDiv flex={5} style={{height:"100%"}}>
+					<HorizontalLayout>
+						New Session
+						<CIconButton onClick={() => this.onNewSessionClick()} type={'arrowright'}/>
+					</HorizontalLayout>
+				</ClickableDiv>
+			</VerticalLayout>
+		);
+	}
+}
+
+
+function mapStateToProps(state) {
+	return {
+		...state.ssh
+	};
+}
+
+export default connect(mapStateToProps)(SessionSelect);
+
+
+

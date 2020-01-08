@@ -1,6 +1,6 @@
-import {commandsListConstants} from '../Services/CommandList/CommandList.service'
+import {commandsListConstants} from './CommandList.service'
 
-const initialState = {
+export const initialState = {
     commands: []
 };
 

@@ -1,7 +1,7 @@
 import { terminalConstants } from './terminal.constants';
 
 
-const initialState = {
+export const initialState = {
   command: null,
   resize : true
 };

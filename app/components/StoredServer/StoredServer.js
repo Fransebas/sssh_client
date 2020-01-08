@@ -18,99 +18,98 @@ import ssh from '../../Services/SSH';
 import { Server } from '../../Models/Server';
 
 const divStyle = {
-  backgroundColor: Theme.plugin.backgroundColor,
-  color: Theme.plugin.color
+	backgroundColor: Theme.plugin.backgroundColor,
+	color: Theme.plugin.color
 };
 
 export class StoredServer extends Component {
 
-  constructor(props) {
-    super(props);
-    this.state = {
-      showOptions : false,
-    };
-  }
+	constructor(props) {
+		super(props);
+		this.state = {
+			showOptions : false,
+		};
+	}
 
-  returnServer() : Server {
-    const { keys } = this.props;
-    const { name, host, username, password, port,keyid } = this.props;
-    var key = keyid ? keys[keyid] : null;
-    return { name, host, username, password, key, keyid, port };
-  }
+	returnServer() : Server {
+		const { keys } = this.props;
+		const { name, host, username, password, port,keyid } = this.props;
+		var key = keyid ? keys[keyid] : null;
+		return { name, host, username, password, key, keyid, port };
+	}
 
-  onClick(){
-    const { dispatch } = this.props;
-    dispatch(ssh.actions.startConnection(this.returnServer()));
-  }
+	onClick(){
+		const { dispatch } = this.props;
+		dispatch(ssh.actions.startConnection(this.returnServer()));
+	}
 
-  onDeleteClick(e){
-    e.stopPropagation();
-    const { dispatch } = this.props;
-    dispatch(localStorage.actions.deleteServer(this.returnServer()))
-  }
+	onDeleteClick(e){
+		e.stopPropagation();
+		const { dispatch } = this.props;
+		dispatch(localStorage.actions.deleteServer(this.returnServer()))
+	}
 
-  toggleOptions(e){
-    e.stopPropagation();
-    const { showOptions } = this.state;
-    this.setState({showOptions : !showOptions})
-  }
+	toggleOptions(e){
+		e.stopPropagation();
+		const { showOptions } = this.state;
+		this.setState({showOptions : !showOptions})
+	}
 
-  render(){
-    const { showOptions } = this.state;
-    const { name, host, username, onEdit = () => {} } = this.props;
-    const options = (
-      <>
-        <IconButton onClick={(e) => {
-          e.stopPropagation();
-          this.onDeleteClick(e);
-        }}>
-          <Delete htmlColor={Theme.plugin.color} > </Delete>
-        </IconButton>
-        <IconButton onClick={(e) => {
-          e.stopPropagation();
-          onEdit(this.returnServer())
-        }}>
-          <Edit htmlColor={Theme.plugin.color}> </Edit>
-        </IconButton>
-      </>
-    );
+	render(){
+		const { showOptions } = this.state;
+		const { name, host, username, onEdit = () => {} } = this.props;
+		const options = (
+			<>
+				<IconButton onClick={(e) => {
+					e.stopPropagation();
+					this.onDeleteClick(e);
+				}}>
+					<Delete htmlColor={Theme.plugin.color} > </Delete>
+				</IconButton>
+				<IconButton onClick={(e) => {
+					e.stopPropagation();
+					onEdit(this.returnServer())
+				}}>
+					<Edit htmlColor={Theme.plugin.color}> </Edit>
+				</IconButton>
+			</>
+		);
 
-    return (
+		return (
 
 
-      <SelectableItem onClick={() => this.onClick(this.returnServer())}>
-        <div style={{
-          padding: '10px'
-        }}>
-          <Title> {name} </Title>
-          <Subtitle> Route: {host} </Subtitle>
-          <Text> User: {username} </Text>
-        </div>
+			<SelectableItem onClick={() => this.onClick(this.returnServer())}>
+				<div style={{
+					padding: '10px'
+				}}>
+					<Title> {name} </Title>
+					<Subtitle> Route: {host} </Subtitle>
+					<Text> User: {username} </Text>
+				</div>
 
-        <React.Fragment>
+				<React.Fragment>
 
-          {showOptions ? options : null}
+					{showOptions ? options : null}
 
-          <IconButton onClick={(e) => this.toggleOptions(e)}>
-            <Menu htmlColor={Theme.plugin.color}> </Menu>
-          </IconButton>
+					<IconButton onClick={(e) => this.toggleOptions(e)}>
+						<Menu htmlColor={Theme.plugin.color}> </Menu>
+					</IconButton>
 
-          <IconButton>
-            <ChevronRight htmlColor={Theme.plugin.color}> </ChevronRight>
-          </IconButton>
+					<IconButton>
+						<ChevronRight htmlColor={Theme.plugin.color}> </ChevronRight>
+					</IconButton>
 
-        </React.Fragment>
-      </SelectableItem>
-    );
-  }
+				</React.Fragment>
+			</SelectableItem>
+		);
+	}
 
 }
 
 function mapStateToProps(state) {
-  return {
-    ...state.localStorage
-  };
+	return {
+		...state.localStorage
+	};
 }
 
 export default connect(mapStateToProps)(StoredServer);
-

@@ -1,7 +1,7 @@
 import {localFileConstants} from './LocalFiles.constants';
 
 
-const initialState = {
+export const initialState = {
   path : ""
 };
 

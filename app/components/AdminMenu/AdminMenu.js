@@ -19,6 +19,7 @@ import { Server } from '../../Models/Server';
 import { getRandomStr } from '../../NonReduxServices/Random';
 import StoredKey from '../StoredKey/StoredKey';
 import { Key } from '../../Models/Key';
+import { ServerList } from './ServerList';
 
 const parentDivStyle = {
   padding: '20px'
@@ -46,27 +47,6 @@ const barStyle = {
   background: '#d0d0d0'
   // cursor: 'col-resize'
 };
-
-function ServerList({ servers, onEditClick }) {
-  var serversDom = [];
-  for (const key in servers) {
-    var server = servers[key];
-    serversDom.push(
-      <StoredServer {...server} onEdit={onEditClick}>
-
-      </StoredServer>
-    );
-  }
-
-  return (
-    <div style={{
-      overflow: 'scroll'
-    }}>
-      <Title> Servers </Title>
-      {serversDom}
-    </div>
-  );
-}
 
 function KeyList({ keys, onEditClick }) {
   var keysDom = [];
@@ -228,12 +208,12 @@ class AdminMenu extends Component {
 
 
   render() {
-    const { servers, keys } = this.props;
+    const { servers, keys, dispatch } = this.props;
     const { showServerCreation, showKeyCreation, showList, server, key } = this.state;
 
     var listShowing = null;
     if (showList === 'servers')
-      listShowing = <ServerList servers={servers} onEditClick={(s) => this.onServerEdit(s)}> </ServerList>;
+      listShowing = <ServerList servers={servers} onEditClick={(s) => this.onServerEdit(s)} dispatch={dispatch}> </ServerList>;
     if (showList === 'keys')
       listShowing = <KeyList    keys={keys}       onEditClick={(k) => this.onKeyEdit(k)}> </KeyList>;
 

@@ -1,5 +1,9 @@
 import React, { Component } from 'react';
 import { Theme } from '../../Themes/Themes';
+import { ClickableDiv } from './ClickableDiv';
+import type { SessionProps } from '../Session/Session';
+import type { ComponentInterface } from '../../Models/model.utils';
+import type { SessionModel } from '../../Models/Session';
 
 const divStyle = {
   //height: "25px",
@@ -22,36 +26,19 @@ const buttonItem = {
   flexShrink: 0
 };
 
-const commandDivHover = {
-  backgroundColor: "#646464",
-  cursor: "pointer"
-};
+interface SelectableItemProps extends ComponentInterface {
+	onDoubleClick?: (e?:any) => void;
+	onClick?: (id : string) => void;
+}
 
 
-export class SelectableItem extends Component {
-
-  constructor(props) {
-    super(props);
-    this.state = { hover: false };
-  }
-
-  mouseOver() {
-    this.setState({ hover: true });
-  }
-
-  mouseOut() {
-    this.setState({ hover: false });
-  }
+export class SelectableItem extends React.Component<SelectableItemProps, any> {
 
   render() {
-    const { children, onDoubleClick, onClick, style, styleOnHover = commandDivHover } = this.props;
-
-    var hoverStyle = this.state.hover ? { ...styleOnHover, ...divStyle } : divStyle;
+    const { children, onDoubleClick, onClick, style} = this.props;
 
     return (
-      <div style={{ ...divStyle, ...hoverStyle, ...style }}
-           onMouseOver={() => this.mouseOver()}
-           onMouseOut={() => this.mouseOut()}
+      <ClickableDiv style={{ ...divStyle, ...style }}
            onClick={onClick}
            onDoubleClick={onDoubleClick}
       >
@@ -64,7 +51,7 @@ export class SelectableItem extends Component {
           {children[1]}
         </div>
 
-      </div>
+      </ClickableDiv>
     );
   }
 }

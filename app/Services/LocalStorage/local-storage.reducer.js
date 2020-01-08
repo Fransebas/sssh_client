@@ -1,6 +1,6 @@
 import { localStorageConstants } from './local-storage.constants';
 
-const initialState = {
+export const initialState = {
   servers : {}
 };
 

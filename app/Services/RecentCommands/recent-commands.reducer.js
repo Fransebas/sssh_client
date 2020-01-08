@@ -1,7 +1,7 @@
 import { recentCommandsConstants } from './recent-commands.constants';
 
 
-const initialState = {
+export const initialState = {
   commands: []
 };
 

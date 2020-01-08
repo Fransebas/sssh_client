@@ -7,45 +7,50 @@ import webpack from 'webpack';
 import { dependencies } from '../package.json';
 
 export default {
-  externals: [...Object.keys(dependencies || {})],
+	externals: [...Object.keys(dependencies || {})],
 
-  module: {
-    rules: [
-      {
-        test: /\.jsx?$/,
-        exclude: /node_modules/,
-        use: {
-          loader: 'babel-loader',
-          options: {
-            cacheDirectory: true
-          }
-        }
-      },
-      {
-        test: /\.css$/,
-        use: ['style-loader', 'css-loader'],
-      },
-    ]
-  },
+	module: {
+		rules: [
+			{
+				test: /\.jsx?$/,
+				exclude: /node_modules/,
+				use: {
+					loader: 'babel-loader',
+					options: {
+						cacheDirectory: true
+					}
+				}
+			},
+			{
+				test: /\.(ts|tsx)$/,
+				exclude: /node_modules/,
+				loader: 'ts-loader'
+			},
+			{
+				test: /\.css$/,
+				use: ['style-loader', 'css-loader']
+			}
+		]
+	},
 
-  output: {
-    path: path.join(__dirname, '..', 'app'),
-    // https://github.com/webpack/webpack/issues/1114
-    libraryTarget: 'commonjs2'
-  },
+	output: {
+		path: path.join(__dirname, '..', 'app'),
+		// https://github.com/webpack/webpack/issues/1114
+		libraryTarget: 'commonjs2'
+	},
 
-  /**
-   * Determine the array of extensions that should be used to resolve modules.
-   */
-  resolve: {
-    extensions: ['.js', '.tsx' , '.jsx', '.json']
-  },
+	/**
+	 * Determine the array of extensions that should be used to resolve modules.
+	 */
+	resolve: {
+		extensions: ['.js', '.tsx', '.ts', '.jsx', '.json']
+	},
 
-  plugins: [
-    new webpack.EnvironmentPlugin({
-      NODE_ENV: 'production'
-    }),
+	plugins: [
+		new webpack.EnvironmentPlugin({
+			NODE_ENV: 'production'
+		}),
 
-    new webpack.NamedModulesPlugin()
-  ]
+		new webpack.NamedModulesPlugin()
+	]
 };

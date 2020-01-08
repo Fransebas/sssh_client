@@ -8,73 +8,77 @@ import { Theme } from '../../Themes/Themes';
 import { SelectableItem } from '../GUI/SelectableItem';
 import { Title } from '../GUI/Title';
 import GlobalVariables from '../GlobalVariables/GlobalVariables';
+import { CIconButton } from '../GUI/IconButton';
 
 const barStyle = {
-  background: Theme.detailsColor,
-  cursor: 'col-resize'
+	background: Theme.detailsColor,
+	cursor: 'col-resize'
 };
 
 const styleFull = {
-  height: '100%',
-  width: '100%'
+	height: '100%',
+	width: '100%'
 };
 
 export class ServerConfig extends Component {
 
-  constructor(props) {
-    super(props);
-    this.state = {
-      type : "global_variables"
-    }
-  }
+	constructor(props) {
+		super(props);
+		this.state = {
+			type: 'global_variables'
+		};
+	}
 
-  onGlobalClicks(){
+	onGlobalClicks() {
 
-  }
+	}
 
 
-  render(){
-    const {  } = this.props;
-    const { type } = this.state;
+	render() {
+		const {} = this.props;
+		const { type } = this.state;
 
-    var sectionDom = <GlobalVariables>  </GlobalVariables>;
-    if (type === "global_variables"){
-      sectionDom = <GlobalVariables>  </GlobalVariables>;
-    }
+		var sectionDom = <GlobalVariables> </GlobalVariables>;
+		if (type === 'global_variables') {
+			sectionDom = <GlobalVariables> </GlobalVariables>;
+		}
 
-    return (
-      <div >
-        <Title> Configuration  </Title>
-        <Container style={{
-          height: '100%',
-          overflow : "scroll",
-          maxHeight : "100%",
-          position : "relative"
-        }}>
-          <Section defaultSize={200}>
-            <SelectableItem onClick={() => this.onGlobalClicks()}>
-              <Subtitle> Global Variables </Subtitle>
-              <ChevronRight htmlColor={Theme.plugin.color} fontSize="small"> </ChevronRight>
-            </SelectableItem>
-          </Section>
+		return (
+			<div style={{
+				height: '100%',
+				overflow: 'hidden'
+			}}>
+				<Title> Configuration </Title>
+				<Container style={{
+					height: '80%',
+					borderStyle: 'solid',
+					borderWidth: '1px 1px 1px 1px',
+					barderColor: '#d0d0d0'
+				}}>
+					<Section defaultSize={200}>
+						<SelectableItem onClick={() => this.onGlobalClicks()}>
+							<Subtitle> Global Variables </Subtitle>
+							<CIconButton type={"arrowright"}/>
+						</SelectableItem>
+					</Section>
 
-          <Bar size={3} style={barStyle}/>
+					<Bar size={3} style={barStyle}/>
 
-          <Section>
-            {sectionDom}
-          </Section>
-        </Container>
-      </div>
-    );
-  }
+					<Section>
+						{sectionDom}
+					</Section>
+				</Container>
+			</div>
+		);
+	}
 
 }
 
 
 function mapStateToProps(state) {
-  return {
-    ...state
-  };
+	return {
+		...state
+	};
 }
 
 export default connect(mapStateToProps)(ServerConfig);

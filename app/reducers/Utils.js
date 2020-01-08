@@ -19,3 +19,4 @@ export const Constants = (type, asyncConstants = [], constants = []) => {
 }
 
 
+var GENERAL_CONSTANTS = ""

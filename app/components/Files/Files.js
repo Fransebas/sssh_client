@@ -13,7 +13,7 @@ import { ButtonModal } from '../Modal/modal-variants';
 
 const parentDiv = {
   height: '100%',
-  overflow: 'hidden',
+  overflow: 'scroll',
   backgroundColor: Theme.plugin.backgroundColor,
   color: Theme.plugin.color,
 };

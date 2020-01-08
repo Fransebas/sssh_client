@@ -91,6 +91,17 @@ server.interceptors.response.use(response => {
 export var sshClient = new MultiSessionSSSHCLient();
 export var sftpClient = new SFTPClient(sshClient);
 
+export function randomString(length) {
+	var result           = '';
+	var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+	var charactersLength = characters.length;
+	for ( var i = 0; i < length; i++ ) {
+		result += characters.charAt(Math.floor(Math.random() * charactersLength));
+	}
+	return result;
+}
+
+
 // server.interceptors.response.use(response => {
 //   console.log("response",response);
 //   // Check internal response object for errors

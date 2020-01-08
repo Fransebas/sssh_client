@@ -3,10 +3,12 @@ import {connect} from 'react-redux';
 import { Theme } from '../../Themes/Themes'
 import { commandListActions } from  '../../Services/CommandList/CommandList.service'
 
-import { Command } from '../ComonComponents/Command'
 import terminal from '../../Services/Terminal'
 import { manActions } from '../../Services/Man/Man.service'
 import { FastList } from '../AbstractionLayer/List';
+import type { CommandModel, ComponentInterface } from '../../Models/model.utils';
+import type { SessionModel } from '../../Models/Session';
+import { Command } from '../ComonComponents/Command';
 
 const parentDiv = {
     width : "100%",
@@ -16,8 +18,11 @@ const parentDiv = {
     backgroundColor:  Theme.plugin.backgroundColor,
 };
 
+interface CommandsListProps extends ComponentInterface {
+	commands: CommandModel[];
+}
 
-class CommandsList extends Component {
+class CommandsList extends React.Component<CommandsListProps, any> {
 
     constructor(props) {
         super(props);
@@ -44,7 +49,8 @@ class CommandsList extends Component {
         const {commands} = this.props;
         var DOMCommands = [];
         var i = 0;
-        commands.forEach(command => {
+        console.log("commands", commands);
+	    commands.forEach((command : CommandModel) => {
             DOMCommands.push(
                 <Command
                     key={command.Cmnd+i}
@@ -59,7 +65,7 @@ class CommandsList extends Component {
         return (
             <div id="lamacarena" style={parentDiv}>
                 {/*{DOMCommands}*/}
-              <FastList elementSize={35} elements={DOMCommands}  > </FastList>
+              <FastList elementSize={35} elements={DOMCommands} > </FastList>
             </div>
         );
     }

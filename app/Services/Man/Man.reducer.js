@@ -1,6 +1,6 @@
-import {manConstants} from '../Services/Man/Man.service';
+import {manConstants} from './Man.service';
 
-const initialState = {
+export const initialState = {
     manpage: ""
 };
 

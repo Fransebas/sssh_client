@@ -1,7 +1,7 @@
 import { filesConstants } from './SFTP.constants';
 
 
-const initialState = {
+export const initialState = {
   rootFile: "/",
   prevStack : [],
   nextStack : [],
