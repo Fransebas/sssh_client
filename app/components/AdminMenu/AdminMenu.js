@@ -1,14 +1,14 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { Title } from '../GUI/Title';
-import { SelectableItem } from '../GUI/SelectableItem';
+import { Title } from '../BuildingBlocks/GUI/Title';
+import { SelectableItem } from '../BuildingBlocks/GUI/SelectableItem';
 
 import { Container, Section, Bar } from 'react-simple-resizer';
 import Add from '@material-ui/icons/Add';
 import { Theme } from '../../Themes/Themes';
-import { Subtitle } from '../GUI/Subtitle';
+import { Subtitle } from '../BuildingBlocks/GUI/Subtitle';
 import ChevronRight from '@material-ui/icons/ChevronRight';
-import { ButtonModal } from '../Modal/modal-variants';
+import { ButtonModal } from '../BuildingBlocks/Modal/modal-variants';
 import ServerCreator from '../ServerCreator/ServerCreator';
 
 import localStorage from '../../Services/LocalStorage';

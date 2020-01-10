@@ -3,10 +3,10 @@ import { connect } from 'react-redux';
 import type { DispatchableComponentInterface } from '../../Models/model.utils';
 import type { SessionModel } from '../../Models/Session';
 import ssh from '../../Services/SSH';
-import { Session } from '../Session/Session';
-import { HorizontalLayout, VerticalLayout } from '../GUI/Layouts/Layouts';
-import { CIconButton } from '../GUI/IconButton';
-import { ClickableDiv } from '../GUI/ClickableDiv';
+import { Session } from '../BuildingBlocks/Session/Session';
+import { HorizontalLayout, VerticalLayout } from '../BuildingBlocks/GUI/Layouts/Layouts';
+import { CIconButton } from '../BuildingBlocks/GUI/IconButton';
+import { ClickableDiv } from '../BuildingBlocks/GUI/ClickableDiv';
 
 export interface SessionProps extends DispatchableComponentInterface {
 	sessions?: SessionModel[];

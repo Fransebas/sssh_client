@@ -2,13 +2,13 @@ import React, { Component } from 'react';
 import { connect } from 'react-redux';
 
 import { Container, Section, Bar } from 'react-simple-resizer';
-import { Subtitle } from '../GUI/Subtitle';
+import { Subtitle } from '../BuildingBlocks/GUI/Subtitle';
 import ChevronRight from '@material-ui/core/SvgIcon/SvgIcon';
 import { Theme } from '../../Themes/Themes';
-import { SelectableItem } from '../GUI/SelectableItem';
-import { Title } from '../GUI/Title';
+import { SelectableItem } from '../BuildingBlocks/GUI/SelectableItem';
+import { Title } from '../BuildingBlocks/GUI/Title';
 import GlobalVariables from '../GlobalVariables/GlobalVariables';
-import { CIconButton } from '../GUI/IconButton';
+import { CIconButton } from '../BuildingBlocks/GUI/IconButton';
 
 const barStyle = {
 	background: Theme.detailsColor,

@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { Title } from '../GUI/Title';
+import { Title } from '../BuildingBlocks/GUI/Title';
 import StoredServer from '../StoredServer/StoredServer';
 import StoredKey from '../StoredKey/StoredKey';
 import ssh from '../../Services/SSH';

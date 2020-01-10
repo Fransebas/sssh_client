@@ -1,13 +1,13 @@
 import React, { Component, Dispatch } from 'react';
-import type { ComponentInterface, DispatchableComponentInterface } from '../../Models/model.utils';
-import type { SessionModel } from '../../Models/Session';
+import type { ComponentInterface, DispatchableComponentInterface } from '../../../Models/model.utils';
+import type { SessionModel } from '../../../Models/Session';
 import { Title } from '../GUI/Title';
 import { Subtitle } from '../GUI/Subtitle';
 import { SelectableItem } from '../GUI/SelectableItem';
 import { ClickableDiv } from '../GUI/ClickableDiv';
 import { HorizontalLayout, VerticalLayout } from '../GUI/Layouts/Layouts';
 
-import date from '../../datePrototype'
+import date from '../../../datePrototype'
 
 interface SessionProps extends ComponentInterface {
 	session: SessionModel;

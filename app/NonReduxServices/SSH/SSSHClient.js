@@ -139,7 +139,6 @@ export class SSSHClient {
 	startSFTP(): Promise<any> {
 		return new Promise((resolve, reject) => {
 			this.conn.sftp((err, sftp) => {
-				console.log('sfto', sftp);
 				if (err) {
 					console.log('err', err);
 					resolve(null);
@@ -190,7 +189,6 @@ export class SSSHClient {
 		let received = false;
 		return new Promise((resolve, reject) => {
 			this.conn.exec(tag, (err, channel) => {
-				console.log('chanel open', { err, channel });
 				channel.on('data', (data) => {
 					const encoder = new util.TextDecoder();
 					data = encoder.decode(data);

@@ -1,5 +1,5 @@
 import StoredServer from '../StoredServer/StoredServer';
-import { Title } from '../GUI/Title';
+import { Title } from '../BuildingBlocks/GUI/Title';
 import React from 'react';
 
 export function ServerList({ servers, onEditClick, dispatch }) {

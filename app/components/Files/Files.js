@@ -5,133 +5,141 @@ import SFTP from '../../Services/SFTP';
 import Icon from '@material-ui/core/Icon';
 
 import { Theme } from '../../Themes/Themes';
-import Modal from '../Modal/Modal';
+import Modal from '../BuildingBlocks/Modal/Modal';
 
 import FileCreator from '../FileSelector/FileCreator';
-import { ButtonModal } from '../Modal/modal-variants';
+import { ButtonModal } from '../BuildingBlocks/Modal/modal-variants';
+import { textEditorActions } from '../../Services/TextEditor/textEditor.actions';
 
 
 const parentDiv = {
-  height: '100%',
-  overflow: 'scroll',
-  backgroundColor: Theme.plugin.backgroundColor,
-  color: Theme.plugin.color,
+	height: '100%',
+	overflow: 'scroll',
+	backgroundColor: Theme.plugin.backgroundColor,
+	color: Theme.plugin.color
 };
 
 const inlineStyles = {
 
-  height: '100%',
-  overflow: 'scroll'
+	height: '100%',
+	overflow: 'scroll'
 };
 
 const buttonStyle = {
-  backgroundColor: '#646464',
-  border: 'none',
-  float: 'left'
+	backgroundColor: '#646464',
+	border: 'none',
+	float: 'left'
 };
 
 const buttonDivStyle = {
-  //height:"50px",
-  width: 'Auto',
-  overflow: 'auto'
+	//height:"50px",
+	width: 'Auto',
+	overflow: 'auto'
 };
 
 class Files extends Component {
 
-  constructor(props) {
-    super(props);
-    this.state = {
-      showModal: false,
-      localPath: '',
-      remotePath: ''
-    };
-  }
+	constructor(props) {
+		super(props);
+		this.state = {
+			showModal: false,
+			localPath: '',
+			remotePath: ''
+		};
+	}
 
-  componentDidMount() {
-    const { dispatch, rootFile } = this.props;
-    dispatch(SFTP.actions.getFiles(rootFile));
-  }
+	componentDidMount() {
+		const { dispatch, rootFile } = this.props;
+		dispatch(SFTP.actions.getFiles(rootFile));
+	}
 
-  onBackClick() {
-    const { dispatch, prevRoot } = this.props;
-    //dispatch(filesActions.getFiles(rootFile.getPrevFile()));
-    dispatch(SFTP.actions.getPrevRoot(prevRoot));
-  }
+	onBackClick() {
+		const { dispatch, prevRoot } = this.props;
+		//dispatch(filesActions.getFiles(rootFile.getPrevFile()));
+		dispatch(SFTP.actions.getPrevRoot(prevRoot));
+	}
 
-  onNextClick() {
-    const { dispatch, nextRoot } = this.props;
-    dispatch(SFTP.actions.getNextRoot(nextRoot));
-  }
+	onNextClick() {
+		const { dispatch, nextRoot } = this.props;
+		dispatch(SFTP.actions.getNextRoot(nextRoot));
+	}
 
-  onLocalFileChange(localPath) {
-    this.setState({ localPath });
-  }
+	onOpen(path : string) {
+		const { dispatch } = this.props;
+		dispatch(textEditorActions.open(path));
+	}
 
-  onModalAccept() {
-    const { dispatch } = this.props;
-    const { localPath, remotePath } = this.state;
+	onLocalFileChange(localPath) {
+		this.setState({ localPath });
+	}
 
-
-    dispatch(SFTP.actions.scpDownload(remotePath, localPath));
-  }
-
-  onDownloadClick(remotePath) {
-    this.setState({
-      remotePath,
-      showModal: true
-    });
-  }
+	onModalAccept() {
+		const { dispatch } = this.props;
+		const { localPath, remotePath } = this.state;
 
 
-  render() {
-    const { rootFile, files } = this.props;
-    const { showModal } = this.state;
+		dispatch(SFTP.actions.scpDownload(remotePath, localPath));
+	}
 
-    var filesDOM = [];
-    files.forEach(file => {
-      filesDOM.push(<FlatFile key={file.absolutePath} file={file} onDownload={(path) => {
-        this.onDownloadClick(path);
-      }}> </FlatFile>);
-    });
+	onDownloadClick(remotePath) {
+		this.setState({
+			remotePath,
+			showModal: true
+		});
+	}
 
 
-    return (
-        <div style={parentDiv}>
-          <ButtonModal onAccept={() => this.onModalAccept()}
-                       show={showModal}
-                       onCancel={() => this.setState({ showModal: false })}>
-            <FileCreator onChange={(path) => this.onLocalFileChange(path)}>
+	render() {
+		const { rootFile, files } = this.props;
+		const { showModal } = this.state;
 
-            </FileCreator>
-          </ButtonModal>
-          <div style={buttonDivStyle}>
-            <button onClick={() => this.onBackClick()} style={buttonStyle}><Icon>arrow_left</Icon></button>
-            <button onClick={() => this.onNextClick()} style={buttonStyle}><Icon>arrow_right</Icon></button>
-          </div>
-          <div style={inlineStyles}>
-            <FlatFile file={
-              {
-                name: rootFile,
-                isDirectory: true
-              }
-            }>
-              {filesDOM}
-            </FlatFile>
-          </div>
-        </div>
-    );
-  }
+		var filesDOM = [];
+		files.forEach(file => {
+			filesDOM.push(<FlatFile key={file.absolutePath} file={file}
+			                        onOpen={(path) => this.onOpen(path)}
+			                        onDownload={(path) => {
+				                        this.onDownloadClick(path);
+			                        }}> </FlatFile>);
+		});
+
+
+		return (
+			<div style={parentDiv}>
+				<ButtonModal onAccept={() => this.onModalAccept()}
+				             show={showModal}
+				             onCancel={() => this.setState({ showModal: false })}>
+					<FileCreator onChange={(path) => this.onLocalFileChange(path)}>
+
+					</FileCreator>
+				</ButtonModal>
+				<div style={buttonDivStyle}>
+					<button onClick={() => this.onBackClick()} style={buttonStyle}><Icon>arrow_left</Icon></button>
+					<button onClick={() => this.onNextClick()} style={buttonStyle}><Icon>arrow_right</Icon></button>
+				</div>
+				<div style={inlineStyles}>
+					<FlatFile file={
+						{
+							name: rootFile,
+							isDirectory: true
+						}
+					}>
+						{filesDOM}
+					</FlatFile>
+				</div>
+			</div>
+		);
+	}
 }
 
 function mapStateToProps(state) {
-  return {
-    ...state.files
-  };
+	return {
+		...state.files
+	};
 }
 
 export default connect(mapStateToProps)(Files);
 
 Files.defaultProps = {
-  rootFile: '/',
-  files: []
+	rootFile: '/',
+	files: []
 };

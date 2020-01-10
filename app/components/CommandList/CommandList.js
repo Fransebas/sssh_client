@@ -5,7 +5,7 @@ import { commandListActions } from  '../../Services/CommandList/CommandList.serv
 
 import terminal from '../../Services/Terminal'
 import { manActions } from '../../Services/Man/Man.service'
-import { FastList } from '../AbstractionLayer/List';
+import { FastList } from '../BuildingBlocks/AbstractionLayer/List';
 import type { CommandModel, ComponentInterface } from '../../Models/model.utils';
 import type { SessionModel } from '../../Models/Session';
 import { Command } from '../ComonComponents/Command';

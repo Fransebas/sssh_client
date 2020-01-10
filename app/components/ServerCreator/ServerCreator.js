@@ -1,10 +1,10 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import ssh from '../../Services/SSH';
-import { Input } from '../GUI/Input';
+import { Input } from '../BuildingBlocks/GUI/Input';
 import { Theme } from '../../Themes/Themes';
 import localStorage from '../../Services/LocalStorage';
-import { Selector } from '../GUI/Selector';
+import { Selector } from '../BuildingBlocks/GUI/Selector';
 import { Key } from '../../Models/Key';
 
 const backgroundDiv = {

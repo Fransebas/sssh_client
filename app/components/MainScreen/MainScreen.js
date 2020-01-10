@@ -1,6 +1,6 @@
 // @flow
 import React, { Component } from 'react';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 
 import Login from '../ServerCreator/ServerCreator';
 import RecentCommands from '../RrecentCommands/RecentCommands.coponent';
@@ -15,7 +15,9 @@ import AdminMenu from '../AdminMenu/AdminMenu';
 
 import CommandList from '../CommandList/CommandList';
 import SessionSelect from '../SessionSelect/SessionSelect';
-
+import { CTab, Screen } from '../BuildingBlocks/Screen/Screen';
+import { Theme } from '../../Themes/Themes';
+import TextEditor from '../TextEditor/TextEditor';
 
 
 type Props = {
@@ -28,7 +30,8 @@ type Props = {
 
 const styleFull = {
 	height: '100%',
-	width: '100%'
+	width: '100%',
+	backgroundColor: Theme.plugin.backgroundColor
 };
 
 const barStyle = {
@@ -64,13 +67,13 @@ class MainScreen extends Component<Props> {
 
 		return (
 			<div style={{
-				height:"100%",
-				width:"100%",
+				height: '100%',
+				width: '100%'
 			}}>
 				<TopBar> </TopBar>
 				<Container style={{
-					height:"95%",
-					width:"100%",
+					height: '95%',
+					width: '100%'
 				}} afterResizing={() => this.onTerminalResize()}>
 
 					<Section style={styleFull}>
@@ -82,9 +85,22 @@ class MainScreen extends Component<Props> {
 					<Section>
 						<Container vertical={true} style={styleFull} afterResizing={() => this.onTerminalResize()}>
 							<Section>
-								<XTerm>
+								<Screen style={{
+									backgroundColor: Theme.plugin.backgroundColor,
+									color: Theme.plugin.color
+								}}>
+									<CTab name={'terminal'}>
+										<div id="panchito">
+											<XTerm>
+											</XTerm>
+										</div>
+									</CTab>
+									<CTab name={'Editor'}>
+										<TextEditor>
 
-								</XTerm>
+										</TextEditor>
+									</CTab>
+								</Screen>
 							</Section>
 							<Bar size={3} style={barStyle}/>
 

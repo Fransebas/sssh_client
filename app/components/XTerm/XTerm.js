@@ -7,176 +7,164 @@ import { connect } from 'react-redux';
 import '../../../node_modules/xterm/dist/xterm.css';
 import ResizeObserver from 'react-resize-observer';
 
-import terminal from '../../Services/Terminal'
+import terminal from '../../Services/Terminal';
 
 import { sshClient } from '../../Services/utils';
+import { terminalList } from '../../NonReduxServices/TerminalKeeper/TerminalKeeper';
 
 
 class XTerm extends React.Component {
-  xterm;
-  container;
+	xterm;
+	container;
 
-  constructor(props, context) {
-    super(props, context);
-    this.state = {
-      isFocused: false
-    };
-  }
+	constructor(props, context) {
+		super(props, context);
+		this.state = {
+			isFocused: false
+		};
+	}
 
-  applyAddon(addon) {
-    Terminal.applyAddon(addon);
-  }
+	applyAddon(addon) {
+		Terminal.applyAddon(addon);
+	}
 
 
-  componentDidMount() {
-    sshClient.openChannel('terminal', (data) => {
-      //console.log("terminal input ", data);
-      this.write(data);
-    });
+	componentDidMount() {
+		this.xterm = terminalList.link('abc', this.container);
 
-    sshClient.openChannel("terminal.resize", () => {});
 
-    if (this.props.addons) {
-      this.props.addons.forEach(s => {
-        const addon = require(`xterm/dist/addons/${s}/${s}.js`);
-        Terminal.applyAddon(addon);
-      });
-    }
-    this.xterm = new Terminal(this.props.options);
-    this.xterm.on('resize', (e) => {
-      this.onResize()
-    });
-    Terminal.applyAddon(fit);
+		if (this.props.addons) {
+			this.props.addons.forEach(s => {
+				const addon = require(`xterm/dist/addons/${s}/${s}.js`);
+				Terminal.applyAddon(addon);
+			});
+		}
+		Terminal.applyAddon(fit);
 
-    this.xterm.open(this.container);
+		this.xterm.on('focus', this.focusChanged.bind(this, true));
+		this.xterm.on('blur', this.focusChanged.bind(this, false));
 
-    this.xterm.on('focus', this.focusChanged.bind(this, true));
-    this.xterm.on('blur', this.focusChanged.bind(this, false));
+		fit.fit(this.xterm);
 
-    fit.fit(this.xterm);
-    this.xterm.on('data', this.onInput);
-    if (this.props.onContextMenu) {
-      this.xterm.element.addEventListener('contextmenu', this.onContextMenu.bind(this));
-    }
-    if (this.props.onInput) {
-      this.xterm.on('data', this.onInput);
-    }
-    if (this.props.value) {
-      this.xterm.write(this.props.value);
-    }
-    this.onResize()
-  }
+		if (this.props.onContextMenu) {
+			this.xterm.element.addEventListener('contextmenu', this.onContextMenu.bind(this));
+		}
+		if (this.props.onInput) {
+			this.xterm.on('data', this.onInput);
+		}
+		if (this.props.value) {
+			this.xterm.write(this.props.value);
+		}
+		this.onResize();
+	}
 
-  componentWillUnmount() {
-    // is there a lighter-weight way to remove the cm instance?
-    if (this.xterm) {
-      this.xterm.destroy();
-      this.xterm = null;
-    }
-  }
+	componentWillUnmount() {
+		// is there a lighter-weight way to remove the cm instance?
 
-  // componentWillReceiveProps(nextProps) {
-  //     if (nextProps.hasOwnProperty('value')) {
-  //         this.setState({ value.value });
-  //     }
-  // }
+	}
 
-  shouldComponentUpdate(nextProps, nextState) {
-    const { dispatch } = this.props;
-    if (nextProps.command) {
-      this.onInput(nextProps.command);
-      dispatch(terminal.actions.erase());
-      return false;
-    }
-    if (nextProps.resize !== this.props.resize){
-      this.onResize();
-      return false;
-    }
-    if (nextProps.hasOwnProperty('value') && nextProps.value != this.props.value) {
-      if (this.xterm) {
-        this.xterm.clear();
-        setTimeout(() => {
-          this.xterm.write(nextProps.value);
-        }, 0);
-      }
-    }
-    return false;
-  }
+	// componentWillReceiveProps(nextProps) {
+	//     if (nextProps.hasOwnProperty('value')) {
+	//         this.setState({ value.value });
+	//     }
+	// }
 
-  getTerminal() {
-    return this.xterm;
-  }
+	shouldComponentUpdate(nextProps, nextState) {
+		const { dispatch } = this.props;
+		if (nextProps.command) {
+			this.onInput(nextProps.command);
+			dispatch(terminal.actions.erase());
+			return false;
+		}
+		if (nextProps.resize !== this.props.resize) {
+			this.onResize();
+			return false;
+		}
+		if (nextProps.hasOwnProperty('value') && nextProps.value != this.props.value) {
+			if (this.xterm) {
+				this.xterm.clear();
+				setTimeout(() => {
+					this.xterm.write(nextProps.value);
+				}, 0);
+			}
+		}
+		return false;
+	}
 
-  write(data) {
-    this.xterm && this.xterm.write(data);
-  }
+	getTerminal() {
+		return this.xterm;
+	}
 
-  writeln(data) {
-    this.xterm && this.xterm.writeln(data);
-  }
+	write(data) {
+		this.xterm && this.xterm.write(data);
+	}
 
-  focus() {
-    if (this.xterm) {
-      this.xterm.focus();
-    }
-  }
+	writeln(data) {
+		this.xterm && this.xterm.writeln(data);
+	}
 
-  focusChanged(focused) {
-    this.setState({
-      isFocused: focused
-    });
-    this.props.onFocusChange && this.props.onFocusChange(focused);
-  }
+	focus() {
+		if (this.xterm) {
+			this.xterm.focus();
+		}
+	}
 
-  onInput = data => {
-    if (sshClient.isConnected)
-      sshClient.sendInChannel('terminal', data);
-    this.props.onInput && this.props.onInput(data);
-  };
+	focusChanged(focused) {
+		this.setState({
+			isFocused: focused
+		});
+		this.props.onFocusChange && this.props.onFocusChange(focused);
+	}
 
-  onResize() {
-    // Send a socket message here of a resize
-    if (this.xterm) {
-      this.xterm && sshClient.sendRequest('terminal.resize', JSON.stringify({
-        X: this.container.clientWidth,
-        Y: this.container.clientHeight,
-        Cols: this.xterm.cols,
-        Rows: this.xterm.rows
-      }));
-      this.xterm.fit();
-      this.xterm.resize(Math.round(this.xterm.cols), Math.round(this.xterm.rows));
-    }
-  }
+	onInput = data => {
+		if (sshClient.isConnected)
+			sshClient.sendInChannel('terminal', data);
+		this.props.onInput && this.props.onInput(data);
+	};
 
-  setOption(key, value) {
-    this.xterm && this.xterm.setOption(key, value);
-  }
+	onResize() {
+		// Send a socket message here of a resize
+		if (this.xterm) {
+			this.xterm && sshClient.sendRequest('terminal.resize', JSON.stringify({
+				X: this.container.clientWidth,
+				Y: this.container.clientHeight,
+				Cols: this.xterm.cols,
+				Rows: this.xterm.rows
+			}));
+			this.xterm.fit();
+			this.xterm.resize(Math.round(this.xterm.cols), Math.round(this.xterm.rows));
+		}
+	}
 
-  refresh() {
-    this.xterm && this.xterm.refresh(0, this.xterm.rows - 1);
-  }
+	setOption(key, value) {
+		this.xterm && this.xterm.setOption(key, value);
+	}
 
-  onContextMenu(e) {
-    this.props.onContextMenu && this.props.onContextMenu(e);
-  }
+	refresh() {
+		this.xterm && this.xterm.refresh(0, this.xterm.rows - 1);
+	}
 
-  render() {
-    const terminalClassName = 'myTerminal';
-    return (
-      <React.Fragment>
-        <div id={terminalClassName} ref={ref => (this.container = ref)} className={terminalClassName}>
-          <ResizeObserver onResize={() => this.onResize()}> </ResizeObserver>
-        </div>
-      </React.Fragment>
+	onContextMenu(e) {
+		this.props.onContextMenu && this.props.onContextMenu(e);
+	}
 
-    );
-  }
+	render() {
+		const terminalClassName = 'myTerminal';
+		return (
+			<React.Fragment>
+				<div id={terminalClassName} ref={ref => (this.container = ref)} className={terminalClassName}>
+					<ResizeObserver onResize={() => this.onResize()}> </ResizeObserver>
+				</div>
+			</React.Fragment>
+
+		);
+	}
 }
 
 function mapStateToProps(state) {
-  return {
-    ...state.terminal
-  };
+	return {
+		...state.terminal
+	};
 }
 
 export default connect(mapStateToProps)(XTerm);

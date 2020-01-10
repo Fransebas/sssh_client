@@ -1,0 +1,9 @@
+import { createStandardAction } from '../utils';
+import { Server } from '../../Models/Server';
+import { textEditorConstants } from './textEditor.constants';
+import { textEditorService } from './textEditor.service';
+
+export const textEditorActions = {
+	save:createStandardAction(textEditorService.save, textEditorConstants, 'TEXT_EDITOR_SAVE', 'err'),
+	open:createStandardAction(textEditorService.open, textEditorConstants, 'TEXT_EDITOR_OPEN', 'path'),
+};

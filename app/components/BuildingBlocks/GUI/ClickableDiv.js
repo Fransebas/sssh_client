@@ -1,6 +1,6 @@
 import React, { Component, useState } from 'react';
-import type { ComponentInterface } from '../../Models/model.utils';
-import { Theme } from '../../Themes/Themes';
+import type { ComponentInterface } from '../../../Models/model.utils';
+import { Theme } from '../../../Themes/Themes';
 
 const styleHover = {
 	backgroundColor: "#646464",

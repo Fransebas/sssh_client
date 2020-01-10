@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { Input } from '../GUI/Input';
+import { Input } from '../BuildingBlocks/GUI/Input';
 
 class KeyCreation extends Component {
   constructor(props) {

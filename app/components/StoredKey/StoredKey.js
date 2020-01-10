@@ -1,9 +1,9 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { SelectableItem } from '../GUI/SelectableItem';
-import { Title } from '../GUI/Title';
-import { Subtitle } from '../GUI/Subtitle';
-import { Text } from '../GUI/Text';
+import { SelectableItem } from '../BuildingBlocks/GUI/SelectableItem';
+import { Title } from '../BuildingBlocks/GUI/Title';
+import { Subtitle } from '../BuildingBlocks/GUI/Subtitle';
+import { Text } from '../BuildingBlocks/GUI/Text';
 
 import IconButton from '@material-ui/core/IconButton/IconButton';
 import ChevronRight from '@material-ui/icons/ChevronRight';

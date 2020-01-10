@@ -1,6 +1,6 @@
 import React from 'react';
-import {Theme} from '../../Themes/Themes';
-import type { ComponentInterface } from '../../Models/model.utils';
+import {Theme} from '../../../Themes/Themes';
+import type { ComponentInterface } from '../../../Models/model.utils';
 
 const style = {
   color : Theme.plugin.color,

@@ -1,8 +1,7 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import './modal.css';
-import { Theme } from '../../Themes/Themes';
-import { CButton } from '../CButton/CButton';
+import { Theme } from '../../../Themes/Themes';
 
 const modalContentStyle = {
   backgroundColor: Theme.plugin.backgroundColor,

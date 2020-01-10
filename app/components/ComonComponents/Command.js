@@ -7,8 +7,8 @@ import Fab from '@material-ui/core/Fab';
 import { makeStyles } from '@material-ui/core/styles';
 import InfoIcon from '@material-ui/icons/Info';
 import InputIcon from '@material-ui/icons/Input';
-import { SelectableItem } from '../GUI/SelectableItem';
-import { Text } from '../GUI/Text';
+import { SelectableItem } from '../BuildingBlocks/GUI/SelectableItem';
+import { Text } from '../BuildingBlocks/GUI/Text';
 
 const commandDiv = {
   //backgroundColor: Theme.plugin.backgroundColor,

@@ -2,8 +2,8 @@ import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { VariableSizeList } from 'react-window';
 import AutoSizer from 'react-virtualized-auto-sizer';
-import { Theme } from '../../Themes/Themes';
-import type { CommandModel, ComponentInterface } from '../../Models/model.utils';
+import { Theme } from '../../../Themes/Themes';
+import type { CommandModel, ComponentInterface } from '../../../Models/model.utils';
 
 const Row = (elements: any) => ({ index, style }) => {
 	return (<div style={style}> {elements[index]} </div>);

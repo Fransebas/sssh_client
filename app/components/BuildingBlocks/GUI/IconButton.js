@@ -1,6 +1,6 @@
 import React from 'react';
 import { Subtitle } from './Subtitle';
-import { Theme } from '../../Themes/Themes';
+import { Theme } from '../../../Themes/Themes';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 
 import CloudDownload from '@material-ui/icons/CloudDownload';
@@ -11,9 +11,12 @@ import Check from '@material-ui/icons/Check';
 import Delete from '@material-ui/icons/Delete';
 import Edit from '@material-ui/icons/Edit';
 import ArrowBack from '@material-ui/icons/ArrowBack';
-
+import Add from '@material-ui/icons/Add';
+import See from '@material-ui/icons/RemoveRedEye';
+import OpenInNew from '@material-ui/icons/OpenInNew';
 import KeyboardArrowRight from '@material-ui/icons/KeyboardArrowRight';
 import KeyboardArrowLeft from '@material-ui/icons/KeyboardArrowLeft';
+
 import IconButton from '@material-ui/core/IconButton/IconButton';
 
 const inline = {
@@ -62,6 +65,15 @@ export function CIconButton({ type, onClick }) {
 			break;
 		case 'delete':
 			icon = <Delete htmlColor={Theme.plugin.color} fontSize="small"/>;
+			break;
+		case 'open':
+			icon = <OpenInNew htmlColor={Theme.plugin.color} fontSize="small"/>;
+			break;
+		case 'add':
+			icon = <Add htmlColor={color} fontSize={fontSiz}/>;
+			break;
+		case 'see':
+			icon = <See htmlColor={color} fontSize={fontSiz}/>;
 			break;
 		default:
 			return (<>******** No button type selected **********</>);

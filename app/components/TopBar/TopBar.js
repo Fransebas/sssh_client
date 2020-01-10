@@ -6,10 +6,10 @@ import { Theme } from '../../Themes/Themes';
 import ArrowBack from '@material-ui/icons/ArrowBack';
 import ApplicationSettings from '@material-ui/icons/SettingsApplications';
 import IconButton from '@material-ui/core/IconButton/IconButton';
-import { ButtonModal } from '../Modal/modal-variants';
+import { ButtonModal } from '../BuildingBlocks/Modal/modal-variants';
 import ServerConfig from '../ServerConfig/ServerConfig';
 import ssh from '../../Services/SSH';
-import { CIconButton } from '../GUI/IconButton';
+import { CIconButton } from '../BuildingBlocks/GUI/IconButton';
 import type { ComponentInterface } from '../../Models/model.utils';
 import type { SessionModel } from '../../Models/Session';
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Theme } from '../../Themes/Themes';
+import { Theme } from '../../../Themes/Themes';
 
 const style = {
   color : Theme.plugin.color,

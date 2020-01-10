@@ -1,9 +1,9 @@
 import React, { Component } from 'react';
-import { Theme } from '../../Themes/Themes';
+import { Theme } from '../../../Themes/Themes';
 import { ClickableDiv } from './ClickableDiv';
 import type { SessionProps } from '../Session/Session';
-import type { ComponentInterface } from '../../Models/model.utils';
-import type { SessionModel } from '../../Models/Session';
+import type { ComponentInterface } from '../../../Models/model.utils';
+import type { SessionModel } from '../../../Models/Session';
 
 const divStyle = {
   //height: "25px",

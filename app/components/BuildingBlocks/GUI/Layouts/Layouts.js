@@ -1,4 +1,4 @@
-import type { ComponentInterface } from '../../../Models/model.utils';
+import type { ComponentInterface } from '../../../../Models/model.utils';
 import React from 'react';
 
 interface LayoutProps extends ComponentInterface {
