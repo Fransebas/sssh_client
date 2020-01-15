@@ -8,3 +8,7 @@ export const textEditorConstants = {
 	UPDATE_TEXT : 'UPDATE_TEXT',
 	SAVE : 'SAVE',
 };
+
+export const COMMANDS_CONSTANTS = {
+	save : "save"
+};

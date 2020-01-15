@@ -5,3 +5,43 @@ export interface Service {
 	actions: any,
 	initialState : any
 }
+
+
+/**
+ * TODO: this is not yet in use, but is a good option
+ * */
+export class Module {
+	/**
+	 * The name in the Redux store
+	 * */
+	getName() : string {
+		throw "Get getName is not implemented";
+	}
+
+	/**
+	 * React redux reducer
+	 * */
+	reduce(state :any, action : any) : any {
+		throw "Get reduce is not implemented";
+	}
+	constants: { [name] : string } = {};
+
+	/** This function is called only on the initialization of the Module */
+	getInitialState() : any {
+		throw "Get getInitialState is not implemented";
+	}
+
+	/**
+	 * Dictionary of dispatchable actions
+	 * */
+	dispatchActions : { [name] : () => any }
+
+
+	/**
+	 Return whatever the reducer should only receive it's data or the whole data
+	 default value is false
+	 */
+	isGlobalReducer() : boolean {
+		return false
+	}
+}

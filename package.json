@@ -286,6 +286,7 @@
     "redux": "^4.0.1",
     "redux-promise-middleware": "^6.1.1",
     "redux-thunk": "^2.3.0",
+    "shell-quote": "^1.7.2",
     "source-map-support": "^0.5.11",
     "ssh2": "^0.8.5",
     "xterm": "^3.14.5"

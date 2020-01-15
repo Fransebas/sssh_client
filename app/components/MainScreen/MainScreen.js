@@ -90,10 +90,8 @@ class MainScreen extends Component<Props> {
 									color: Theme.plugin.color
 								}}>
 									<CTab name={'terminal'}>
-										<div id="panchito">
-											<XTerm>
-											</XTerm>
-										</div>
+										<XTerm>
+										</XTerm>
 									</CTab>
 									<CTab name={'Editor'}>
 										<TextEditor>

@@ -15,7 +15,7 @@ import { terminalList } from '../../NonReduxServices/TerminalKeeper/TerminalKeep
 
 class XTerm extends React.Component {
 	xterm;
-	container;
+	container : JSX.Element;
 
 	constructor(props, context) {
 		super(props, context);
