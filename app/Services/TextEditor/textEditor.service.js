@@ -9,6 +9,6 @@ export const textEditorService = {
 	},
 	save : async (remotePath: string, text: string) => {
 		await sftpClient.write(remotePath, text);
-		return "";
+		return remotePath;
 	}
 };

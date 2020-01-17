@@ -13,6 +13,7 @@ import localStorage from '../Services/LocalStorage';
 import globalVariables from '../Services/GlobalVariables';
 import type { Service } from '../Services/types';
 import commandList from '../Services/CommandList';
+import textEditor from '../Services/TextEditor';
 
 
 function generalReducer(state, action, initialState) {
@@ -40,7 +41,8 @@ export default function createRootReducer(history: History) {
 		LocalFiles,
 		Files,
 		man,
-		commandList
+		commandList,
+		textEditor
 	];
 	services.forEach((service : Service) => {
 		reducers[service.name] = service.reducer;

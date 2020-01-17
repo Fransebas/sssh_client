@@ -2,8 +2,9 @@ import axios from 'axios';
 import { MultiSessionSSSHCLient, SSSHClient } from '../NonReduxServices/SSH/SSSHClient';
 import { SFTPClient } from '../NonReduxServices/SSH/SFTP/SFTPClient';
 
-export function createStandardAction(operation, constants, type, parameter) {
+export function createStandardAction(operation, constants, type, parameter) : (p : any) => {} {
   return (...parameters) => {
+
     return dispatch => {
       dispatch(request(...parameters));
 
