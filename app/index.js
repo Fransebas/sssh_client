@@ -9,7 +9,7 @@ import {CustomWebSocket} from './NonReduxServices/CustomSocket/CustomWebSocket'
 
 //const middleware = (createStore);
 
-const store = configureStore();
+const store = configureStore({ action : "" });
 
 const AppContainer = process.env.PLAIN_HMR ? Fragment : ReactHotAppContainer;
 

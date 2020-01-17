@@ -26,27 +26,21 @@ export class SFTPClient {
 
 	read(remotePath: string): Promise<string> {
 		return new Promise((resolve, reject) => {
-
-			this.sftp.open(remotePath, "r", (err, handle) => {
-				console.log('handle', handle);
+			this.sftp.open(remotePath, 'r', (err, handle) => {
 				if (err) {
 					console.log('error reading file ' + remotePath, err);
 					reject(err);
 				}
-
-				console.log('reading file ' + remotePath);
 				var buffer = Buffer.alloc(1000000); // 1 MB
 				this.sftp.read(handle, buffer, 0, 1000000, 0, (err, bytesRead, buffer, position) => {
-					console.log("new buf", buffer);
-					console.log("buf length", buffer.length);
-					console.log("bytesRead", bytesRead);
 					if (err) {
 						console.log('error reading file ' + remotePath, err);
 						reject(err);
 					}
 					// Best effor to close the file
-					this.sftp.close(handle, () => {});
-					resolve(buffer.slice(0,bytesRead).toString());
+					this.sftp.close(handle, () => {
+					});
+					resolve(buffer.slice(0, bytesRead).toString());
 				});
 			});
 		});
@@ -54,16 +48,38 @@ export class SFTPClient {
 
 	write(remotePath: string, data: string): Promise<string> {
 		return new Promise((resolve, reject) => {
-			this.sftp.write(remotePath, data, 0, data.length, 0, (err) => {
+
+			this.sftp.open(remotePath, 'w', (err, handle) => {
+				console.log('handle', handle);
 				if (err) {
-					console.log('error writing file ' + remotePath, err);
+					console.log('error reading file ' + remotePath, err);
 					reject(err);
-				} else {
-					resolve();
 				}
+				var buffer = new Buffer(data);
+				this.sftp.write(handle, buffer, 0, buffer.length, 0, (err) => {
+					if (err) {
+						console.log('error writing file ' + remotePath, err);
+						reject(err);
+					} else {
+						resolve();
+					}
+				});
 			});
 		});
 	}
+
+	// write(remotePath: string, data: string): Promise<string> {
+	// 	return new Promise((resolve, reject) => {
+	// 		this.sftp.write(remotePath, data, 0, data.length, 0, (err) => {
+	// 			if (err) {
+	// 				console.log('error writing file ' + remotePath, err);
+	// 				reject(err);
+	// 			} else {
+	// 				resolve();
+	// 			}
+	// 		});
+	// 	});
+	// }
 
 	dowload(remotePath: string, localPath: string) {
 		return new Promise((resolve, reject) => {

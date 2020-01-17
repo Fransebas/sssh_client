@@ -1,12 +1,13 @@
 import { textEditorActions } from './textEditor.actions';
 import { textEditorConstants } from './textEditor.constants';
+import textEditorReducer, { initialState } from './textEditor.reducer';
 
-const service = {
+const textEditor = {
 	name: 'textEditor',
-	reducer: null,
+	reducer: textEditorReducer,
 	constants: textEditorConstants,
 	actions: textEditorActions,
 	initialState: initialState
 };
 
-export default service;
+export default textEditor;

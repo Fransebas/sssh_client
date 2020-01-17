@@ -4,7 +4,6 @@ import PropTypes from 'prop-types';
 import {FileModel} from "../../../Models/FileModel";
 import {commandsActions} from "../../../Services/index";
 import Icon from '@material-ui/core/Icon';
-import {Rtif } from '../../miselaneus/rtif'
 import './FlatFile.css'
 
 const childStyle = {

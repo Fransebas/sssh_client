@@ -42,6 +42,10 @@ class Editors {
 		this.editor.setValue(value);
 	}
 
+	getValue(){
+		return this.editor.getValue();
+	}
+
 	create(id : string, container : JSX.Element, value : string, language){
 		if (!this.editor){
 			this.editor = monaco.editor.create(container, {

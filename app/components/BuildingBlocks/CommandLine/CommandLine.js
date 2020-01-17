@@ -7,6 +7,8 @@ import { Terminal } from 'xterm';
 import * as fit from 'xterm/lib/addons/fit/fit';
 import LocalEchoController from './LocalEchoController';
 import type { DispatchableComponentInterface } from '../../../Models/model.utils';
+import { Queue } from '../../../NonReduxServices/Collections/Queue.src';
+
 
 export interface CommandLineProps extends DispatchableComponentInterface {
 	/**
@@ -30,54 +32,75 @@ export interface CommandLineProps extends DispatchableComponentInterface {
 	inputSuggest? : string;
 	prompt? : string;
 	stdout? : string;
+	getInputManager : (im : InputManager) => void;
 }
 
 
-export class CommandLine extends React.Component<CommandLineProps, any> {
+class CommandLine extends React.Component<CommandLineProps, any> {
 
 	xterm : Terminal;
 	container : JSX.Element;
 	localEcho;
 	xterm;
 
+	inputManager : InputManager;
+
+	constructor(props){
+		super(props);
+		this.state = {
+			prompt : ":",
+			inputSuggest : "",
+			state : "cmnd",
+			stdout : ""
+		}
+	}
+
 	componentWillMount() {
 		const { dispatch } = this.props;
 
 	}
 
-	// readPrompt(){
-	// 	const { onCommand } = this.props;
-	// 	this.localEcho.read(":", "> ", "hello")
-	// 		.then(input => {
-	// 			alert(`User entered: ${input}`);
-	// 			onCommand && this.localEcho.write(onCommand(input));
-	// 			this.readPrompt();
-	// 		})
-	// 		.catch(error => alert(`Error reading: ${error}`));
-	// }
+
+
+	readPrompt(){
+		const { onCommand } = this.props;
+		this.localEcho.read(":", "> ", "")
+			.then(input => {
+				//onCommand && this.localEcho.write(onCommand(input));
+				this.inputManager.onInput(input);
+				this.readPrompt();
+			})
+			.catch(error => alert(`Error reading: ${error}`));
+	}
 
 	componentDidMount() {
+		const { getInputManager, dispatch } = this.props;
 		this.xterm = new Terminal({ rows :this.props.rows, scrollback : this.props.scrollback});
 		this.xterm.open(this.container);
 		Terminal.applyAddon(fit);
 		fit.fit(this.xterm);
 
+		this.inputManager = new InputManager((s) => this.setState(s), dispatch);
+
+		getInputManager && getInputManager(this.inputManager);
+
 		// Create a local echo controller
 		this.localEcho = new LocalEchoController(this.xterm);
 
+
+		//this.readPrompt();
 		this.initTerm();
 	}
 
 	initTerm(){
 		const {onCommand} = this.props;
-		const { stdout, prompt = "", inputSuggest = "" } = this.props;
+		const { stdout, prompt = "", inputSuggest = "" } = this.state;
 
 		this.localEcho.println(stdout);
 		this.localEcho.read(prompt, "> ", inputSuggest)
 			.then(input => {
-				//alert(`User entered: ${input}`);
-				console.log(`User entered: ${input}`);
-				onCommand && this.localEcho.write(onCommand(input));
+				this.inputManager.onInput(input);
+				//onCommand && this.localEcho.write(onCommand(input));
 			})
 			.catch(error => alert(`Error reading: ${error}`));
 	}
@@ -87,8 +110,6 @@ export class CommandLine extends React.Component<CommandLineProps, any> {
 
 	render() {
 		const terminalClassName = 'myTerminal';
-
-		console.log("command line props!", this.props);
 
 		if (this.xterm)
 			this.initTerm();
@@ -104,6 +125,66 @@ export class CommandLine extends React.Component<CommandLineProps, any> {
 	}
 }
 
+function mapStateToProps(state) {
+	return {
+		...state
+	};
+}
+
+export default connect(mapStateToProps)(CommandLine);
 
 
 
+export class InputManager {
+	promises : Queue = new Queue();
+	setState : (state : any) => void;
+
+	dispatchf;
+
+	constructor(setState, dispatch){
+		this.setState = setState;
+		this.dispatchf = dispatch;
+	}
+
+	nextInput() : Promise {
+		var promise = new Promise((resolve, reject) => {
+			this.promises.enqueue({resolve, reject});
+		});
+		return promise;
+	}
+
+	dispatch(action) : Promise {
+		return new Promise((resolve, reject) => {
+			var fakeDispatch = (action2) => {
+				console.log("action2", action2);
+				if (!action2.type.includes("_REQUEST")){
+					if (action2.type.includes("_FAILURE")){
+						reject(action2)
+					}
+					resolve(action2);
+				}
+				this.dispatchf(action2);
+			};
+
+			if (action instanceof Function){
+				action(fakeDispatch)
+			} else {
+				resolve(action);
+				this.dispatchf(action);
+			}
+		});
+	}
+
+	write(stdout, inputSuggest, prompt = ":"){
+		this.setState({stdout, inputSuggest, prompt})
+	}
+
+	onInput(input : string){
+		if (!this.promises.isEmpty()) {
+			var { resolve, reject } = this.promises.dequeue();
+			resolve(input);
+		} else {
+			console.log("No one is waiting for input")
+		}
+	}
+}
