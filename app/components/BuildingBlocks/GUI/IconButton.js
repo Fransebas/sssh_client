@@ -16,6 +16,7 @@ import See from '@material-ui/icons/RemoveRedEye';
 import OpenInNew from '@material-ui/icons/OpenInNew';
 import KeyboardArrowRight from '@material-ui/icons/KeyboardArrowRight';
 import KeyboardArrowLeft from '@material-ui/icons/KeyboardArrowLeft';
+import CloudUpload from '@material-ui/icons/CloudUpload';
 
 import IconButton from '@material-ui/core/IconButton/IconButton';
 
@@ -32,48 +33,51 @@ const divStyle = {
 The purpose of this class is to abstract the buttons to make it easier to change
 the icons or something else in the future
 * */
-export function CIconButton({ type, onClick }) {
-	let icon = <>******** No button type selected **********</>;
+export function CIconButton({ type, onClick, style }) {
+	var Component;
 
 	switch (type) {
 		case 'download':
-			icon = <CloudDownload htmlColor={Theme.plugin.color} fontSize="small"/>;
+			Component = CloudDownload;
+			break;
+		case 'upload':
+			Component = CloudUpload;
 			break;
 		case 'copy':
-			icon = <FileCopy htmlColor={Theme.plugin.color} fontSize="small"/>;
+			Component = FileCopy;
 			break;
 		case 'edit':
-			icon = <Edit htmlColor={Theme.plugin.color} fontSize="small"/>;
+			Component = Edit;
 			break;
 		case 'clear':
-			icon = <Clear htmlColor={Theme.plugin.color} fontSize="small"/>;
+			Component = Clear;
 			break;
 		case 'block':
-			icon = <Block htmlColor={Theme.plugin.color} fontSize="small"/>;
+			Component = Block;
 			break;
 		case 'check':
-			icon = <Check htmlColor={Theme.plugin.color} fontSize="small"/>;
+			Component = Check;
 			break;
 		case 'arrowright':
-			icon = <KeyboardArrowRight htmlColor={Theme.plugin.color} fontSize="small"/>;
+			Component = KeyboardArrowRight;
 			break;
 		case 'arrowleft':
-			icon = <KeyboardArrowLeft htmlColor={Theme.plugin.color} fontSize="small"/>;
+			Component = KeyboardArrowLeft;
 			break;
 		case 'back':
-			icon = <ArrowBack htmlColor={Theme.plugin.color} fontSize="small"/>;
+			Component = ArrowBack;
 			break;
 		case 'delete':
-			icon = <Delete htmlColor={Theme.plugin.color} fontSize="small"/>;
+			Component = Delete;
 			break;
 		case 'open':
-			icon = <OpenInNew htmlColor={Theme.plugin.color} fontSize="small"/>;
+			Component = OpenInNew;
 			break;
 		case 'add':
-			icon = <Add htmlColor={color} fontSize={fontSiz}/>;
+			Component = Add;
 			break;
 		case 'see':
-			icon = <See htmlColor={color} fontSize={fontSiz}/>;
+			Component = See;
 			break;
 		default:
 			return (<>******** No button type selected **********</>);
@@ -84,7 +88,7 @@ export function CIconButton({ type, onClick }) {
 			e.stopPropagation();
 			onClick && onClick();
 		}}>
-			{icon}
+			<Component style={style} htmlColor={Theme.plugin.color} fontSize="small"/>
 		</IconButton>
 	);
 }

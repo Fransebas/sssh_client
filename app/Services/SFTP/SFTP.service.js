@@ -26,12 +26,12 @@ export const filesService = {
       isSymbolicLink : res.isSymbolicLink()
     };
   },
-  scpDownload : async (remotePath, localPath) => {
-    await sftpClient.dowload(remotePath, localPath);
+  scpDownload : async (remotePath, localPath, step?: (percentage : number) => void) => {
+    await sftpClient.dowload(remotePath, localPath, step);
     return true
   },
-  scpUpload : async (localPath, remotePath) => {
-    await sftpClient.upload(localPath, remotePath);
+  scpUpload : async (localPath, remotePath, step?: (percentage : number) => void) => {
+    await sftpClient.upload(localPath, remotePath, step);
     return true
   },
 };

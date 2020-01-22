@@ -32,15 +32,17 @@ export class SFTPClient {
 					reject(err);
 				}
 				var buffer = Buffer.alloc(1000000); // 1 MB
-				this.sftp.read(handle, buffer, 0, 1000000, 0, (err, bytesRead, buffer, position) => {
+				this.sftp.read(handle, buffer, 0, 1000000, 0, (err, bytesRead, buffer2, position) => {
+					// TODO: For some reason if you read from buffer2 only works one time
 					if (err) {
 						console.log('error reading file ' + remotePath, err);
 						reject(err);
+					} else {
+						// Best effor to close the file
+						this.sftp.close(handle, () => {
+						});
+						resolve(buffer.slice(0, bytesRead).toString());
 					}
-					// Best effor to close the file
-					this.sftp.close(handle, () => {
-					});
-					resolve(buffer.slice(0, bytesRead).toString());
 				});
 			});
 		});
@@ -54,36 +56,24 @@ export class SFTPClient {
 				if (err) {
 					console.log('error reading file ' + remotePath, err);
 					reject(err);
+				} else {
+					var buffer = new Buffer(data);
+					this.sftp.write(handle, buffer, 0, buffer.length, 0, (err) => {
+						if (err) {
+							console.log('error writing file ' + remotePath, err);
+							reject(err);
+						} else {
+							resolve();
+						}
+					});
 				}
-				var buffer = new Buffer(data);
-				this.sftp.write(handle, buffer, 0, buffer.length, 0, (err) => {
-					if (err) {
-						console.log('error writing file ' + remotePath, err);
-						reject(err);
-					} else {
-						resolve();
-					}
-				});
 			});
 		});
 	}
 
-	// write(remotePath: string, data: string): Promise<string> {
-	// 	return new Promise((resolve, reject) => {
-	// 		this.sftp.write(remotePath, data, 0, data.length, 0, (err) => {
-	// 			if (err) {
-	// 				console.log('error writing file ' + remotePath, err);
-	// 				reject(err);
-	// 			} else {
-	// 				resolve();
-	// 			}
-	// 		});
-	// 	});
-	// }
-
-	dowload(remotePath: string, localPath: string) {
+	dowload(remotePath: string, localPath: string, step : (percentage : number) => void) {
 		return new Promise((resolve, reject) => {
-			this.sftp.fastGet(remotePath, localPath, (err) => {
+			this.sftp.fastGet(remotePath, localPath, {step : (current, chunk, total) => step && step(current/total)}, (err) => {
 				if (err)
 					reject(err);
 				else
@@ -92,9 +82,9 @@ export class SFTPClient {
 		});
 	}
 
-	upload(localPath: string, remotePath: string) {
+	upload(localPath: string, remotePath: string, step : (percentage : number) => void) {
 		return new Promise((resolve, reject) => {
-			this.sftp.fastPut(localPath, remotePath, (err) => {
+			this.sftp.fastPut(localPath, remotePath, {step : (current, chunk, total) => step && step(current/total)}, (err) => {
 				if (err)
 					reject(err);
 				else

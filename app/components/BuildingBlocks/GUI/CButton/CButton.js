@@ -1,5 +1,5 @@
 import React from 'react';
-import { Theme } from '../../../Themes/Themes';
+import { Theme } from '../../../../Themes/Themes';
 import Button from '@material-ui/core/Button';
 import { makeStyles } from '@material-ui/core/styles';
 

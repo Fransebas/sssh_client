@@ -268,7 +268,8 @@
     "electron-store": "^4.0.0",
     "electron-updater": "^4.0.6",
     "history": "^4.9.0",
-    "monaco-editor": "0.19.2",
+    "monaco-editor": "^0.19.2",
+    "monaco-editor-webpack-plugin": "^1.8.2",
     "prop-types": "^15.7.2",
     "react": "^16.8.6",
     "react-copy-to-clipboard": "^5.0.1",
@@ -289,7 +290,8 @@
     "shell-quote": "^1.7.2",
     "source-map-support": "^0.5.11",
     "ssh2": "^0.8.5",
-    "xterm": "^3.14.5"
+    "xterm": "^3.14.5",
+      "@material-ui/styles": "latest"
   },
   "devEngines": {
     "node": ">=7.x",

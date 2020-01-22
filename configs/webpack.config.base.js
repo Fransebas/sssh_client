@@ -6,6 +6,8 @@ import path from 'path';
 import webpack from 'webpack';
 import { dependencies } from '../package.json';
 
+const MonacoWebpackPlugin = require('monaco-editor-webpack-plugin');
+
 export default {
 	externals: [...Object.keys(dependencies || {})],
 
@@ -50,7 +52,7 @@ export default {
 		new webpack.EnvironmentPlugin({
 			NODE_ENV: 'production'
 		}),
-
+		new MonacoWebpackPlugin(),
 		new webpack.NamedModulesPlugin()
 	]
 };

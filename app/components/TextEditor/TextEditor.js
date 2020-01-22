@@ -4,7 +4,6 @@ import type { DispatchableComponentInterface } from '../../Models/model.utils';
 
 import { editors } from '../../Services/TextEditor/TextEditorService/TextEditorService';
 import CommandLine, { InputManager } from '../BuildingBlocks/CommandLine/CommandLine';
-import { initialState } from '../../Services/SSH/ssh.reducer';
 import { textEditorActions } from '../../Services/TextEditor/textEditor.actions';
 
 export interface TextEditorProps extends DispatchableComponentInterface {
@@ -48,8 +47,6 @@ class TextEditor extends React.Component<TextEditorProps, any> {
 
 	render() {
 		const { stdout, prompt, inputSuggest } = this.state;
-
-		console.log('State change!!!!');
 
 		return (
 			<div style={{

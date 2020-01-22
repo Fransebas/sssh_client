@@ -60,7 +60,9 @@ export class TopBar extends React.Component<TopBarProps, any> {
 
 		return (
 			<div style={divStyle}>
-				<ButtonModal show={showConfigModal} onCancel={() => this.hideConfig()}>
+				<ButtonModal style={{
+					height:"80%"
+				}} show={showConfigModal} onCancel={() => this.hideConfig()}>
 					<ServerConfig> </ServerConfig>
 				</ButtonModal>
 				<div className="item">

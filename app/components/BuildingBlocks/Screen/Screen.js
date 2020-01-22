@@ -52,18 +52,31 @@ export class Screen extends React.Component<ScreenProps, any> {
 		const titles: JSX.Element[] = children2.map((e: CTab) => <Tab
 			style={{ ...style }} label={e.props.name}> </Tab>);
 
-		// const tabs: JSX.Element[] = children2.map((e: CTab) => <TabPanel
-		// 	style={{
-		// 		...style,
-		// 		height: '90%',
-		// 	}}> {e} </TabPanel>);
+		console.log('selectedTab', selectedTab);
+		const tabsDOM: JSX.Element[] = children2.map((e: CTab, i) => {
+				var style = {
+					height: '90%',
+				};
+				if (i !== selectedTab) {
+					style["position"] = "absolute";
+					style["top"] = 9999;
+					style["height"] = "100px";
+					style["width"] = "500px";
+				}
+				return (
+					<div style={style}>
+						{e.props.children}
+					</div>
+				);
+			}
+		);
 
 		return (
 			<div style={{
-				height: '100%',
+				height: '100%'
 			}}>
 				<div style={{
-					height: '10%',
+					height: '10%'
 				}}>
 					<Tabs value={selectedTab}
 					      onChange={(event, newValue) => this.onTabChange(event, newValue)}
@@ -72,11 +85,7 @@ export class Screen extends React.Component<ScreenProps, any> {
 						{titles}
 					</Tabs>
 				</div>
-				<div style={{
-					height: '90%',
-				}}>
-					{children2[selectedTab].props.children}
-				</div>
+				{tabsDOM}
 			</div>
 		);
 	}

@@ -5,6 +5,8 @@ export const textEditorService = {
 	open : async (remotePath: string) => {
 		var text = await sftpClient.read(remotePath);
 		editors.setValue(text);
+		var parts = remotePath.split(".");
+		editors.setLanguage(parts[parts.length - 1]);
 		return remotePath;
 	},
 	save : async (remotePath: string, text: string) => {

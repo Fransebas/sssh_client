@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React, { Component, useState } from 'react';
 import { connect } from 'react-redux';
 import FlatFile from '../flatFile/FlatFile';
 import SFTP from '../../Services/SFTP';
@@ -7,10 +7,27 @@ import Icon from '@material-ui/core/Icon';
 import { Theme } from '../../Themes/Themes';
 import Modal from '../BuildingBlocks/Modal/Modal';
 
-import FileCreator from '../FileSelector/FileCreator';
 import { ButtonModal } from '../BuildingBlocks/Modal/modal-variants';
 import { textEditorActions } from '../../Services/TextEditor/textEditor.actions';
+import { CButton } from '../BuildingBlocks/GUI/CButton/CButton';
+import { CIconButton } from '../BuildingBlocks/GUI/IconButton';
+import FileUploader from '../FileSelector/FileUploader';
+import FileDownloader from '../FileSelector/FileDownloader';
 
+
+function FileModal({ Component, getSetShow, show, remotePath, onAccept, onCancel }) {
+	return (
+		<Modal show={show} onClose={onCancel}>
+			<div style={{
+				margin: '100px',
+				height: '40%'
+			}}>
+				<Component onCancel={onCancel} remotePath={remotePath} onAccept={onAccept}/>
+			</div>
+		</Modal>
+	);
+
+}
 
 const parentDiv = {
 	height: '100%',
@@ -42,9 +59,11 @@ class Files extends Component {
 	constructor(props) {
 		super(props);
 		this.state = {
-			showModal: false,
+			showDownloadModal: false,
+			showUploaderModal: false,
 			localPath: '',
-			remotePath: ''
+			remotePath: '',
+			percentage: 0
 		};
 	}
 
@@ -64,34 +83,38 @@ class Files extends Component {
 		dispatch(SFTP.actions.getNextRoot(nextRoot));
 	}
 
-	onOpen(path : string) {
+	onOpen(path: string) {
 		const { dispatch } = this.props;
 		dispatch(textEditorActions.open(path));
 	}
 
 	onLocalFileChange(localPath) {
+		console.log('change of localPath', localPath);
 		this.setState({ localPath });
 	}
 
-	onModalAccept() {
-		const { dispatch } = this.props;
-		const { localPath, remotePath } = this.state;
+	// onModalAccept() {
+	// 	const { dispatch } = this.props;
+	// 	const { localPath, remotePath } = this.state;
+	//
+	// 	dispatch(SFTP.actions.scpDownload(remotePath, localPath, (percentage => this.setState({ percentage }))));
+	// }
 
-
-		dispatch(SFTP.actions.scpDownload(remotePath, localPath));
+	onUpload() {
+		this.setState({ showUploaderModal: true });
 	}
 
 	onDownloadClick(remotePath) {
 		this.setState({
 			remotePath,
-			showModal: true
+			showDownloadModal: true
 		});
 	}
 
 
 	render() {
 		const { rootFile, files } = this.props;
-		const { showModal } = this.state;
+		const { showModal, remotePath, percentage, showDownloadModal, showUploaderModal } = this.state;
 
 		var filesDOM = [];
 		files.forEach(file => {
@@ -105,16 +128,18 @@ class Files extends Component {
 
 		return (
 			<div style={parentDiv}>
-				<ButtonModal onAccept={() => this.onModalAccept()}
-				             show={showModal}
-				             onCancel={() => this.setState({ showModal: false })}>
-					<FileCreator onChange={(path) => this.onLocalFileChange(path)}>
 
-					</FileCreator>
-				</ButtonModal>
+				<FileModal onCancel={() => this.setState({ showDownloadModal: false })} remotePath={remotePath}
+				           Component={FileDownloader} show={showDownloadModal}/>
+				<FileModal onCancel={() => this.setState({ showUploaderModal: false })} remotePath={rootFile}
+				           Component={FileUploader} show={showUploaderModal}/>
+
+
 				<div style={buttonDivStyle}>
 					<button onClick={() => this.onBackClick()} style={buttonStyle}><Icon>arrow_left</Icon></button>
 					<button onClick={() => this.onNextClick()} style={buttonStyle}><Icon>arrow_right</Icon></button>
+
+					<CIconButton onClick={() => this.onUpload()} type={'upload'}> </CIconButton>
 				</div>
 				<div style={inlineStyles}>
 					<FlatFile file={
