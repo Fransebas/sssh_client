@@ -4,6 +4,7 @@ import TextField from '@material-ui/core/TextField';
 import { Theme } from '../../../Themes/Themes';
 import { ThemeProvider } from '@material-ui/styles';
 import { createMuiTheme, makeStyles, createStyles } from '@material-ui/core/styles';
+import type { ComponentInterface, DispatchableComponentInterface } from '../../../Models/model.utils';
 
 const inline = {
 	display: 'inline'
@@ -37,7 +38,17 @@ const useStyles = makeStyles((theme: Theme) =>
 	})
 );
 
-export function Input({ name, value, type, onChange, children, sep = ':', style}) {
+export interface InputProps extends ComponentInterface {
+	name: string;
+	value?: any; // Starting value
+	onChange: (val: any) => void;
+	onKeyDown?: (key : string) => void;
+	type: 'textarea' | 'text'; // and more hehe
+	sep?: string; // separator between label and input
+	// children is the label
+}
+
+export function Input({ name, value, type, onChange, children, sep = ':', style, onKeyDown }: InputProps) {
 
 	if (type === 'textarea') {
 		return (
@@ -57,15 +68,15 @@ export function Input({ name, value, type, onChange, children, sep = ':', style}
 		...style,
 		...inline
 	};
-	if (type === "text") {
+	if (type === 'text') {
 		istyle = {
 			...istyle,
-			backgroundColor: "#363636",
-			color : "#b4b4b4",
-			borderStyle: "solid",
-			borderWidth: "1px",
-			borderColor:"#b4b4b4",
-		}
+			backgroundColor: '#363636',
+			color: '#b4b4b4',
+			borderStyle: 'solid',
+			borderWidth: '1px',
+			borderColor: '#b4b4b4'
+		};
 	}
 
 	return (
@@ -75,7 +86,9 @@ export function Input({ name, value, type, onChange, children, sep = ':', style}
 				var val = {};
 				val[name] = e.target.value;
 				onChange(val);
-			}}/>
+			}}
+			       onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => onKeyDown && onKeyDown(event.key)}
+			/>
 		</div>
 	);
 

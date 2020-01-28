@@ -4,6 +4,8 @@ import { sshConstants } from './ssh.constants';
 import { Server } from '../../Models/Server';
 
 export const sshActions = {
+	verifyConnection: createStandardAction(sshService.verifyConnection, sshConstants, 'SSH_VERIFY_CONNECTION', 'res'),
+	acceptHost : createStandardAction(sshService.addHost, sshConstants, 'SSH_ADD_HOST', 'res'),
 	startConnection: createStandardAction(sshService.startConnection, sshConstants, 'SSH_CONNECT', 'isConnected'),
 	selectSession: createStandardAction(sshService.selectSession, sshConstants, 'SSH_SESSION_SELECT', 'session'),
 	getSessions: createStandardAction(sshService.getSessions, sshConstants, 'SSH_GET_SESSIONS', 'sessions'),
@@ -14,7 +16,13 @@ export const sshActions = {
 		};
 	},
 	disconnect: () => {
-		sshService.disconnect();
+		try {
+			sshService.disconnect();
+		} catch (e) {
+			return {
+				type: sshConstants.DISCONNECT,
+			};
+		}
 		return {
 			type: sshConstants.DISCONNECT,
 		};

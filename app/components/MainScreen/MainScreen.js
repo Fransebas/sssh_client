@@ -14,19 +14,13 @@ import TopBar from '../TopBar/TopBar';
 import AdminMenu from '../AdminMenu/AdminMenu';
 
 import CommandList from '../CommandList/CommandList';
-import SessionSelect from '../SessionSelect/SessionSelect';
+import SessionSelect from '../SessionStartComponents/SessionSelect/SessionSelect';
 import { CTab, Screen } from '../BuildingBlocks/Screen/Screen';
 import { Theme } from '../../Themes/Themes';
 import TextEditor from '../TextEditor/TextEditor';
+import { SSH_STATES } from '../../Services/SSH/ssh.reducer';
+import FlowControl from '../SessionStartComponents/FlowControl/FlowControl';
 
-
-type Props = {
-	increment: () => void,
-	incrementIfOdd: () => void,
-	incrementAsync: () => void,
-	decrement: () => void,
-	counter: number
-};
 
 const styleFull = {
 	height: '100%',
@@ -39,8 +33,7 @@ const barStyle = {
 	cursor: 'col-resize'
 };
 
-class MainScreen extends Component<Props> {
-	props: Props;
+class MainScreen extends Component {
 
 	onTerminalResize() {
 		const { dispatch } = this.props;
@@ -48,23 +41,6 @@ class MainScreen extends Component<Props> {
 	}
 
 	render() {
-		const { isConnected, session } = this.props;
-
-		if (!isConnected) {
-			return (
-				<AdminMenu>
-
-				</AdminMenu>
-			);
-		}
-
-		if (!session) {
-			return (
-				<SessionSelect/>
-			);
-		}
-
-
 		return (
 			<div style={{
 				height: '100%',

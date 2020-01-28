@@ -2,7 +2,7 @@ import StoredServer from '../StoredServer/StoredServer';
 import { Title } from '../BuildingBlocks/GUI/Title';
 import React from 'react';
 
-export function ServerList({ servers, onEditClick, dispatch }) {
+export function ServerList({ servers, onEditClick }) {
 	var serversDom = [];
 	for (const key in servers) {
 		var server = servers[key];
