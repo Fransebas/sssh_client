@@ -2,6 +2,7 @@
 import React, { Component } from 'react';
 import MainScreen from '../components/MainScreen/MainScreen';
 import {connect} from 'react-redux';
+import FlowControl from '../components/SessionStartComponents/FlowControl/FlowControl';
 
 type Props = {};
 
@@ -14,7 +15,7 @@ export default class HomePage extends Component<Props> {
 		    height: '100vh',
 		    width: '100vw'
 	    }}>
-    	    <MainScreen />
+    	    <FlowControl />
 	    </div>
     );
   }

@@ -1,37 +1,96 @@
 import { sshConstants } from './ssh.constants';
 
+
+export const SSH_STATES = {
+	LOGGED_OUT : "LOGGED_OUT", // Not connected to anything
+	VERIFYING : "VERIFYING", // The user needs to Verify the credentials
+	VALID_KEY : "VALID_KEY", // Start Connection then
+	INVALID_KEY : "INVALID_KEY", // The user or the computer needs to Verify the credentials
+	CONNECTED_NO_SESSION : "CONNECTED_NO_SESSION", // The connection is verified but no session is connected
+	CONNECTED_WITH_SESSION : "CONNECTED_WITH_SESSION", // The sessions has been selected
+
+};
+
 export const initialState = {
 	server: null,
 	sessionID : null,
 	sessions: null,
 	isConnected : false,
-	session : null
+	session : null,
+	state : SSH_STATES.LOGGED_OUT,
+	hashedKey : "",
+	verifyState : ""
+
 };
 
-const sshReducer = (state = initialState, action) => {
+const sshReducer = (storeState = initialState, action) => {
 	switch (action.type) {
+		case sshConstants.SSH_VERIFY_CONNECTION_SUCCESS:
+
+			var verifyState =  action.res.state;
+
+			if (verifyState === "invalid")
+				return {
+					...storeState,
+					hashedKey : action.res.hashedKey,
+					verifyState,
+					state : SSH_STATES.INVALID_KEY
+				};
+			else if (verifyState === "valid")
+				return {
+					...storeState,
+					hashedKey : action.res.hashedKey,
+					verifyState,
+					state : SSH_STATES.VALID_KEY
+				};
+			else if (verifyState === "unregistered") // needs human assistance
+				return {
+					...storeState,
+					hashedKey : action.res.hashedKey,
+					verifyState,
+					state : SSH_STATES.VERIFYING
+				};
+			else
+				// Should I put this or should I set the key invalid ?
+				//throw "This code should not run";
+				return  storeState;
+		case sshConstants.SSH_VERIFY_CONNECTION_FAILURE:
+			return {
+				...storeState,
+				verifyState : "invalid",
+				state : SSH_STATES.INVALID_KEY
+			};
 		case sshConstants.SSH_CONNECT_SUCCESS:
 			return {
-				...state,
-				isConnected: action.isConnected
+				...storeState,
+				isConnected: action.isConnected,
+				state : SSH_STATES.CONNECTED_NO_SESSION
 			};
 		case sshConstants.SERVER_SELECTED:
 			return {
-				...state,
-				server: action.server
+				...storeState,
+				server: action.server,
+				//state : SSH_STATES.VERIFYING
+			};
+		case sshConstants.SSH_ADD_HOST_SUCCESS:
+			return {
+				...storeState,
+				server: action.server,
+				state : SSH_STATES.VALID_KEY
 			};
 		case sshConstants.SSH_SESSION_SELECT_SUCCESS:
 			return {
-				...state,
+				...storeState,
 				session : action.session,
+				state : SSH_STATES.CONNECTED_WITH_SESSION
 			};
 		case sshConstants.SSH_GET_SESSIONS_SUCCESS:
 			return {
-				...state,
+				...storeState,
 				sessions : [...action.sessions]
 			};
 		default:
-			return state;
+			return storeState;
 	}
 };
 

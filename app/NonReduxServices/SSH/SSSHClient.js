@@ -2,8 +2,16 @@ import { Client } from 'ssh2';
 import { PackageAssembler } from './PackageAssembler/PackageAssembler';
 import { Server } from '../../Models/Server';
 import { SSHConfig } from '../../Models/SSHConfig';
+import { HostKey, KnownHosts } from '../KnownHosts';
+
+import * as http from 'http';
 
 var util = require('util');
+
+export class VerifyResonse {
+	state : 'valid' | 'invalid' | 'unregistered' ;
+	hashedKey: string;
+}
 
 // interface SSSHClient {
 //   startSFTP(): Promise<any>
@@ -24,13 +32,23 @@ export class MultiSessionSSSHCLient {
 	constructor() {
 	}
 
-	startClient(server: Server) {
-		console.log('abc', SSHConfig.FromServer(server));
+	init(server: Server) {
 		this.ssshClient = new SSSHClient(SSHConfig.FromServer(server));
+	}
+
+	verify(): Promise<VerifyResonse> {
+		return this.ssshClient.verifyHost();
+	}
+
+	startClient() {
 		return this.ssshClient.start();
 	}
 
-	disconnect(){
+	registerHost(host: string, hostKey: string, hashedKey: string) : Promise<void> {
+		return this.ssshClient.registerHost(host,hostKey, hashedKey);
+	}
+
+	disconnect() {
 		this.ssshClient.disconnect();
 		return true;
 	}
@@ -52,6 +70,10 @@ export class MultiSessionSSSHCLient {
 
 	isConnected() {
 		return this.ssshClient.isConnected;
+	}
+
+	getPublicKey(): Promise<PublicKeyShare> {
+		return this.ssshClient.getPublicKey();
 	}
 
 
@@ -84,11 +106,25 @@ export class SSSHClient {
 
 	packageAssembler: PackageAssembler = new PackageAssembler();
 
-	_setDefaults(options) {
+	shouldConect: (toConnect: boolean) => void;
+
+	options;
+
+	resolve;
+
+
+	_setDefaults(options, resolve) {
 		if (!options.port)
 			options.port = 2222;
 		if (!options.host)
 			options.host = 'localhost';
+
+
+		options['hostHash'] = 'sha256';
+		options['hostVerifier'] = (hashedKey, callback) => {
+			this._verifyHost(options.host, hashedKey, callback, resolve).then();
+			return undefined;
+		};
 
 		// options['authHandler'] = (methodsLeft : string[], partialSuccess : boolean, callback) => {
 		//   console.log("methodsLeft",methodsLeft);
@@ -125,13 +161,79 @@ export class SSSHClient {
 		return options;
 	}
 
+	static validHostKeysAlgo() {
+		return [
+			'RSA'
+		];
+	}
+
+	verifyHost(): Promise<'valid' | 'invalid' | 'unregistered'> {
+		return new Promise((resolve, reject) => {
+			this.ssh_config = this._setDefaults(this.options, resolve);
+			this.conn.connect(this.ssh_config);
+		});
+	}
+
+	/**
+	 * Tries to find the hashedKey in the saved key, if they key hasn't been validated,
+	 * it returns unregistered
+	 * */
+	async _verifyHost(host: string, hashedKey, callback, resolve) : void {
+		// callback is for async purposes
+		this.shouldConect = callback;
+
+
+		var knownHost = new KnownHosts();
+		var res = await knownHost.exist(host);
+		if (!res) {
+			resolve({ state : 'unregistered', hashedKey});
+		} else {
+			var fired = false;
+			var hostsObj: HostKey[] = await knownHost.getHost(host);
+			hostsObj.forEach(hostObj => {
+				const buffer = Buffer.from(hostObj.hash, 'base64');
+				const bufString = buffer.toString('hex');
+				if (bufString === hashedKey) {
+					resolve({ state: 'valid', hashedKey });
+					fired = true;
+				}
+			});
+			if (!fired){
+				resolve({ state: 'invalid', hashedKey });
+			}
+		}
+		console.log("waiting to verify");
+	}
+
+	/**
+	 * Add a given host to the list, but a hash of the host key should be provided to verify identity
+	 * It's necessary to test the hash again because someone could have faked hostKey but we already have
+	 * hashedKey and the user is supposed to test it's validity before this step so testing equality should help
+	 * prevent that attack
+	 * */
+	async registerHost(host: string, hostKey: string, hashedKey: string) : Promise<void> {
+		var knownHost = new KnownHosts();
+		var hostKeyObj = await knownHost.getHostKeyFromStr(hostKey);
+
+		const buffer = Buffer.from(hostKeyObj.hash, 'base64');
+		const bufString = buffer.toString('hex');
+
+		if (bufString === hashedKey) {
+			return await knownHost.addHost(host, hostKey);
+		} else {
+			throw 'Key Hash doesn\'t match ';
+		}
+
+	}
+
 	constructor(options) {
 		console.log(options);
 		this.conn = Client();
-		this.ssh_config = this._setDefaults(options);
+		this.options = options;
 	}
 
-	disconnect(){
+
+	disconnect() {
 		this.conn.destroy();
 		this.isConnected = false;
 	}
@@ -140,7 +242,6 @@ export class SSSHClient {
 		return new Promise((resolve, reject) => {
 			this.conn.sftp((err, sftp) => {
 				if (err) {
-					console.log('err', err);
 					resolve(null);
 				}
 				resolve(sftp);
@@ -150,7 +251,7 @@ export class SSSHClient {
 
 	start(): Promise<boolean> {
 		return new Promise((resolve, reject) => {
-			this.conn.connect(this.ssh_config);
+			this.resolve = resolve;
 			this.conn.on('ready', async () => {
 				this.isConnected = true;
 
@@ -158,6 +259,19 @@ export class SSSHClient {
 				await this._createPendingConnections();
 				resolve(this.isConnected);
 			});
+			this.shouldConect(true);
+		});
+
+	}
+
+	getPublicKey(): Promise<PublicKeyShare> {
+		return new Promise((resolve, reject) => {
+			// TODO: make port variable
+			http.get(`http://${this.options.host}:${2000}/pubKey`,  (res) =>{
+				res.on('data', d => {
+					resolve( JSON.parse(d.toString())); // as PublicKeyShare
+				});
+			}).on('error', reject);
 		});
 	}
 
@@ -243,4 +357,11 @@ export class SSSHClient {
 			console.log('channel not in map');
 		}
 	}
+}
+
+
+export class PublicKeyShare {
+	Key : string;
+	Hash : string;
+	Mnemonic : string;
 }

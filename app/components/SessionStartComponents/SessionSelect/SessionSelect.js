@@ -1,12 +1,12 @@
 import React, { Component, Dispatch } from 'react';
 import { connect } from 'react-redux';
-import type { DispatchableComponentInterface } from '../../Models/model.utils';
-import type { SessionModel } from '../../Models/Session';
-import ssh from '../../Services/SSH';
-import { Session } from '../BuildingBlocks/Session/Session';
-import { HorizontalLayout, VerticalLayout } from '../BuildingBlocks/GUI/Layouts/Layouts';
-import { CIconButton } from '../BuildingBlocks/GUI/IconButton';
-import { ClickableDiv } from '../BuildingBlocks/GUI/ClickableDiv';
+import type { DispatchableComponentInterface } from '../../../Models/model.utils';
+import type { SessionModel } from '../../../Models/Session';
+import ssh from '../../../Services/SSH/index';
+import { Session } from '../../BuildingBlocks/Session/Session';
+import { HorizontalLayout, VerticalLayout } from '../../BuildingBlocks/GUI/Layouts/Layouts';
+import { CIconButton } from '../../BuildingBlocks/GUI/IconButton';
+import { ClickableDiv } from '../../BuildingBlocks/GUI/ClickableDiv';
 
 export interface SessionProps extends DispatchableComponentInterface {
 	sessions?: SessionModel[];
@@ -32,6 +32,11 @@ class SessionSelect extends React.Component<SessionProps, any> {
 		dispatch(ssh.actions.selectSession());
 	}
 
+	onBack(){
+		const { dispatch } = this.props;
+		dispatch(ssh.actions.disconnect());
+	}
+
 	render() {
 		const { sessions } = this.props;
 		const { dispatch } = this.props;
@@ -55,7 +60,7 @@ class SessionSelect extends React.Component<SessionProps, any> {
 		});
 		return (
 			<VerticalLayout>
-				<ClickableDiv flex={5} style={{height:"100%"}}>
+				<ClickableDiv flex={5} style={{height:"100%"}}  onClick={() => this.onBack()}>
 					<HorizontalLayout>
 						<CIconButton type={'back'}/>
 						back

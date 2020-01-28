@@ -40,7 +40,9 @@ export class StoredServer extends Component {
 
 	onClick(){
 		const { dispatch } = this.props;
-		dispatch(ssh.actions.startConnection(this.returnServer()));
+		dispatch(ssh.actions.selectServer(this.returnServer()));
+		dispatch(ssh.actions.verifyConnection(this.returnServer()));
+		//dispatch(ssh.actions.startConnection(this.returnServer()));
 	}
 
 	onDeleteClick(e){

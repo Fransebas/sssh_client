@@ -213,7 +213,7 @@ class AdminMenu extends Component {
 
     var listShowing = null;
     if (showList === 'servers')
-      listShowing = <ServerList servers={servers} onEditClick={(s) => this.onServerEdit(s)} dispatch={dispatch}> </ServerList>;
+      listShowing = <ServerList servers={servers} onEditClick={(s) => this.onServerEdit(s)} > </ServerList>;
     if (showList === 'keys')
       listShowing = <KeyList    keys={keys}       onEditClick={(k) => this.onKeyEdit(k)}> </KeyList>;
 
