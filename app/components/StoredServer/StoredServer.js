@@ -27,50 +27,53 @@ export class StoredServer extends Component {
 	constructor(props) {
 		super(props);
 		this.state = {
-			showOptions : false,
+			showOptions: false
 		};
 	}
 
-	returnServer() : Server {
+	returnServer(): Server {
 		const { keys } = this.props;
-		const { name, host, username, password, port,keyid } = this.props;
+		const { name, host, username, password, port, keyid } = this.props;
 		var key = keyid ? keys[keyid] : null;
 		return { name, host, username, password, key, keyid, port };
 	}
 
-	onClick(){
+	onClick() {
 		const { dispatch } = this.props;
 		dispatch(ssh.actions.selectServer(this.returnServer()));
 		dispatch(ssh.actions.verifyConnection(this.returnServer()));
 		//dispatch(ssh.actions.startConnection(this.returnServer()));
 	}
 
-	onDeleteClick(e){
+	onDeleteClick(e) {
 		e.stopPropagation();
 		const { dispatch } = this.props;
-		dispatch(localStorage.actions.deleteServer(this.returnServer()))
+		dispatch(localStorage.actions.deleteServer(this.returnServer()));
 	}
 
-	toggleOptions(e){
+	toggleOptions(e) {
 		e.stopPropagation();
 		const { showOptions } = this.state;
-		this.setState({showOptions : !showOptions})
+		this.setState({ showOptions: !showOptions });
 	}
 
-	render(){
+	render() {
 		const { showOptions } = this.state;
-		const { name, host, username, onEdit = () => {} } = this.props;
+		const {
+			name, host, username, onEdit = () => {
+			}
+		} = this.props;
 		const options = (
 			<>
 				<IconButton onClick={(e) => {
 					e.stopPropagation();
 					this.onDeleteClick(e);
 				}}>
-					<Delete htmlColor={Theme.plugin.color} > </Delete>
+					<Delete htmlColor={Theme.plugin.color}> </Delete>
 				</IconButton>
 				<IconButton onClick={(e) => {
 					e.stopPropagation();
-					onEdit(this.returnServer())
+					onEdit(this.returnServer());
 				}}>
 					<Edit htmlColor={Theme.plugin.color}> </Edit>
 				</IconButton>

@@ -1,17 +1,17 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import FileSelector from './FileSelector';
-import { Title } from '../BuildingBlocks/GUI/Title';
-import { Input } from '../BuildingBlocks/GUI/Input';
-import { HorizontalLayout, VerticalLayout } from '../BuildingBlocks/GUI/Layouts/Layouts';
-import { Subtitle } from '../BuildingBlocks/GUI/Subtitle';
-import type { ComponentInterface } from '../../Models/model.utils';
-import type { SessionModel } from '../../Models/Session';
-import { LinearLoading } from '../BuildingBlocks/GUI/Loading';
-import { ErrorText } from '../BuildingBlocks/GUI/ErrorText';
-import { CButton } from '../BuildingBlocks/GUI/CButton/CButton';
-import SFTP from '../../Services/SFTP';
-import { Theme } from '../../Themes/Themes';
+import FileSelector from '../../../LocalFiles/Components/FileSelector';
+import { Title } from '../../../../components/BuildingBlocks/GUI/Title';
+import { Input } from '../../../../components/BuildingBlocks/GUI/Input';
+import { HorizontalLayout, VerticalLayout } from '../../../../components/BuildingBlocks/GUI/Layouts/Layouts';
+import { Subtitle } from '../../../../components/BuildingBlocks/GUI/Subtitle';
+import type { ComponentInterface } from '../../../../Models/model.utils';
+import type { SessionModel } from '../../../../Models/Session';
+import { LinearLoading } from '../../../../components/BuildingBlocks/GUI/Loading';
+import { ErrorText } from '../../../../components/BuildingBlocks/GUI/ErrorText';
+import { CButton } from '../../../../components/BuildingBlocks/GUI/CButton/CButton';
+import SFTP from '../../index';
+import { Theme } from '../../../../Themes/Themes';
 
 interface FileCreatorProps extends ComponentInterface {
 

@@ -4,20 +4,21 @@ import className from 'classnames';
 import './XTerm.css';
 import * as fit from 'xterm/lib/addons/fit/fit';
 import { connect } from 'react-redux';
-import '../../../node_modules/xterm/dist/xterm.css';
+import '../../../../node_modules/xterm/dist/xterm.css';
 import ResizeObserver from 'react-resize-observer';
 
-import terminal from '../../Services/Terminal';
+import terminal from '../../../Services/Terminal';
 
-import { sshClient } from '../../Services/utils';
-import { terminalList } from '../../NonReduxServices/TerminalKeeper/TerminalKeeper';
+import { sshClient } from '../../../Services/utils';
+import { terminalList } from '../../../NonReduxServices/TerminalKeeper/TerminalKeeper';
 
 
 class XTerm extends React.Component {
-	xterm;
-	container : JSX.Element;
+	xterm : Terminal;
+	container: JSX.Element;
 
 	constructor(props, context) {
+		console.log("XTerm constructor");
 		super(props, context);
 		this.state = {
 			isFocused: false
@@ -29,8 +30,25 @@ class XTerm extends React.Component {
 	}
 
 
+	async init(){
+		// TODO this only work once
+		this.sshClient = sshClient;
+		this.xterm = new Terminal();
+
+		this.xterm.open(this.container);
+
+		this.xterm.on('data', this.onInput);
+		this.xterm.on('resize', this.onResize);
+
+		await this.sshClient.openChannel('terminal', (data) => {
+			this.xterm && this.xterm.write(data);
+		});
+		await this.sshClient.openChannel("terminal.resize", () => {});
+	}
+
 	componentDidMount() {
-		this.xterm = terminalList.link('abc', this.container);
+		//this.xterm = terminalList.link('abc', this.container);
+		this.init().then();
 
 
 		if (this.props.addons) {
@@ -60,7 +78,7 @@ class XTerm extends React.Component {
 
 	componentWillUnmount() {
 		// is there a lighter-weight way to remove the cm instance?
-
+		this.xterm.dispose();
 	}
 
 	// componentWillReceiveProps(nextProps) {
@@ -124,6 +142,7 @@ class XTerm extends React.Component {
 
 	onResize() {
 		// Send a socket message here of a resize
+		console.log("Xterm resize");
 		if (this.xterm) {
 			this.xterm && sshClient.sendRequest('terminal.resize', JSON.stringify({
 				X: this.container.clientWidth,
@@ -150,20 +169,20 @@ class XTerm extends React.Component {
 
 	render() {
 		const terminalClassName = 'myTerminal';
+		this.onResize();
 		return (
-			<React.Fragment>
-				<div id={terminalClassName} ref={ref => (this.container = ref)} className={terminalClassName}>
-					<ResizeObserver onResize={() => this.onResize()}> </ResizeObserver>
-				</div>
-			</React.Fragment>
 
+			<div id={terminalClassName} ref={ref => (this.container = ref)} className={terminalClassName}>
+				<ResizeObserver onResize={() => this.onResize()}> </ResizeObserver>
+			</div>
 		);
 	}
 }
 
 function mapStateToProps(state) {
 	return {
-		...state.terminal
+		...state.terminal,
+		...state.disconnect
 	};
 }
 

@@ -11,9 +11,10 @@ const inline = {
 };
 
 const divStyle = {
-	padding: '10px',
+	//padding: '10px',
 	display: 'flex',
-	alignItems: 'center'
+	alignItems: 'center',
+	height:"100%"
 };
 
 const theme = createMuiTheme({
@@ -42,7 +43,7 @@ export interface InputProps extends ComponentInterface {
 	name: string;
 	value?: any; // Starting value
 	onChange: (val: any) => void;
-	onKeyDown?: (key : string) => void;
+	onKeyDown?: (key: string) => void;
 	type: 'textarea' | 'text'; // and more hehe
 	sep?: string; // separator between label and input
 	// children is the label
@@ -53,13 +54,13 @@ export function Input({ name, value, type, onChange, children, sep = ':', style,
 	if (type === 'textarea') {
 		return (
 			<div style={divStyle}>
-				<Subtitle>{children}{sep} </Subtitle>
+				{children ? <Subtitle>{children}{sep} </Subtitle> : null}
 				<textarea value={value} onChange={(e) => {
 					var val = {};
 					val[name] = e.target.value;
 					onChange(val);
 				}}>
-        </textarea>
+                </textarea>
 			</div>
 		);
 	}
@@ -68,7 +69,7 @@ export function Input({ name, value, type, onChange, children, sep = ':', style,
 		...style,
 		...inline
 	};
-	if (type === 'text') {
+	if (type === 'text' || type === 'password') {
 		istyle = {
 			...istyle,
 			backgroundColor: '#363636',
@@ -81,7 +82,7 @@ export function Input({ name, value, type, onChange, children, sep = ':', style,
 
 	return (
 		<div style={divStyle}>
-			<Subtitle style={inline}>{children}{sep} </Subtitle>
+			{children ? (<Subtitle style={inline}>{children}{sep} </Subtitle>) : null}
 			<input style={istyle} type={type} value={value} onChange={(e) => {
 				var val = {};
 				val[name] = e.target.value;
@@ -91,5 +92,10 @@ export function Input({ name, value, type, onChange, children, sep = ':', style,
 			/>
 		</div>
 	);
+}
 
+export function IconText({}) {
+	return (
+		{ /*<Input _divStyle={} name={} onChange={} type={}/>*/ }
+	);
 }

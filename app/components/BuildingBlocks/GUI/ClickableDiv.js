@@ -13,15 +13,16 @@ const styleNoHover = {
 };
 
 
-interface ClickableDivInterface extends ComponentInterface {
+interface ClickableDivProps extends ComponentInterface {
 	styleOnHover? : React.CSSProperties;
 	onDoubleClick? : (e?:any) => void;
 	onClick? : (e?:any) => void;
+	selected : boolean;
 }
 
-export function ClickableDiv({ children, style, styleOnHover = styleHover , onDoubleClick, onClick } : ClickableDivInterface) {
+export function ClickableDiv({ children, selected = false, style, styleOnHover = styleHover , onDoubleClick, onClick } : ClickableDivProps) {
 	const [ hover, setHover ] = useState(false);
-	var hoverStyle = hover ? styleOnHover: styleNoHover;
+	var hoverStyle = selected || hover ? styleOnHover: styleNoHover;
 
 	return (
 		<div style={{...hoverStyle, ...style}}

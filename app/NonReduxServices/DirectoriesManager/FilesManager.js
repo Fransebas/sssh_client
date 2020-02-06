@@ -7,9 +7,9 @@ function isMac() : boolean{
 
 const homedir = require('os').homedir();
 
-export class DirectoriesManager {
+export class FilesManager {
 
-	static configFolder(path : string){
+	configFolder(path : string){
 		var dir;
 		if (isMac()){
 			dir = `${homedir}/Library/Application\ Support/sssh_client`;
@@ -27,8 +27,16 @@ export class DirectoriesManager {
 		return dir
 	}
 
-	static variableFolder(path : string){
+	variableFolder(path : string){
 		var dir = "/var/ssh_client";
+
+		if (isMac()){
+			dir = `${homedir}/Library/Application\ Support/sssh_client/var`;
+		} else {
+			dir = "/var/ssh_client";
+		}
+
+
 		if (!fs.existsSync(dir)){
 			fs.mkdirSync(dir);
 		}

@@ -59,7 +59,7 @@ class SessionSelect extends React.Component<SessionProps, any> {
 			);
 		});
 		return (
-			<VerticalLayout>
+			<VerticalLayout stretch={true}>
 				<ClickableDiv flex={5} style={{height:"100%"}}  onClick={() => this.onBack()}>
 					<HorizontalLayout>
 						<CIconButton type={'back'}/>

@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
-import LocalFile from '../../Services/LocalFiles';
+import LocalFile from '../index';
 import { connect } from 'react-redux';
-import { CButton } from '../BuildingBlocks/GUI/CButton/CButton';
+import { CButton } from '../../../components/BuildingBlocks/GUI/CButton/CButton';
 
 
 function FileCreator(props) {

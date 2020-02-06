@@ -1,10 +1,11 @@
 import React, { Component, Dispatch } from 'react';
 import { connect } from 'react-redux';
-import type { DispatchableComponentInterface } from '../../Models/model.utils';
+import type { DispatchableComponentInterface } from '../../../Models/model.utils';
 
-import { editors } from '../../Services/TextEditor/TextEditorService/TextEditorService';
-import CommandLine, { InputManager } from '../BuildingBlocks/CommandLine/CommandLine';
-import { textEditorActions } from '../../Services/TextEditor/textEditor.actions';
+import { editors } from '../TextEditorService/TextEditorService';
+import CommandLine, { InputManager } from '../../../components/BuildingBlocks/CommandLine/CommandLine';
+import { textEditorActions } from '../textEditor.actions';
+import ResizeObserver from "react-resize-observer";
 
 export interface TextEditorProps extends DispatchableComponentInterface {
 
@@ -21,7 +22,8 @@ class TextEditor extends React.Component<TextEditorProps, any> {
 			prompt: ':',
 			inputSuggest: '',
 			state: 'cmnd',
-			stdout: 'Hello'
+			stdout: 'Hello',
+			height:0
 		};
 	}
 
@@ -45,23 +47,29 @@ class TextEditor extends React.Component<TextEditorProps, any> {
 		editors.link('abc', this.container);
 	}
 
+	sizeChange({width, height}){
+		this.setState({height})
+	}
+
 	render() {
-		const { stdout, prompt, inputSuggest } = this.state;
+		const { stdout, prompt, inputSuggest, height } = this.state;
 
 		return (
 			<div style={{
-				height: '100%'
+				height: '100%',
 			}}>
+				<ResizeObserver onResize={(rect) => {
+					this.sizeChange({ width: rect.width, height: rect.height });
+				}}> </ResizeObserver>
+
 				<div style={{
-					height: '85%',
-					width: '100%'
+					height : height - 40 + 1
 				}} ref={ref => (this.container = ref)}>
 				</div>
 				<div style={{
-					height: '15%',
-					width: '100%'
+					height: '40px'
 				}}>
-					<CommandLine getInputManager={(im) => this.onInputManager(im)} rows={2} scrollback={1}/>
+					<CommandLine getInputManager={(im) => this.onInputManager(im)} rows={3} scrollback={1}/>
 				</div>
 			</div>
 		);

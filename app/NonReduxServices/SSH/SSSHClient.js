@@ -202,7 +202,6 @@ export class SSSHClient {
 				resolve({ state: 'invalid', hashedKey });
 			}
 		}
-		console.log("waiting to verify");
 	}
 
 	/**
@@ -252,6 +251,10 @@ export class SSSHClient {
 	start(): Promise<boolean> {
 		return new Promise((resolve, reject) => {
 			this.resolve = resolve;
+			this.conn.on('error', (e) => {
+				console.log("e", e);
+				reject(e);
+			});
 			this.conn.on('ready', async () => {
 				this.isConnected = true;
 
@@ -284,7 +287,8 @@ export class SSSHClient {
 			// i.e. shell, exec, etc..
 			// but I'm going to use sell because only receives one argument namely the function
 			this.conn.exec(tag, (err, channel) => {
-				console.log('channel created', { err, channel });
+				//
+				// console.log('channel created', { err, channel });
 				channel.on('data', (data) => {
 					//console.log("message  recieved", { tag, data });
 					const encoder = new util.TextDecoder();
@@ -354,7 +358,8 @@ export class SSSHClient {
 		if (tag in this.channels) {
 			this.channels[tag].write(data);
 		} else {
-			console.log('channel not in map');
+			console.log("this.channels",this.channels);
+			console.log(`channel ${tag} not in map`);
 		}
 	}
 }

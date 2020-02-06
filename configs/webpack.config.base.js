@@ -52,7 +52,7 @@ export default {
 		new webpack.EnvironmentPlugin({
 			NODE_ENV: 'production'
 		}),
-		new MonacoWebpackPlugin(),
+		//new MonacoWebpackPlugin(),
 		new webpack.NamedModulesPlugin()
 	]
 };

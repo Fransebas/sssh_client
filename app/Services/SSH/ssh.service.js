@@ -1,8 +1,6 @@
 import { sftpClient } from './../utils';
 import { sshClient } from './../utils';
 import { randomString } from '../utils';
-import { Server } from '../../Models/Server';
-import { sshConstants } from './ssh.constants';
 import type { SessionModel } from '../../Models/Session';
 
 export const sshService = {
@@ -18,12 +16,6 @@ export const sshService = {
 	startConnection: async () : Promise<boolean> => {
 		await sshClient.startClient();
 		await sftpClient.start();
-		// try {
-		// 	await sshClient.sendRequest('session', sessionID);
-		// } catch (e) {
-		// 	console.log('e', e);
-		// }
-		//console.log('request sended');
 		return true;
 	},
 	selectSession: async (sessionID?: string = null) : Promise<SessionModel> => {

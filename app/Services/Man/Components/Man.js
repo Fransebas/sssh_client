@@ -1,6 +1,7 @@
 import React, {Component} from 'react';
 import {connect} from 'react-redux';
-import {Theme} from "../../Themes/Themes";
+import {Theme} from "../../../Themes/Themes";
+import { Loading } from '../../../components/BuildingBlocks/GUI/Loading';
 
 
 const parentDiv = {
@@ -19,6 +20,9 @@ class Man extends Component {
 
     render(){
         const {manpage} = this.props;
+
+        if (manpage === "" || manpage === null || manpage === undefined)
+        	return (<Loading/>);
 
         return (
             <div style={parentDiv} dangerouslySetInnerHTML={{ __html: manpage}}>

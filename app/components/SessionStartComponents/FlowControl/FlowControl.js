@@ -12,6 +12,7 @@ import SessionSelect from '../SessionSelect/SessionSelect';
 import { SSH_STATES } from '../../../Services/SSH/ssh.reducer';
 import AdminMenu from '../../AdminMenu/AdminMenu';
 import MainScreen from '../../MainScreen/MainScreen';
+import { Loading } from '../../BuildingBlocks/GUI/Loading';
 
 export interface ValidateNewServerProps extends DispatchableComponentInterface {
 	state : string;
@@ -37,7 +38,7 @@ class FlowControl extends React.Component<ValidateNewServerProps, any> {
 	}
 
 	render() {
-		const { state } = this.props;
+		const { state, waiting } = this.props;
 
 		switch (state) {
 			case SSH_STATES.LOGGED_OUT:
@@ -45,12 +46,14 @@ class FlowControl extends React.Component<ValidateNewServerProps, any> {
 			case SSH_STATES.CONNECTED_WITH_SESSION:
 				return (<MainScreen/>);
 			case SSH_STATES.VALID_KEY:
-				return (<p> Loading </p>);
+				return (<Loading/>);
 			case SSH_STATES.VERIFYING:
 				return (<ValidateNewServer/>);
 			case SSH_STATES.INVALID_KEY:
 				return (<p> Invalid!!!!!!! </p>);
 			case SSH_STATES.CONNECTED_NO_SESSION:
+				if (waiting)
+					return (<Loading/>);
 				return (<SessionSelect/>);
 			default:
 				return (<p> Loading </p>);

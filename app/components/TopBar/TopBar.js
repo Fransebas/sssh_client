@@ -15,13 +15,14 @@ import type { SessionModel } from '../../Models/Session';
 
 
 var divStyle = {
-	height: '5%',
+	height: '25px',
 	width: '100%',
 	display: 'flex',
 	justifyContent: 'space-between',
 	color: Theme.plugin.color,
 	backgroundColor: Theme.plugin.backgroundColor,
-	alignItems: 'center'
+	alignItems: 'center',
+	borderBottom: '1px solid ' + Theme.detailsColor,
 };
 
 var topItem = {};

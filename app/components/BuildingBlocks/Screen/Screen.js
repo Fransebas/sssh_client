@@ -1,11 +1,10 @@
 import React, { Component, Dispatch } from 'react';
 import { connect } from 'react-redux';
-//import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import type { ComponentInterface } from '../../../Models/model.utils';
 import 'react-tabs/style/react-tabs.css';
+import { Tabs } from '../GUI/Tabs';
+import ResizeObserver from 'react-resize-observer';
 
-import Tabs from '@material-ui/core/Tabs';
-import Tab from '@material-ui/core/Tab';
 
 export interface TabProps extends ComponentInterface {
 	name: string;
@@ -33,35 +32,42 @@ export class Screen extends React.Component<ScreenProps, any> {
 	constructor(props) {
 		super(props);
 		this.state = {
-			selectedTab: 0
+			selectedTab: 0,
+			mainHeight: 300
 		};
 	}
 
-	onTabChange(event, newValue) {
+	onTabChange(newValue) {
 		this.setState({ selectedTab: newValue });
 	}
 
+
+	sizeChange({ width, height }) {
+		const { mainHeight } = this.state;
+		this.setState({ mainHeight: height });
+	}
+
 	render() {
-		const { selectedTab } = this.state;
+		const { selectedTab, mainHeight } = this.state;
 		const { children, style } = this.props;
 
 		var children2 = children;
 		if (!Array.isArray(children2))
 			children2 = [children2];
 
-		const titles: JSX.Element[] = children2.map((e: CTab) => <Tab
-			style={{ ...style }} label={e.props.name}> </Tab>);
-
-		console.log('selectedTab', selectedTab);
+		// const titles: JSX.Element[] = children2.map((e: CTab) => <Tab
+		// 	style={{ ...style }} label={e.props.name}> </Tab>);
+		const titles: string[] = children2.map((e: CTab) => e.props.name);
 		const tabsDOM: JSX.Element[] = children2.map((e: CTab, i) => {
 				var style = {
-					height: '90%',
+					height: (mainHeight - 20  + 2 ),
+					width: '100%'
 				};
 				if (i !== selectedTab) {
-					style["position"] = "absolute";
-					style["top"] = 9999;
-					style["height"] = "100px";
-					style["width"] = "500px";
+					style['position'] = 'absolute';
+					style['top'] = 9999;
+					style['height'] = '100px';
+					style['width'] = '500px';
 				}
 				return (
 					<div style={style}>
@@ -70,19 +76,24 @@ export class Screen extends React.Component<ScreenProps, any> {
 				);
 			}
 		);
-
 		return (
-			<div style={{
-				height: '100%'
-			}}>
+			<div
+			     style={{
+				     height: '100%',
+				     position: 'relative'
+			     }}>
+				<ResizeObserver onResize={(rect) => {
+					this.sizeChange({ width: rect.width, height: rect.height });
+				}}> </ResizeObserver>
 				<div style={{
-					height: '10%'
+					height: 20
 				}}>
 					<Tabs value={selectedTab}
-					      onChange={(event, newValue) => this.onTabChange(event, newValue)}
+					      tabs={titles}
+					      onChange={(newValue) => this.onTabChange(newValue)}
 						// aria-label="disabled tabs example"
 					>
-						{titles}
+						{/*{titles}*/}
 					</Tabs>
 				</div>
 				{tabsDOM}
