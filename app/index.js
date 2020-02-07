@@ -6,12 +6,15 @@ import { configureStore, history } from './store/configureStore';
 import './app.global.css';
 import MainScreen from './components/MainScreen/MainScreen'
 import {CustomWebSocket} from './NonReduxServices/CustomSocket/CustomWebSocket'
+import { SSHMUltithreadClient } from './NonReduxServices/SSH/SSHMultithread/SSHInterface';
 
 //const middleware = (createStore);
 
 const store = configureStore({ action : "" });
 
 const AppContainer = process.env.PLAIN_HMR ? Fragment : ReactHotAppContainer;
+
+const aux = new SSHMUltithreadClient();
 
 render(
   <AppContainer>
@@ -32,9 +35,4 @@ if (module.hot) {
       document.getElementById('root')
     );
   });
-}
-
-
-function sshTest() {
-
 }
