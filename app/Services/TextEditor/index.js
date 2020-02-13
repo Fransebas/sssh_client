@@ -1,6 +1,10 @@
 import { textEditorActions } from './textEditor.actions';
 import { textEditorConstants } from './textEditor.constants';
 import textEditorReducer, { initialState } from './textEditor.reducer';
+import { CModule } from '../types';
+import terminalReducer from '../Terminal/terminal.reducer';
+import { terminalConstants } from '../Terminal/terminal.constants';
+import { terminalActions } from '../Terminal/terminal.actions';
 
 const textEditor = {
 	name: 'textEditor',
@@ -10,4 +14,28 @@ const textEditor = {
 	initialState: initialState
 };
 
-export default textEditor;
+//export default textEditor;
+
+export class TextEditor extends CModule {
+	name: 'textEditor';
+
+	getName() : string {
+		return this.name;
+	}
+
+	reduce(state :any, action : any) : any {
+		return textEditorReducer(state, action);
+	}
+
+	constants = textEditorConstants;
+
+	getInitialState() : any {
+		return initialState;
+	}
+
+	dispatchActions() {
+		return textEditorActions;
+	}
+}
+
+export default TextEditor;

@@ -6,8 +6,8 @@ import { sshClient } from './../utils';
 import { createSSSHAction } from '../utils';
 import fs from "fs";
 import { FilesManager } from '../../NonReduxServices/DirectoriesManager/FilesManager';
-import { rCommandsService } from '../RecentCommands/recent-commands.service';
-import { recentCommandsConstants } from '../RecentCommands/recent-commands.constants';
+import { rCommandsService } from '../History/recent-commands.service';
+import { recentCommandsConstants } from '../History/recent-commands.constants';
 
 
 export const commandsListService = {

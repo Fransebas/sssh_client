@@ -1,4 +1,8 @@
-const FOLDER = "directory";
+export const FOLDER = "directory";
+
+export function isFolder(file: FileModel) {
+	return file.type === FOLDER;
+}
 
 export class FileModel {
     path = "";
@@ -60,8 +64,7 @@ export class FileModel {
         });
 
         var typeKeys = Object.keys(types);
-        typeKeys.forEach(k => files = [...files, ...types[k]])
-
+        typeKeys.forEach(k => files = [...files, ...types[k]]);
 
         return files;
     }

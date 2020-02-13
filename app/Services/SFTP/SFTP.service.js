@@ -19,12 +19,7 @@ export const filesService = {
     return { files : fileRes, path, nextStack : null };
   },
   getFileInfo : async (path) => {
-    var res = await sftpClient.info(path);
-    return {
-      isDirectory : res.isDirectory(),
-      isFile : res.isFile(),
-      isSymbolicLink : res.isSymbolicLink()
-    };
+    return await sftpClient.info(path);
   },
   scpDownload : async (remotePath, localPath, step?: (percentage : number) => void) => {
     await sftpClient.dowload(remotePath, localPath, step);

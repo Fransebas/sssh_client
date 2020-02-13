@@ -12,7 +12,7 @@ import { CTab, Screen } from '../BuildingBlocks/Screen/Screen';
 import { Theme } from '../../Themes/Themes';
 import TextEditor from '../../Services/TextEditor/Components/TextEditor';
 import ResizeObserver from 'react-resize-observer';
-import RecentCommandsMenu from '../../Services/RecentCommands/Components/RecentCommandMenu';
+import RecentCommandsMenu from '../../Services/History/Components/RecentCommandMenu';
 import CommandListMenu from '../../Services/CommandList/Components/CommandListMenu.component';
 
 

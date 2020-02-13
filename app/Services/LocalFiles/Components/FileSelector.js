@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import LocalFile from '../index';
 import { connect } from 'react-redux';
 import { CButton } from '../../../components/BuildingBlocks/GUI/CButton/CButton';
+import type { ComponentInterface } from '../../../Models/model.utils';
 
 
 function FileCreator(props) {
@@ -12,7 +13,21 @@ var inputStyle = {
 	display: 'none'
 };
 
-export class FileSelector extends Component {
+interface FileSelectorProps extends ComponentInterface{
+	// Return the file path when selected
+	onChange : (s : string) => void;
+
+	// If the user can select folders of only files
+	isFolder?: boolean;
+
+	// returns the function that triggers the click
+	activate?: ( f : () => void ) => void;
+
+	// whatever you want the button or a hidden file selector
+	visible?: boolean;
+}
+
+export class FileSelector extends Component<FileSelectorProps, any> {
 
 	inputRef : JSX.Element;
 
@@ -31,11 +46,23 @@ export class FileSelector extends Component {
 		this.inputRef.click();
 	}
 
+	componentDidMount(){
+		const {  activate } = this.props;
+		activate(() => this._onClick());
+	}
+
 	render() {
 		// htmlFor="file"
-		const { children, onChange, isFolder = true } = this.props;
+		const { children, onChange, isFolder = true, visible = true } = this.props;
+
+		var divStyle = {};
+		if (!visible){
+			divStyle ={
+				display: 'none',
+			}
+		}
 		return (
-			<div>
+			<div style={divStyle}>
 				<CButton onClick={() => this._onClick()}> {children} </CButton>
 				{/*webkitdirectory="true"*/}
 				<input ref={(ref) => this.inputRef = ref} webkitdirectory={isFolder ? "true" : null} id={'file'} style={inputStyle}  type="file" name="myFile"

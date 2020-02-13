@@ -1,13 +1,78 @@
-import { Service } from '../types';
-import manReducer, {initialState}  from './Man.reducer';
-import { manActions, manConstants } from './Man.service';
+import { CModule, Service } from '../types';
+import manReducer, { initialState } from './Man.reducer';
+import { manActions, manConstants, manService } from './Man.service';
+import { createStandardAction, sshClient } from '../utils';
+import { Constants } from '../../reducers/Utils';
 
 const man: Service = {
-	name: 'man'	,
-	reducer : manReducer,
-	constants : manConstants,
-	actions : manActions,
-	initialState : initialState,
+	name: 'man',
+	reducer: manReducer,
+	constants: manConstants,
+	actions: manActions,
+	initialState: initialState
 };
 
-export default man;
+//export default man;
+
+export type FETCH_MANUAL_VALUE = string;
+export type DISPLAY_VALUE = string;
+
+
+export class Man extends CModule {
+
+	static PUBLIC_INTERFACE = {
+		FETCH_MANUAL: 'FETCH_MANUAL',
+		DISPLAY: 'DISPLAY'
+	};
+
+	name: 'man';
+
+	getName(): string {
+		return this.name;
+	}
+
+	reduce(state: any, action: any): any {
+		return manReducer(state, action);
+	}
+
+	static constants = {
+		DISPLAY: 'DISPLAY',
+		...Constants('MAN', [
+			'GET_PAGE'
+		])
+	};
+
+	getInitialState(): any {
+		return initialState;
+	}
+
+
+	messageReceived(action: string, value: any, dispatch) {
+		switch (action) {
+			case Man.PUBLIC_INTERFACE.FETCH_MANUAL:
+				dispatch(this.dispatchActions.getManPage(value));
+				break;
+			case Man.PUBLIC_INTERFACE.DISPLAY:
+				dispatch(this.dispatchActions.display(value));
+				break;
+		}
+	}
+
+	async getManPage(cmnd: string) {
+		return await sshClient.sendRequest('man', cmnd);
+	}
+
+	dispatchActions() {
+		return {
+			getManPage: createStandardAction(this.getManPage, Man.constants, 'MAN_GET_PAGE', 'manpage'),
+			display: (manpage: string) => {
+				return {
+					manpage,
+					type: constants.DISPLAY
+				};
+			}
+		};
+	}
+}
+
+export default Man;

@@ -8,5 +8,4 @@ export const recentCommandsActions = {
 	getLocalCommand: createStandardAction(rCommandsService.getLocalCommand, recentCommandsConstants, 'RC_GET_LOCAL_COMMAND', 'localCommands'),
 	saveLocalCommand: createStandardAction(rCommandsService.saveLocalCommand, recentCommandsConstants, 'RC_SAVE_LOCAL_COMMAND', 'localCommands'),
 	deleteLocalCommand: createStandardAction(rCommandsService.deleteLocalCommand, recentCommandsConstants, 'RC_DELETE_LOCAL_COMMAND', 'localCommands')
-
 };

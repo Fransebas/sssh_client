@@ -7,14 +7,14 @@ import man from '../Services/Man';
 import Files from '../Services/SFTP';
 import LocalFiles from '../Services/LocalFiles';
 import terminal from '../Services/Terminal';
-import recentCommands from '../Services/RecentCommands';
+import recentCommands from '../Services/History';
 import { ssh } from '../Services/SSH';
 import localStorage from '../Services/LocalStorage';
 import globalVariables from '../Services/GlobalVariables';
-import type { Service } from '../Services/types';
 import commandList from '../Services/CommandList';
 import textEditor from '../Services/TextEditor';
 import { API } from '../NonReduxServices/API/API';
+import { CModule } from '../Services/types';
 
 
 /**
@@ -48,7 +48,7 @@ export default function createRootReducer(history: History) {
 		disconnect : disconnect
 	};
 	const initialState = {};
-	const services : Service[] = [
+	const services : CModule[] = [
 		globalVariables,
 		localStorage,
 		ssh,
@@ -59,12 +59,13 @@ export default function createRootReducer(history: History) {
 		man,
 		commandList,
 		textEditor,
-
 	];
-	services.forEach((service : Service) => {
-		reducers[service.name] = service.reducer;
-		initialState[service.name] = {...service.initialState};
-		service["API"] = new API(service.name);
+
+	services.forEach((service : CModule) => {
+		reducers[service.getName()] = (state, action) => service.reduce(state, action);
+		initialState[service.getName()] = {...service.getInitialState()};
+		service.init(new API(service.getName()));
+		//service["API"] = new API(service.getName());
 	});
 
 	console.log("initialState", initialState);

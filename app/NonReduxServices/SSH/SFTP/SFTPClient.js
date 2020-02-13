@@ -4,7 +4,26 @@ import { SSSHClient } from '../SSSHClient';
 import { SFTPStream } from 'ssh2';
 import { Client } from 'ssh2';
 
-export class SFTPClient {
+
+export interface SFTP {
+
+	start(): Promise<boolean>;
+
+	read(remotePath: string): Promise<string>;
+
+	write(remotePath: string, data: string): Promise<string>;
+
+	dowload(remotePath: string, localPath: string, step: (percentage: number) => void): Promise<void>;
+
+	upload(localPath: string, remotePath: string, step: (percentage: number) => void): Promise<void>;
+
+	ls(path): Promise<string>;
+
+	info(path): Promise<string>;
+
+}
+
+export class SFTPClient implements SFTP {
 	ssshClient: SSSHClient;
 	isConnected: boolean;
 	sftp;
@@ -71,9 +90,9 @@ export class SFTPClient {
 		});
 	}
 
-	dowload(remotePath: string, localPath: string, step : (percentage : number) => void) {
+	dowload(remotePath: string, localPath: string, step: (percentage: number) => void) {
 		return new Promise((resolve, reject) => {
-			this.sftp.fastGet(remotePath, localPath, {step : (current, chunk, total) => step && step(current/total)}, (err) => {
+			this.sftp.fastGet(remotePath, localPath, { step: (current, chunk, total) => step && step(current / total) }, (err) => {
 				if (err)
 					reject(err);
 				else
@@ -82,9 +101,9 @@ export class SFTPClient {
 		});
 	}
 
-	upload(localPath: string, remotePath: string, step : (percentage : number) => void) {
+	upload(localPath: string, remotePath: string, step: (percentage: number) => void) {
 		return new Promise((resolve, reject) => {
-			this.sftp.fastPut(localPath, remotePath, {step : (current, chunk, total) => step && step(current/total)}, (err) => {
+			this.sftp.fastPut(localPath, remotePath, { step: (current, chunk, total) => step && step(current / total) }, (err) => {
 				if (err)
 					reject(err);
 				else
@@ -111,7 +130,12 @@ export class SFTPClient {
 			this.sftp.stat(path, (err, data) => {
 				if (err)
 					reject(err);
-				resolve(data);
+				var d = {
+					isDirectory : data.isDirectory(),
+					isFile : data.isFile(),
+					isSymbolicLink : data.isSymbolicLink()
+				};
+				resolve(d);
 			});
 		});
 	}

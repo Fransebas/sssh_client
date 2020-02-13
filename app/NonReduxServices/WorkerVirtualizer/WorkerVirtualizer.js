@@ -1,3 +1,5 @@
+//const { Worker, isMainThread, parentPort } = require('worker_threads');
+
 
 class Response {
 	id: string;
@@ -14,6 +16,11 @@ class RPCall {
 	name: string; // function name
 	type: "channel" | "rpc";
 	//Channel is a continuous stream of data, while rpc is action and response
+}
+
+export class Callback {
+	callback : (v : any) => void;
+	callbackError : (v : any) => void;
 }
 
 const one =  BigInt(1);
@@ -33,6 +40,12 @@ export class VirtualWorkerClient {
 
 	constructor(worker){
 		this.worker = worker;
+
+
+		// this.worker.on('message', (e) => {
+		// 	console.log("message received");
+		// 	this._receive(e.data)
+		// });
 		this.worker.onmessage = event => {
 			this._receive(event.data);
 		};
@@ -44,7 +57,8 @@ export class VirtualWorkerClient {
 	// also javascript doesn't have int64 I could be using that =(
 
 
-	_send(name, args, type : "channel" | "rpc", chanelCallback : (e : any) => void, chanelCallbackError : (e : any) => void){
+	_send(name, args, type : "channel" | "rpc", callback){
+
 		this._lastId = this._lastId + one;
 		var rpc : RPCall = {
 			id : this._lastId.toString(),
@@ -52,14 +66,15 @@ export class VirtualWorkerClient {
 			args,
 			type
 		};
+		console.log("_send", rpc);
 		if (type === "rpc" ) {
 			return new Promise((resolve, reject) => {
-				console.log("rpc", rpc);
+
 				this.requests[rpc.id] = { resolve, reject, time: Date.now() };
 				this.worker.postMessage(rpc);
 			});
 		} else {
-			this.requests[rpc.id] = { chanelCallback, chanelCallbackError, time: Date.now() };
+			this.requests[rpc.id] = { callback, time: Date.now() };
 			this.worker.postMessage(rpc);
 		}
 	}
@@ -70,101 +85,38 @@ export class VirtualWorkerClient {
 	}
 
 
-	_chanel(name, f : (e : any) => void, ferror: (e : any) => void, ...args){
-		this._send(name, args, "channel", f, ferror);
+	_chanel(name, callback, ...args){
+		this._send(name, args, "channel", callback);
 	}
 
 	_receive(rpc : Response){
-		console.log("this.requests", this.requests);
-		console.log(rpc);
-		var {resolve, reject} = this.requests[rpc.id];
-
-		if (rpc.name === "error"){
-			reject(rpc.res);
-		} else {
-			resolve(rpc.res);
-		}
+		//console.log("this.requests", this.requests);
+		//console.log(rpc);
 
 		if (rpc.type === 'channel'){
-
+			var {callback} = this.requests[rpc.id];
+			if (rpc.name !== "error"){
+				callback.callback(rpc.res);
+			} else {
+				callback.callbackError(rpc.res);
+			}
 			/** Last message from channel
 			 * */
 			if (rpc.closed){
 				delete this.requests[rpc.id];
 			}
 		} else if (rpc.type === 'rpc'){
+			var {resolve, reject} = this.requests[rpc.id];
+			if (rpc.name === "error"){
+				reject(rpc.res);
+			} else {
+				resolve(rpc.res);
+			}
+
 			// if it's a rpc we should delete the entry
 			delete this.requests[rpc.id];
+		} else {
+			throw "Unrecognized response";
 		}
 	}
-}
-
-
-/**
- * This class implements and abstraction for the worker to answer a client with a
- * minimum change it it's implementation from a conventional class with methods
- * */
-export class VirtualWorkerServer {
-
-	obj;
-
-	constructor(obj){
-		this.obj = obj;
-		addEventListener('message', (e) => this.onMessage(e));
-	}
-
-	onMessage(event){
-		var rpcCall : RPCall = event.data;
-		var property = rpcCall.name;
-		console.log("hello",rpcCall);
-
-		if (!(rpcCall.name in this.obj)){
-			postMessage({
-				id: rpcCall.id,
-				res: 'Function ' + rpcCall.name + 'doesn\'t exist',
-				name: 'error'
-			});
-			return;
-		}
-
-		if(typeof this.obj[property] !== 'function'){
-			postMessage({
-				id: rpcCall.id,
-				res: rpcCall.name + ' is not a function',
-				name: 'error'
-			});
-			return;
-		}
-
-		if (rpcCall.type === "rpc"){
-			Promise.resolve(this.obj[property](...rpcCall.args)).then((r) => {
-				postMessage({
-					id : rpcCall.id,
-					res : r,
-					name : rpcCall.name,
-					closed : true
-				});
-			});
-		} else if (rpcCall.type === "channel") {
-			var callback = (v : any) => {
-				postMessage({
-					id : rpcCall.id,
-					res : v,
-					name : rpcCall.name,
-					closed : false
-				});
-			};
-			var callbackError = (v : any) => {
-				postMessage({
-					id : rpcCall.id,
-					res : v,
-					name : rpcCall.name,
-					closed : false
-				});
-			};
-			this.obj[property](callback, callbackError, ...rpcCall.args);
-		}
-	}
-
-
 }

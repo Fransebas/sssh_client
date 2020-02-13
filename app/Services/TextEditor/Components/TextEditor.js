@@ -6,6 +6,9 @@ import { editors } from '../TextEditorService/TextEditorService';
 import CommandLine, { InputManager } from '../../../components/BuildingBlocks/CommandLine/CommandLine';
 import { textEditorActions } from '../textEditor.actions';
 import ResizeObserver from "react-resize-observer";
+import FileSelector from '../../LocalFiles/Components/FileSelector';
+import { SaveCommand } from './SaveCommand';
+import { LocalSaveCommand } from './LocalSaveCommand';
 
 export interface TextEditorProps extends DispatchableComponentInterface {
 
@@ -15,6 +18,8 @@ export interface TextEditorProps extends DispatchableComponentInterface {
 class TextEditor extends React.Component<TextEditorProps, any> {
 
 	container;
+	activateFileSelector;
+	localFileSelectedPromise;
 
 	constructor(props) {
 		super(props);
@@ -51,6 +56,20 @@ class TextEditor extends React.Component<TextEditorProps, any> {
 		this.setState({height})
 	}
 
+	// Return a promise with the selected file
+	selectLocalFile() : Promise<string> {
+		// Show file selector
+		this.activateFileSelector();
+		return new Promise((resolve, reject) => {
+			this.localFileSelectedPromise = {resolve, reject};
+		});
+	}
+
+	localFileSelected(path){
+		var {resolve, reject} = this.localFileSelectedPromise;
+		resolve(path);
+	}
+
 	render() {
 		const { stdout, prompt, inputSuggest, height } = this.state;
 
@@ -58,6 +77,7 @@ class TextEditor extends React.Component<TextEditorProps, any> {
 			<div style={{
 				height: '100%',
 			}}>
+				<FileSelector isFolder={false} visible={false} activate={(f) => this.activateFileSelector = f} onChange={(path) => this.localFileSelected(path)}> </FileSelector>
 				<ResizeObserver onResize={(rect) => {
 					this.sizeChange({ width: rect.width, height: rect.height });
 				}}> </ResizeObserver>
@@ -90,6 +110,7 @@ class TextEditorCommands {
 	inputManager: InputManager;
 	dispatch;
 	editor: TextEditor;
+	commands = { [name] : EditorCommand };
 
 	constructor(dispatch, inputManager: InputManager, editor: TextEditor) {
 		this.inputManager = inputManager;
@@ -100,36 +121,36 @@ class TextEditorCommands {
 	async start() {
 		while (true) {
 			var cmnd = await this.inputManager.nextInput();
-			if (cmnd === 'save') {
-				this.inputManager.write('Filename to save', this.editor.getPath(), ':');
-				var path = await this.inputManager.nextInput();
-
-				this.inputManager.write(`Saving file to ${path}`, '', 'Continue? (Y/N):');
-				var res = null;
-				while (!res) {
-					res = await this.inputManager.nextInput();
-					if (isStrYES(res)) {
-						try {
-							var saveRes = await this.inputManager.dispatch(textEditorActions.save(path, this.editor.getValue()));
-							console.log('saveRes  = ', saveRes);
-							this.inputManager.write(`FileSaved`, '');
-						} catch (e) {
-							console.log('error', e);
-							this.inputManager.write(`Error saving the file`, '');
-						}
-					} else if (isStrNO(res)) {
-						this.inputManager.write(``, '');
-					} else {
-						this.inputManager.write(`Type Y or N`, '');
-						res = null;
-					}
-				}
+			var args = cmnd.match(/\S+/g);
+			var yargs = require("yargs")(args);
+			if (args[0] in this.commands){
+				var exec = this.commands[args[0]];
+				exec.init(this.dispatch, this.inputManager, this.editor, yargs);
+				await exec.start();
 			} else if (cmnd === '' || cmnd === ' ') {
 				this.inputManager.write(``, '');
 			} else {
-				this.inputManager.write(`Command ${cmnd} doesn't exist`, '');
+				this.inputManager.write(`Command ${args[0]} doesn't exist`, '');
 			}
 		}
+	}
+}
+
+
+class EditorCommand {
+
+	init(dispatch, inputManager: InputManager, editor: TextEditor, yargs){
+		throw "init not implemented";
+	}
+
+	/** Return the name of the command
+	 * */
+	commandName() : string{
+		throw "No name for command provided";
+	}
+
+	async start(){
+		throw "start not implemented";
 	}
 }
 

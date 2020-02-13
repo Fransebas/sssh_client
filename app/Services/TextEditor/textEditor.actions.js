@@ -6,6 +6,7 @@ import { textEditorService } from './textEditor.service';
 export const textEditorActions = {
 	save:createStandardAction(textEditorService.save, textEditorConstants, 'TEXT_EDITOR_SAVE', 'err'),
 	open:createStandardAction(textEditorService.open, textEditorConstants, 'TEXT_EDITOR_OPEN', 'path'),
+	localsave : createStandardAction(textEditorService.savelocal, textEditorConstants, 'TEXT_EDITOR_OPEN', 'path'),
 	command: (cmmnd : string) =>{
 		return {
 			type:cmmnd,

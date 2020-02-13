@@ -1,4 +1,4 @@
-import React, { Component,useState  } from 'react';
+import React, { Component, useState } from 'react';
 import { connect } from 'react-redux';
 import { recentCommands } from '../index';
 import { Theme } from '../../../Themes/Themes';
@@ -11,6 +11,8 @@ import { HorizontalLayout, VerticalLayout } from '../../../components/BuildingBl
 import { CIconButton } from '../../../components/BuildingBlocks/GUI/IconButton';
 import { Input } from '../../../components/BuildingBlocks/GUI/Input';
 import { Subtitle } from '../../../components/BuildingBlocks/GUI/Subtitle';
+import { FastList } from '../../../components/BuildingBlocks/AbstractionLayer/List';
+import ResizeObserver from 'react-resize-observer';
 
 const parentDiv = {
 	width: '100%',
@@ -21,17 +23,19 @@ const parentDiv = {
 };
 
 interface RecentCommandsProps {
-	onBack : () => void;
-	commands : Command[];
+	onBack: () => void;
+	commands: Command[];
 }
 
 interface RecentCommandsState {
-	searching : boolean;
-	query : string;
+	searching: boolean;
+	query: string;
+	width: number;
+	height: number;
 }
 
-function isNullOrEmpty(s : string){
-	return s === "" || s === null || s === undefined;
+function isNullOrEmpty(s: string) {
+	return s === '' || s === null || s === undefined;
 }
 
 class RecentCommands extends Component<RecentCommandsProps, RecentCommandsState> {
@@ -39,9 +43,11 @@ class RecentCommands extends Component<RecentCommandsProps, RecentCommandsState>
 	constructor(props) {
 		super(props);
 		this.state = {
-			searching : false,
-			query : ""
-		}
+			searching: false,
+			query: '',
+			width: 100,
+			height: 100
+		};
 	}
 
 
@@ -55,7 +61,7 @@ class RecentCommands extends Component<RecentCommandsProps, RecentCommandsState>
 		dispatch(terminal.actions.write(command));
 	}
 
-	OnCommandSave(command : string){
+	OnCommandSave(command: string) {
 		const { dispatch } = this.props;
 		dispatch(recentCommands.actions.saveLocalCommand(command));
 	}
@@ -63,7 +69,7 @@ class RecentCommands extends Component<RecentCommandsProps, RecentCommandsState>
 
 	render() {
 		const { commands, onBack } = this.props;
-		const { searching, query } = this.state;
+		const { searching, query, width, height } = this.state;
 
 
 		var DOMCommands = [];
@@ -89,7 +95,7 @@ class RecentCommands extends Component<RecentCommandsProps, RecentCommandsState>
 		var searchInput = (
 			<Input style={{
 				width: '100%'
-			}} flex={1} type={'text'} value={query} name={"query"} onChange={(v) => this.setState(v)}/>
+			}} flex={1} type={'text'} value={query} name={'query'} onChange={(v) => this.setState(v)}/>
 		);
 
 		// if searching show input if not, show subtitle
@@ -97,17 +103,32 @@ class RecentCommands extends Component<RecentCommandsProps, RecentCommandsState>
 
 
 		return (
-			<VerticalLayout>
-				<HorizontalLayout>
+			<div style={{
+				width: '100%',
+				height: '100%',
+				position: 'relative'
+			}}>
+				<ResizeObserver onResize={({ width, height }) => this.setState({ width, height })}> </ResizeObserver>
+
+				<HorizontalLayout style={{
+					height: 35
+				}}>
 					<CIconButton flex={0} type={'back'} onClick={onBack}/>
 					{header}
-					<CIconButton flex={0} type={'search'} onClick={() => this.setState({searching:!searching})}/>
+					<CIconButton flex={0} type={'search'} onClick={() => this.setState({ searching: !searching })}/>
 				</HorizontalLayout>
 
-				<div style={parentDiv}>
-					{DOMCommands}
+				<div style={{
+					height: height - 35,
+					width
+				}}>
+					<FastList elementSize={25} elements={DOMCommands} reverse={true}> </FastList>
 				</div>
-			</VerticalLayout>
+
+				{/*<div style={parentDiv}>*/}
+				{/*{DOMCommands}*/}
+				{/*</div>*/}
+			</div>
 		);
 	}
 }

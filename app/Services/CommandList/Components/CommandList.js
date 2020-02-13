@@ -124,7 +124,7 @@ class CommandsList extends React.Component<CommandsListProps, CommandsListState>
 					height: height - 35,
 					width
 				}}>
-					<FastList elementSize={35} elements={DOMCommands}> </FastList>
+					<FastList elementSize={25} elements={DOMCommands}> </FastList>
 				</div>
 			</div>
 		);

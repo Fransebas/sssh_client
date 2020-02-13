@@ -10,8 +10,9 @@ const MonacoWebpackPlugin = require('monaco-editor-webpack-plugin');
 const WorkerPlugin = require('worker-plugin');
 
 export default {
-	externals: [...Object.keys(dependencies || {})],
-
+	externals: [
+		...Object.keys(dependencies || {}),
+	],
 	module: {
 		rules: [
 			{

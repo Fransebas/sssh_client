@@ -1,7 +1,9 @@
 import { FilesManager } from './DirectoriesManager/FilesManager';
 import { exec } from './Exec';
 
-const execSync = require('child_process').execSync;
+var child_process = require('child_process');
+const execSync = child_process.execSync;
+
 
 export class HostKey {
 	host: string; // ip or url of the host

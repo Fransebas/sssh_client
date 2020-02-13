@@ -1,4 +1,5 @@
 import { FilesManager } from '../DirectoriesManager/FilesManager';
+import { CModule } from '../../Services/types';
 
 
 export class API {
@@ -13,3 +14,12 @@ export class API {
 		return new FilesManager();
 	}
 }
+
+
+type ModulesType = {  [name : string] : CModule }
+type globalAPIType = { Modules : ModulesType }
+
+export var globalAPI : globalAPIType = {
+	Modules : {}
+};
+

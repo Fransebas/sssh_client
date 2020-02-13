@@ -6,7 +6,7 @@ import type { SessionModel } from '../../Models/Session';
 export const sshService = {
 	verifyConnection: async (options) : Promise<string> => {
 		await sshClient.init(options);
-		return await sshClient.verify();
+		return await sshClient.verifyHost();
 	},
 	addHost: async (host : string, hashedKey : string) : Promise<void> => {
 		var pubKey = await sshClient.getPublicKey();
@@ -14,7 +14,7 @@ export const sshService = {
 		return ""
 	},
 	startConnection: async () : Promise<boolean> => {
-		await sshClient.startClient();
+		await sshClient.start();
 		await sftpClient.start();
 		return true;
 	},

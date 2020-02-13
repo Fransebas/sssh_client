@@ -1,6 +1,6 @@
 import {Command} from './Models/Command'
 import fs from 'fs';
-import recentCommands from '../RecentCommands'
+import recentCommands from './'
 import { FilesManager } from '../../NonReduxServices/DirectoriesManager/FilesManager';
 
 

@@ -1,12 +1,7 @@
 import React, { Component, Dispatch } from 'react';
 import { connect } from 'react-redux';
 import type { DispatchableComponentInterface } from '../../../Models/model.utils';
-import type { SessionModel } from '../../../Models/Session';
 import ssh from '../../../Services/SSH/index';
-import { Session } from '../../BuildingBlocks/Session/Session';
-import { HorizontalLayout, VerticalLayout } from '../../BuildingBlocks/GUI/Layouts/Layouts';
-import { CIconButton } from '../../BuildingBlocks/GUI/IconButton';
-import { ClickableDiv } from '../../BuildingBlocks/GUI/ClickableDiv';
 import ValidateNewServer from '../ValidateNewServer/ValidateNewServer';
 import SessionSelect from '../SessionSelect/SessionSelect';
 import { SSH_STATES } from '../../../Services/SSH/ssh.reducer';
