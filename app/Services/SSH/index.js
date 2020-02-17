@@ -16,7 +16,7 @@ export const ssh : Service = {
 //export default ssh;
 
 export class SSHModule extends CModule {
-	name: 'ssh';
+	name = 'ssh';
 
 	getName() : string {
 		return this.name;
@@ -38,4 +38,4 @@ export class SSHModule extends CModule {
 }
 
 
-export default SSHModule;
+export default new SSHModule();

@@ -22,6 +22,8 @@ export const sshService = {
 		if (sessionID == null) {
 			sessionID = randomString(9);
 		}
+		console.log("sessionID",sessionID);
+
 		try {
 			return JSON.parse(await sshClient.sendRequest('session', sessionID));
 		} catch (e) {

@@ -7,32 +7,82 @@ export class SaveCommand {
 	inputManager: InputManager;
 	dispatch;
 	editor: TextEditor;
+	yargs;
 
-	constructor(dispatch, inputManager: InputManager, editor: TextEditor) {
+	init(dispatch, inputManager: InputManager, editor: TextEditor, yargs) {
 		this.inputManager = inputManager;
 		this.dispatch = dispatch;
 		this.editor = editor;
+		this.yargs = yargs;
 	}
 
-	async start() {
-		this.inputManager.write('Filename to save', this.editor.getPath(), ':');
-		var path = await this.inputManager.nextInput();
+	yargsOptions(yargs){
+		return yargs
+			.usage("Usage: save [options]")
+			.option('l', {
+				alias : 'local',
+				describe: 'if this option is present the file is saved locally',
+				type: 'boolean', /* array | boolean | string */
+				default: false,
+				required:false
+			})
+			.option('f', {
+				alias : 'file',
+				describe: 'A filename to save to',
+				type: 'string', /* array | boolean | string */
+				default: undefined,
+				required:false
+			})
+	}
 
-		this.inputManager.write(`Saving file to ${path}`, '', 'Continue? (Y/N):');
+	async selectFile(argPath,yargs) : string {
+		this.inputManager.write('Filename to save');
+		if (yargs.argv.l){
+			var path = argPath;
+			if (!argPath) {
+				console.log("argPath",argPath);
+				path = await this.editor.selectLocalFile();
+			}
+			return await this.inputManager.read(path, ':');
+		} else {
+			return await this.inputManager.read(argPath ? argPath : this.editor.getPath(), ':');
+		}
+	}
+
+	async saveFile(path, yargs) : string {
+		try {
+			var saveRes = false;
+			if (yargs.argv.l){
+				// save file in local file system
+				saveRes = await this.inputManager.dispatch(textEditorActions.localsave(path, this.editor.getValue()));
+			} else {
+				// save file in remote file system
+				saveRes = await this.inputManager.dispatch(textEditorActions.save(path, this.editor.getValue()));
+			}
+			console.log('saveRes  = ', saveRes);
+			this.inputManager.write(`FileSaved`, '');
+		} catch (e) {
+			console.log('error', e);
+			this.inputManager.write(`Error saving the file`, '');
+		}
+
+	}
+
+	async start(yargs) {
+
+		var isLocal = yargs.argv.l;
+		var path = yargs.argv.f;
+		console.log("yargs.argv",yargs.argv);
+		path = await this.selectFile(path, yargs);
+
+		this.inputManager.write(`Saving file to ${isLocal ? "local" : "remote"} path:  ${path}`);
 		var res = null;
 		while (!res) {
-			res = await this.inputManager.nextInput();
+			res = await this.inputManager.read('', 'Continue? (Y/N):');
 			if (isStrYES(res)) {
-				try {
-					var saveRes = await this.inputManager.dispatch(textEditorActions.save(path, this.editor.getValue()));
-					console.log('saveRes  = ', saveRes);
-					this.inputManager.write(`FileSaved`, '');
-				} catch (e) {
-					console.log('error', e);
-					this.inputManager.write(`Error saving the file`, '');
-				}
+				await this.saveFile(path, yargs)
 			} else if (isStrNO(res)) {
-				this.inputManager.write(``, '');
+				//this.inputManager.write(``, '');
 			} else {
 				this.inputManager.write(`Type Y or N`, '');
 				res = null;

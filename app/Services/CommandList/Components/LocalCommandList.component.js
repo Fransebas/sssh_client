@@ -77,7 +77,7 @@ class LocalCommandList extends Component<RecentCommandsProps, RecentCommandsStat
 	OnCommandClick(command) {
 		console.log('supose to fire action', command);
 		const { dispatch } = this.props;
-		dispatch(terminal.actions.write(command));
+		dispatch(terminal.dispatchActions().write(command));
 	}
 
 	OnCommandDelete(id){

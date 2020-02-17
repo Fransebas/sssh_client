@@ -66,7 +66,7 @@ export class VirtualWorkerClient {
 			args,
 			type
 		};
-		console.log("_send", rpc);
+		//console.log("_send", rpc);
 		if (type === "rpc" ) {
 			return new Promise((resolve, reject) => {
 

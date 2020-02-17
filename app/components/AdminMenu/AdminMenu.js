@@ -145,8 +145,8 @@ class AdminMenu extends Component {
 
 	componentDidMount() {
 		const { dispatch } = this.props;
-		dispatch(localStorage.actions.getServers());
-		dispatch(localStorage.actions.getKeys());
+		dispatch(localStorage.dispatchActions().getServers());
+		dispatch(localStorage.dispatchActions().getKeys());
 	}
 
 	hideModal() {
@@ -206,14 +206,14 @@ class AdminMenu extends Component {
 		this.hideModal();
 
 
-		dispatch(localStorage.actions.storeServer(server));
+		dispatch(localStorage.dispatchActions().storeServer(server));
 	}
 
 	onNewKey() {
 		const { dispatch } = this.props;
 		const { key } = this.state;
 		this.hideModal();
-		dispatch(localStorage.actions.storeKey(key));
+		dispatch(localStorage.dispatchActions().storeKey(key));
 	}
 
 

@@ -16,10 +16,19 @@ export class API {
 }
 
 
-type ModulesType = {  [name : string] : CModule }
-type globalAPIType = { Modules : ModulesType }
+class GlobalAPI {
+	Modules : {  [name : string] : CModule } = {};
 
-export var globalAPI : globalAPIType = {
-	Modules : {}
-};
+	addModule(module : CModule){
+		this.Modules[module.getName()] = module;
+	}
 
+	sendMessage(action : string, value : any, dispatch){
+		for (var key in this.Modules){
+			var module = this.Modules[key];
+			module.messageReceived(action, value, dispatch);
+		}
+	}
+}
+
+export var globalAPI = new GlobalAPI();

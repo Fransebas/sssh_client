@@ -1,6 +1,6 @@
 import React, { Component, useState } from 'react';
 import { connect } from 'react-redux';
-import { recentCommands } from '../index';
+import recentCommands from '../index';
 import { Theme } from '../../../Themes/Themes';
 import terminal from '../../Terminal/index';
 
@@ -53,17 +53,17 @@ class RecentCommands extends Component<RecentCommandsProps, RecentCommandsState>
 
 	componentDidMount() {
 		const { dispatch } = this.props;
-		dispatch(recentCommands.actions.gettingCommands());
+		dispatch(recentCommands.dispatchActions().gettingCommands());
 	}
 
 	OnCommandClick(command) {
 		const { dispatch } = this.props;
-		dispatch(terminal.actions.write(command));
+		dispatch(terminal.dispatchActions().write(command));
 	}
 
 	OnCommandSave(command: string) {
 		const { dispatch } = this.props;
-		dispatch(recentCommands.actions.saveLocalCommand(command));
+		dispatch(recentCommands.dispatchActions().saveLocalCommand(command));
 	}
 
 

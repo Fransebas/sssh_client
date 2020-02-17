@@ -3,7 +3,9 @@ import { SSSHClient } from '../SSSHClient';
 import { SFTPClient } from '../SFTP/SFTPClient';
 import { SSHConfig } from '../../../Models/SSHConfig';
 
-/** An interface between VirtualWorkerServer and SSHClient and SFTPClient
+/**
+ * This code runs on the worker side
+ * An interface between VirtualWorkerServer and SSHClient and SFTPClient
  * */
 export class SSHServerInterface {
 
@@ -48,7 +50,7 @@ export class SSHServerInterface {
 	}
 
 	SSHClient_openChannel(callback: Callback, tag: string) {
-		this.sshClient.openChannel(callback, tag).then();
+		this.sshClient.openChannel(tag, (p) => callback.callback(p)).then();
 	}
 
 	SSHClient_sendInChannel(tag: string, data: string) {
@@ -65,7 +67,7 @@ export class SSHServerInterface {
 	}
 
 	SFTPClient_write(remotePath: string, data: string) {
-		return this.sftpClient.read(remotePath, data);
+		return this.sftpClient.write(remotePath, data);
 	}
 
 	SFTPClient_dowload(callback: Callback, remotePath: string, localPath: string) {

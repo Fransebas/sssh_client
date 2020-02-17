@@ -91,7 +91,7 @@ class XTerm extends React.Component {
 		const { dispatch } = this.props;
 		if (nextProps.command) {
 			this.onInput(nextProps.command);
-			dispatch(terminal.actions.erase());
+			dispatch(terminal.dispatchActions().erase());
 			return false;
 		}
 		if (nextProps.resize !== this.props.resize) {

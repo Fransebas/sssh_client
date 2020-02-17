@@ -39,7 +39,7 @@ export class FileSelector extends Component<FileSelectorProps, any> {
 	onFileSelected(e) {
 		const { dispatch } = this.props;
 		console.log('e', e);
-		dispatch(LocalFile.actions.onFileSelected('path lol'));
+		dispatch(LocalFile.dispatchActions().onFileSelected('path lol'));
 	}
 
 	_onClick(){
@@ -48,7 +48,7 @@ export class FileSelector extends Component<FileSelectorProps, any> {
 
 	componentDidMount(){
 		const {  activate } = this.props;
-		activate(() => this._onClick());
+		activate && activate(() => this._onClick());
 	}
 
 	render() {

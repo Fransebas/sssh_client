@@ -68,7 +68,7 @@ export class FileDownloader extends React.Component<FileCreatorProps, FileCreato
 		const { dispatch, remotePath } = this.props;
 		const { path } = this.state;
 
-		dispatch(SFTP.actions.scpDownload(remotePath, path, (percentage => this.setState({ percentage }))));
+		dispatch(SFTP.dispatchActions().scpDownload(remotePath, path, (percentage => this.setState({ percentage }))));
 	}
 
 	render() {

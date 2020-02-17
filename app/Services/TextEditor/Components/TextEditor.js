@@ -4,11 +4,11 @@ import type { DispatchableComponentInterface } from '../../../Models/model.utils
 
 import { editors } from '../TextEditorService/TextEditorService';
 import CommandLine, { InputManager } from '../../../components/BuildingBlocks/CommandLine/CommandLine';
-import { textEditorActions } from '../textEditor.actions';
 import ResizeObserver from "react-resize-observer";
 import FileSelector from '../../LocalFiles/Components/FileSelector';
 import { SaveCommand } from './SaveCommand';
-import { LocalSaveCommand } from './LocalSaveCommand';
+import { EditorCommand } from './types';
+import { HelpCommand } from './Help';
 
 export interface TextEditorProps extends DispatchableComponentInterface {
 
@@ -110,54 +110,33 @@ class TextEditorCommands {
 	inputManager: InputManager;
 	dispatch;
 	editor: TextEditor;
-	commands = { [name] : EditorCommand };
+	commands : { [name] : EditorCommand } = {};
 
 	constructor(dispatch, inputManager: InputManager, editor: TextEditor) {
 		this.inputManager = inputManager;
 		this.dispatch = dispatch;
 		this.editor = editor;
+
+		// test
+		this.commands["save"] = new SaveCommand();
+		this.commands["help"] = new HelpCommand(this.commands);
 	}
 
 	async start() {
 		while (true) {
-			var cmnd = await this.inputManager.nextInput();
+			var cmnd = await this.inputManager.read("");
 			var args = cmnd.match(/\S+/g);
-			var yargs = require("yargs")(args);
+			var yargs = require("yargs/yargs")(args);
+			if(cmnd === '' || cmnd === ' '){
+				continue;
+			}
 			if (args[0] in this.commands){
 				var exec = this.commands[args[0]];
-				exec.init(this.dispatch, this.inputManager, this.editor, yargs);
-				await exec.start();
-			} else if (cmnd === '' || cmnd === ' ') {
-				this.inputManager.write(``, '');
+				exec.init(this.dispatch, this.inputManager, this.editor);
+				await exec.start(yargs);
 			} else {
-				this.inputManager.write(`Command ${args[0]} doesn't exist`, '');
+				this.inputManager.write(`Command ${args[0]} doesn't exist`);
 			}
 		}
 	}
-}
-
-
-class EditorCommand {
-
-	init(dispatch, inputManager: InputManager, editor: TextEditor, yargs){
-		throw "init not implemented";
-	}
-
-	/** Return the name of the command
-	 * */
-	commandName() : string{
-		throw "No name for command provided";
-	}
-
-	async start(){
-		throw "start not implemented";
-	}
-}
-
-function isStrYES(str) {
-	return str.toUpperCase() === 'Y' || str.toUpperCase() === 'YES';
-}
-
-function isStrNO(str) {
-	return str.toUpperCase() === 'N' || str.toUpperCase() === 'NO';
 }

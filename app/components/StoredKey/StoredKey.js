@@ -30,7 +30,7 @@ class StoredKey extends Component {
 		e.stopPropagation();
 		const { dispatch } = this.props;
 		const { name, privateKey, passphrase } = this.props;
-		// dispatch(localStorage.actions.deleteServer({ name, host, username, password }))
+		// dispatch(localStorage.dispatchActions().deleteServer({ name, host, username, password }))
 	}
 
 

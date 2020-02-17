@@ -61,7 +61,6 @@ class CommandLine extends React.Component<CommandLineProps, any> {
 	}
 
 
-
 	readPrompt(){
 		const { onCommand } = this.props;
 		this.localEcho.read(":", "> ", "")
@@ -80,7 +79,7 @@ class CommandLine extends React.Component<CommandLineProps, any> {
 		Terminal.applyAddon(fit);
 		fit.fit(this.xterm);
 
-		this.inputManager = new InputManager((s) => this.setState(s), dispatch);
+		this.inputManager = new InputManager((s) => this.setState(s), dispatch, (d) => this.write(d) );
 
 		getInputManager && getInputManager(this.inputManager);
 
@@ -92,11 +91,15 @@ class CommandLine extends React.Component<CommandLineProps, any> {
 		this.initTerm();
 	}
 
+	write(data){
+		this.localEcho.println(data);
+	}
+
 	initTerm(){
 		const {onCommand} = this.props;
 		const { stdout, prompt = "", inputSuggest = "" } = this.state;
 
-		this.localEcho.println(stdout);
+		//this.localEcho.println(stdout);
 		this.localEcho.read(prompt, "> ", inputSuggest)
 			.then(input => {
 				this.inputManager.onInput(input);
@@ -141,9 +144,12 @@ export class InputManager {
 
 	dispatchf;
 
-	constructor(setState, dispatch){
+	write;
+
+	constructor(setState, dispatch, write){
 		this.setState = setState;
 		this.dispatchf = dispatch;
+		this.write = write;
 	}
 
 	nextInput() : Promise {
@@ -175,8 +181,13 @@ export class InputManager {
 		});
 	}
 
-	write(stdout, inputSuggest, prompt = ":"){
-		this.setState({stdout, inputSuggest, prompt})
+	write(stdout){
+		this.write(stdout);
+	}
+
+	read(inputSuggest, prompt = ":"){
+		this.setState({inputSuggest, prompt})
+		return this.nextInput();
 	}
 
 	onInput(input : string){

@@ -19,14 +19,14 @@ class FlowControl extends React.Component<ValidateNewServerProps, any> {
 	componentWillMount() {
 		const { dispatch } = this.props;
 		if (this.props.state === SSH_STATES.VALID_KEY){
-			dispatch(ssh.actions.startConnection());
+			dispatch(ssh.dispatchActions().startConnection());
 		}
 	}
 
 	shouldComponentUpdate(nextProps, nextState){
 		const { dispatch } = this.props;
 		if (nextProps.state === SSH_STATES.VALID_KEY){
-			dispatch(ssh.actions.startConnection());
+			dispatch(ssh.dispatchActions().startConnection());
 			return false;
 		}
 		return true;

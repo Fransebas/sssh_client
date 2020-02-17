@@ -15,7 +15,7 @@ const terminal = {
 
 
 export class Terminal extends CModule {
-	name: 'terminal';
+	name = 'terminal';
 
 	getName() : string {
 		return this.name;
@@ -36,4 +36,4 @@ export class Terminal extends CModule {
 	}
 }
 
-export default Terminal;
+export default new Terminal();

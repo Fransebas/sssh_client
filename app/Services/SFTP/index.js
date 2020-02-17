@@ -14,7 +14,7 @@ const service = {
 //export default service;
 
 export class Files extends CModule {
-	name: 'files';
+	name = 'files';
 
 	getName() : string {
 		return this.name;
@@ -35,4 +35,4 @@ export class Files extends CModule {
 	}
 }
 
-export default Files;
+export default new Files();

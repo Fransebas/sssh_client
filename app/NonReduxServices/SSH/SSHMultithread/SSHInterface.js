@@ -20,6 +20,10 @@ function CreateClass(prefix, obj) {
 	return aux;
 }
 
+
+/**
+ * This runs in the main thread
+ * */
 export class SSHMultithreadClient implements SSSH {
 	worker;
 
@@ -32,7 +36,6 @@ export class SSHMultithreadClient implements SSSH {
 		//this.worker = new Worker('./NonReduxServices/SSH/SSHMultithread/SSHWorker.js'); // , { type: 'module' }
 		this.worker = new Worker('./../dist/worker.js'); // , { type: 'module' }
 		this.client = new VirtualWorkerClient(this.worker);
-
 		var names = [
 			"init",
 			"start",

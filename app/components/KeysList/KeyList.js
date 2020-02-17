@@ -17,14 +17,14 @@ class KeyList extends Component{
 
   onKeyClick(key : Key){
     const { dispatch } = this.props;
-    // dispatch(ssh.actions.startConnection(
+    // dispatch(ssh.dispatchActions().startConnection(
     //   { ...key }
     // ));
   }
 
   componentDidMount() {
     const { dispatch } = this.props;
-    dispatch(localStorage.actions.getKeys());
+    dispatch(localStorage.dispatchActions().getKeys());
   }
 
 

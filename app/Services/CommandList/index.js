@@ -14,7 +14,13 @@ export const commandList: Service = {
 //export default commandList;
 
 export class CommandList extends CModule {
-	name: 'commandsList';
+	name = 'commandsList';
+
+	foreignModuleConstants = {
+		MAN : {
+			FETCH_MANUAL : "FETCH_MANUAL"
+		}
+	};
 
 	getName() : string {
 		return this.name;
@@ -41,4 +47,4 @@ export class CommandList extends CModule {
 	}
 }
 
-export default CommandList;
+export default new CommandList();

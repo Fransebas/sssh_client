@@ -50,7 +50,7 @@ export class TopBar extends React.Component<TopBarProps, any> {
 
 	onBackButton() {
 		const { dispatch } = this.props;
-		dispatch(ssh.actions.disconnect());
+		dispatch(ssh.dispatchActions().disconnect());
 	}
 
 	render() {

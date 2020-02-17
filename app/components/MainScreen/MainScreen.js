@@ -39,7 +39,7 @@ class MainScreen extends Component {
 
 	onTerminalResize() {
 		const { dispatch } = this.props;
-		dispatch(terminal.actions.resize());
+		dispatch(terminal.dispatchActions().resize());
 	}
 
 	render() {

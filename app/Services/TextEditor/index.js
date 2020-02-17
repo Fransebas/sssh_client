@@ -17,7 +17,14 @@ const textEditor = {
 //export default textEditor;
 
 export class TextEditor extends CModule {
-	name: 'textEditor';
+	name = 'textEditor';
+
+	foreignModuleConstants = {
+		MAN : {
+			FETCH_MANUAL : "FETCH_MANUAL",
+			DISPLAY : "DISPLAY"
+		}
+	};
 
 	getName() : string {
 		return this.name;
@@ -38,4 +45,4 @@ export class TextEditor extends CModule {
 	}
 }
 
-export default TextEditor;
+export default new TextEditor() ;

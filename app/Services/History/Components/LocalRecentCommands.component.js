@@ -71,18 +71,18 @@ class LocalRecentCommands extends Component<RecentCommandsProps, RecentCommandsS
 
 	componentWillMount() {
 		const { dispatch } = this.props;
-		dispatch(recentCommands.actions.getLocalCommand());
+		dispatch(recentCommands.dispatchActions().getLocalCommand());
 	}
 
 	OnCommandClick(command) {
 		console.log('supose to fire action', command);
 		const { dispatch } = this.props;
-		dispatch(terminal.actions.write(command));
+		dispatch(terminal.dispatchActions().write(command));
 	}
 
 	OnDelete(id) {
 		const { dispatch } = this.props;
-		dispatch(recentCommands.actions.deleteLocalCommand(id));
+		dispatch(recentCommands.dispatchActions().deleteLocalCommand(id));
 	}
 
 

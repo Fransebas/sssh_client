@@ -17,7 +17,13 @@ export const recentCommands : Service = {
 //export default recentCommands;
 
 export class RecentCommands extends CModule {
-	name: 'recentCommands';
+	name = 'recentCommands';
+
+	foreignModuleConstants = {
+		MAN : {
+			FETCH_MANUAL : "FETCH_MANUAL"
+		}
+	};
 
 	getName() : string {
 		return this.name;
@@ -38,4 +44,4 @@ export class RecentCommands extends CModule {
 	}
 }
 
-export default RecentCommands;
+export default new RecentCommands();

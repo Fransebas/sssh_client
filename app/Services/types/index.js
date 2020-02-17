@@ -14,6 +14,9 @@ type actions = { [name] : () => any } ;
  * TODO: this is not yet in use, but is a good option
  * */
 export class CModule {
+
+	foreignModuleConstants;
+
 	constructor(API){
 		this.API = API;
 	}
@@ -64,7 +67,7 @@ export class CModule {
 	 * given the name of the action it performs a dispatch if the action exist
 	 * */
 	messageReceived(action : string, value : any, dispatch){
-		throw "Get messageReceived is not implemented";
+		//throw "Get messageReceived is not implemented";
 	}
 
 	mapStateToProps(state){

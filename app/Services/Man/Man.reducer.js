@@ -11,6 +11,11 @@ const manReducer = (state = initialState, action) => {
                 ...state,
                 manpage: action.manpage,
             };
+	    case manConstants.DISPLAY:
+		    return {
+			    ...state,
+			    manpage: action.manpage,
+		    };
         default:
             return state;
     }

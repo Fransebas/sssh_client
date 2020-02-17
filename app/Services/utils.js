@@ -2,6 +2,7 @@ import axios from 'axios';
 import { SSSHClient } from '../NonReduxServices/SSH/SSSHClient';
 import { SSHMultithreadClient } from '../NonReduxServices/SSH/SSHMultithread/SSHInterface';
 import { SFTPMultithreadClient } from '../NonReduxServices/SSH/SSHMultithread/SFTPInterface';
+import { SFTPClient } from '../NonReduxServices/SSH/SFTP/SFTPClient';
 
 export function createStandardAction(operation, constants, type, parameter) : (p : any) => {} {
   return (...parameters) => {
@@ -56,6 +57,7 @@ export function createSocketAction(operation, event, socket, constants, type, re
 
 export function createSSSHAction(operation, tag : string, sshClient : SSSHClient, constants, type : string, responseName) {
   return dispatch => {
+  	console.log("tag",tag);
     sshClient.openChannel(tag, (data) => {
       dispatch(success(operation(data)));
     })//.then();
@@ -92,8 +94,13 @@ server.interceptors.response.use(response => {
 
 
 export var sshClient = new SSHMultithreadClient();
-//export var sshClient = new SSSHClient();
 export var sftpClient = new SFTPMultithreadClient(sshClient.client);
+
+
+// export var sshClient = new SSSHClient();
+// export var sftpClient = new SFTPClient(sshClient);
+
+
 
 export function randomString(length) {
 	var result           = '';

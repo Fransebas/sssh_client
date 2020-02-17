@@ -33,7 +33,7 @@ class FlatFile extends Component<  FlatFileProps,any> {
 	fileSelected() {
 		const { dispatch, file, selected, onClick } = this.props;
 		if (selected) {
-			dispatch(Files.actions.getFiles(file.absolutePath));
+			dispatch(Files.dispatchActions().getFiles(file.absolutePath));
 			onClick && onClick(file);
 		}
 		else

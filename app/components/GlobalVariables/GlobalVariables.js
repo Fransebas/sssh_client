@@ -37,7 +37,7 @@ export class Variable extends Component {
 
 	onCheckClick() {
 		const { dispatch } = this.props;
-		dispatch(globalVariables.actions.setVar());
+		dispatch(globalVariables.dispatchActions().setVar());
 	}
 
 	render(): React.ReactElement<any, string | React.JSXElementConstructor<any>> | string | number | {} | React.ReactNodeArray | React.ReactPortal | boolean | null | undefined {
@@ -86,7 +86,7 @@ export class GlobalVariables extends Component {
 
 	componentDidMount(): void {
 		const { dispatch } = this.props;
-		dispatch(globalVariables.actions.getGlobalVars());
+		dispatch(globalVariables.dispatchActions().getGlobalVars());
 	}
 
 	render() {

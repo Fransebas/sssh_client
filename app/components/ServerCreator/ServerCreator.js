@@ -20,7 +20,7 @@ export class ServerCreator extends Component {
 
 	componentDidMount() {
 		const { dispatch } = this.props;
-		dispatch(localStorage.actions.getKeys());
+		dispatch(localStorage.dispatchActions().getKeys());
 	}
 
 	OnValueChange(value) {

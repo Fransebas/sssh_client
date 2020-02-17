@@ -1,19 +1,18 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { Theme } from '../../../Themes/Themes';
 import { commandListActions } from '../CommandList.service';
 
 import terminal from '../../Terminal/index';
-import { manActions } from '../../Man/Man.service';
 import { FastList } from '../../../components/BuildingBlocks/AbstractionLayer/List';
 import type { CommandModel, ComponentInterface } from '../../../Models/model.utils';
-import type { SessionModel } from '../../../Models/Session';
 import { Command } from '../../../components/ComonComponents/Command';
 import { HorizontalLayout, VerticalLayout } from '../../../components/BuildingBlocks/GUI/Layouts/Layouts';
 import { CIconButton } from '../../../components/BuildingBlocks/GUI/IconButton';
 import { Subtitle } from '../../../components/BuildingBlocks/GUI/Subtitle';
 import { Input } from '../../../components/BuildingBlocks/GUI/Input';
 import ResizeObserver from 'react-resize-observer';
+import { globalAPI } from '../../../NonReduxServices/API/API';
+import CommandList from '../index';
 
 
 function isNullOrEmpty(s: string) {
@@ -44,22 +43,23 @@ class CommandsList extends React.Component<CommandsListProps, CommandsListState>
 
 	componentDidMount() {
 		const { dispatch } = this.props;
-		dispatch(commandListActions.getCommands());
+		dispatch(CommandList.dispatchActions().getCommands());
 	}
 
 	OnRunComndClick(command) {
 		const { dispatch } = this.props;
-		dispatch(terminal.actions.write(command));
+		dispatch(terminal.dispatchActions().write(command));
 	}
 
 	OnInfoComndClick(command) {
 		const { dispatch } = this.props;
-		dispatch(manActions.getManPage(command));
+		globalAPI.sendMessage(CommandList.foreignModuleConstants.MAN.FETCH_MANUAL, command, dispatch);
+		//dispatch(manActions.getManPage(command));
 	}
 
 	OnSaveClick(command) {
 		const { dispatch } = this.props;
-		dispatch(commandListActions.saveLocalCommand(command));
+		dispatch(CommandList.dispatchActions().saveLocalCommand(command));
 	}
 
 

@@ -15,6 +15,7 @@ export class VerifyResonse {
 }
 
 
+
 export class SSSHClient implements SSSH{
 	// TODO: handle errors
 
@@ -38,6 +39,10 @@ export class SSSHClient implements SSSH{
 
 	isConnected() {
 		return this._isConnected;
+	}
+
+	init(server){
+		this.options = SSHConfig.FromServer(server);
 	}
 
 
@@ -166,6 +171,7 @@ export class SSSHClient implements SSSH{
 	}
 
 	startSFTP(): Promise<any> {
+		console.log("startSFTP()");
 		return new Promise((resolve, reject) => {
 			this.conn.sftp((err, sftp) => {
 				if (err) {
@@ -208,6 +214,7 @@ export class SSSHClient implements SSSH{
 
 	// Send a request, trying to emulate http request
 	sendRequest(tag: string, payload: string): Promise<T> {
+		console.log("sendRequest(tag: string, payload: string): Promise");
 		while (!this.isConnected()) {
 		}
 		return new Promise((resolve, reject) => {
@@ -215,7 +222,7 @@ export class SSSHClient implements SSSH{
 			// i.e. shell, exec, etc..
 			// but I'm going to use sell because only receives one argument namely the function
 			this.conn.exec(tag, (err, channel) => {
-				//
+				console.log("this.conn.exec");
 				// console.log('channel created', { err, channel });
 				channel.on('data', (data) => {
 					//console.log("message  recieved", { tag, data });
@@ -254,15 +261,15 @@ export class SSSHClient implements SSSH{
 	// Opens a communication channel with the server,
 	// If the connection isn't stablished it stores the information to later initialization
 	// the tag is the desired action we want to call in the server
-	async openChannel(callback: Callback, tag: string): Promise<any> {
+	async openChannel(tag: string, f : () => void): Promise<any> {
 		if (tag in this.channels)
 			return;
 		// If we haven't establish a connection, store the request for later initialization
 		// else just do the connection
 		if (this.isConnected()) {
-			await this._openChannel(tag, callback.callback);
+			await this._openChannel(tag, f);
 		} else {
-			this.pendingConnections.push({ tag, f: callback.callback });
+			this.pendingConnections.push({ tag, f });
 		}
 	}
 

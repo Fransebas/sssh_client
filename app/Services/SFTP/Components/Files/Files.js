@@ -71,18 +71,18 @@ class Files extends Component {
 
 	componentDidMount() {
 		const { dispatch, rootFile } = this.props;
-		dispatch(SFTP.actions.getFiles(rootFile));
+		dispatch(SFTP.dispatchActions().getFiles(rootFile));
 	}
 
 	onBackClick() {
 		const { dispatch, prevRoot } = this.props;
 		//dispatch(filesActions.getFiles(rootFile.getPrevFile()));
-		dispatch(SFTP.actions.getPrevRoot(prevRoot));
+		dispatch(SFTP.dispatchActions().getPrevRoot(prevRoot));
 	}
 
 	onNextClick() {
 		const { dispatch, nextRoot } = this.props;
-		dispatch(SFTP.actions.getNextRoot(nextRoot));
+		dispatch(SFTP.dispatchActions().getNextRoot(nextRoot));
 	}
 
 	onOpen(path: string) {
@@ -99,7 +99,7 @@ class Files extends Component {
 	// 	const { dispatch } = this.props;
 	// 	const { localPath, remotePath } = this.state;
 	//
-	// 	dispatch(SFTP.actions.scpDownload(remotePath, localPath, (percentage => this.setState({ percentage }))));
+	// 	dispatch(SFTP.dispatchActions().scpDownload(remotePath, localPath, (percentage => this.setState({ percentage }))));
 	// }
 
 	onUpload() {

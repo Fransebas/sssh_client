@@ -16,7 +16,7 @@ const localStorage: Service = {
 
 
 export class LocalStorage extends CModule {
-	name: 'localStorage';
+	name = 'localStorage';
 
 	getName(): string {
 		return this.name;
@@ -38,4 +38,4 @@ export class LocalStorage extends CModule {
 }
 
 
-export default LocalStorage;
+export default new LocalStorage();

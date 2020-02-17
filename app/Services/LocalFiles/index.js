@@ -2,9 +2,6 @@ import localFilesReducer, {initialState} from './LocalFiles.reducer';
 import { localFileConstants } from './LocalFiles.constants';
 import { localFilesActions } from './LocalFiles.actions';
 import { CModule } from '../types';
-import recentCommandReducer from '../History/recent-commands.reducer';
-import { recentCommandsConstants } from '../History/recent-commands.constants';
-import { recentCommandsActions } from '../History/recent-commands.actions';
 
 
 const service = {
@@ -18,7 +15,7 @@ const service = {
 //export default service;
 
 export class LocalFiles extends CModule {
-	name: 'localFiles';
+	name = 'localFiles';
 
 	getName() : string {
 		return this.name;
@@ -39,4 +36,4 @@ export class LocalFiles extends CModule {
 	}
 }
 
-export default LocalFiles;
+export default new LocalFiles();

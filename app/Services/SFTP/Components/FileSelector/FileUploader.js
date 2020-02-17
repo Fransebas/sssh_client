@@ -61,7 +61,7 @@ export class FileUploader extends React.Component<FileUploaderProps, FileUploade
 	onUpload(){
 		const { remotePath, localPath } = this.state;
 		const { dispatch } = this.props;
-		dispatch(SFTP.actions.scpDownload(localPath, remotePath, (percentage => this.setState({ percentage }))));
+		dispatch(SFTP.dispatchActions().scpDownload(localPath, remotePath, (percentage => this.setState({ percentage }))));
 	}
 
 	render() {

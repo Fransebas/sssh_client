@@ -25,7 +25,7 @@ export class Man extends CModule {
 		DISPLAY: 'DISPLAY'
 	};
 
-	name: 'man';
+	name = 'man';
 
 	getName(): string {
 		return this.name;
@@ -50,10 +50,10 @@ export class Man extends CModule {
 	messageReceived(action: string, value: any, dispatch) {
 		switch (action) {
 			case Man.PUBLIC_INTERFACE.FETCH_MANUAL:
-				dispatch(this.dispatchActions.getManPage(value));
+				dispatch(this.dispatchActions().getManPage(value));
 				break;
 			case Man.PUBLIC_INTERFACE.DISPLAY:
-				dispatch(this.dispatchActions.display(value));
+				dispatch(this.dispatchActions().display(value));
 				break;
 		}
 	}
@@ -68,11 +68,11 @@ export class Man extends CModule {
 			display: (manpage: string) => {
 				return {
 					manpage,
-					type: constants.DISPLAY
+					type: Man.constants.DISPLAY
 				};
 			}
 		};
 	}
 }
 
-export default Man;
+export default new Man();
