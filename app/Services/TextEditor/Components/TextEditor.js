@@ -2,13 +2,16 @@ import React, { Component, Dispatch } from 'react';
 import { connect } from 'react-redux';
 import type { DispatchableComponentInterface } from '../../../Models/model.utils';
 
-import { editors } from '../TextEditorService/TextEditorService';
+import { Editors, editors } from '../TextEditorService/TextEditorService';
 import CommandLine, { InputManager } from '../../../components/BuildingBlocks/CommandLine/CommandLine';
 import ResizeObserver from "react-resize-observer";
 import FileSelector from '../../LocalFiles/Components/FileSelector';
 import { SaveCommand } from './SaveCommand';
 import { EditorCommand } from './types';
 import { HelpCommand } from './Help';
+import { FindCommand } from './Find';
+import { ReplaceCommand } from './Replace';
+import { GotoCommand } from './goto';
 
 export interface TextEditorProps extends DispatchableComponentInterface {
 
@@ -40,6 +43,10 @@ class TextEditor extends React.Component<TextEditorProps, any> {
 
 	getValue() {
 		return editors.getValue()
+	}
+
+	getEditor() : Editors  {
+		return editors;
 	}
 
 	onInputManager(inputManager: InputManager) {
@@ -117,23 +124,55 @@ class TextEditorCommands {
 		this.dispatch = dispatch;
 		this.editor = editor;
 
+		var commandList : EditorCommand[] = [
+			new SaveCommand(),
+			new FindCommand(),
+			new ReplaceCommand(),
+			new GotoCommand()
+		];
+		var helpCommand = new HelpCommand(commandList);
+		commandList.push(helpCommand);
+
 		// test
-		this.commands["save"] = new SaveCommand();
-		this.commands["help"] = new HelpCommand(this.commands);
+		commandList.forEach((command : EditorCommand) => {
+			var aliases = command.nameAndAlias();
+			aliases.forEach(name => {
+				this.commands[name] = command;
+			})
+		});
 	}
 
 	async start() {
+		this.inputManager.write(`Type a command or help for a list of command`);
 		while (true) {
-			var cmnd = await this.inputManager.read("");
+			try {
+				var cmnd = await this.inputManager.read("");
+			} catch (e) {
+
+			}
+
 			var args = cmnd.match(/\S+/g);
-			var yargs = require("yargs/yargs")(args);
 			if(cmnd === '' || cmnd === ' '){
 				continue;
 			}
+			console.log("hi 2");
 			if (args[0] in this.commands){
+				console.log("hi 3");
+
 				var exec = this.commands[args[0]];
+				var yargs = require("yargs");
+				yargs = exec.yargsOptions(yargs);
+				yargs = yargs.parse(args);
+
+				console.log("exec",exec);
 				exec.init(this.dispatch, this.inputManager, this.editor);
-				await exec.start(yargs);
+				try {
+					await exec.start(yargs);
+				} catch (e) {
+					console.log(e);
+				}
+
+				this.inputManager.write(`Type a command or help for a list of command`);
 			} else {
 				this.inputManager.write(`Command ${args[0]} doesn't exist`);
 			}

@@ -1,8 +1,9 @@
 import { InputManager } from '../../../components/BuildingBlocks/CommandLine/CommandLine';
 import { textEditorActions } from '../textEditor.actions';
 import TextEditor from './TextEditor';
+import { EditorCommand } from './types';
 
-export class SaveCommand {
+export class SaveCommand extends EditorCommand {
 
 	inputManager: InputManager;
 	dispatch;
@@ -43,9 +44,9 @@ export class SaveCommand {
 				console.log("argPath",argPath);
 				path = await this.editor.selectLocalFile();
 			}
-			return await this.inputManager.read(path, ':');
+			return await this.inputManager.read(path, '>');
 		} else {
-			return await this.inputManager.read(argPath ? argPath : this.editor.getPath(), ':');
+			return await this.inputManager.read(argPath ? argPath : this.editor.getPath(), '>');
 		}
 	}
 
@@ -78,7 +79,7 @@ export class SaveCommand {
 		this.inputManager.write(`Saving file to ${isLocal ? "local" : "remote"} path:  ${path}`);
 		var res = null;
 		while (!res) {
-			res = await this.inputManager.read('', 'Continue? (Y/N):');
+			res = await this.inputManager.read('', 'Continue? (Y/N)>');
 			if (isStrYES(res)) {
 				await this.saveFile(path, yargs)
 			} else if (isStrNO(res)) {
@@ -88,6 +89,10 @@ export class SaveCommand {
 				res = null;
 			}
 		}
+	}
+
+	nameAndAlias(): string[] {
+		return ["save"];
 	}
 }
 
