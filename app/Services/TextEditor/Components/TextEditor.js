@@ -143,6 +143,7 @@ class TextEditorCommands {
 	}
 
 	async start() {
+		const commander = require('commander');
 		this.inputManager.write(`Type a command or help for a list of command`);
 		while (true) {
 			try {
@@ -155,19 +156,29 @@ class TextEditorCommands {
 			if(cmnd === '' || cmnd === ' '){
 				continue;
 			}
-			console.log("hi 2");
+
 			if (args[0] in this.commands){
-				console.log("hi 3");
 
 				var exec = this.commands[args[0]];
-				var yargs = require("yargs");
-				yargs = exec.yargsOptions(yargs);
-				yargs = yargs.parse(args);
 
-				console.log("exec",exec);
+				const program = new commander.Command();
+
+				program.on('--help', function(){
+					console.log("what?");
+				});
+				program.exitOverride((e) => {
+					this.inputManager.write(e.message);
+				});
+
+
+				exec.yargsOptions(program);
+				program.helpOption("-", ' ');
+				program.parse(["ssshclient",...args]);
+
+
 				exec.init(this.dispatch, this.inputManager, this.editor);
 				try {
-					await exec.start(yargs);
+					await exec.start(program);
 				} catch (e) {
 					console.log(e);
 				}

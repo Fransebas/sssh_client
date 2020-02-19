@@ -16,21 +16,24 @@ export class FindCommand extends EditorCommand {
 		this.yargs = yargs;
 	}
 
-	yargsOptions(yargs){
-		return yargs
-			.usage("Usage: find [regex]")
+	yargsOptions(program){
+		program.arguments('[pattern]');
 	}
 
-	async start(yargs) {
+	async start(program) {
 
-		console.log("yargs.argv",yargs.argv);
 		var editor = this.editor.getEditor();
 
 		var pattern = "";
 
-		if (yargs.argv._.length > 1)
-			pattern = yargs.argv._[1];
+		console.log("program.args",program.args);
+		if (program.args.length > 0)
+			pattern = program.args[0];
 		editor.find(pattern + "")
+	}
+
+	description(){
+		return "Find the next match of the given pattern in the text"
 	}
 
 	nameAndAlias(): string[] {

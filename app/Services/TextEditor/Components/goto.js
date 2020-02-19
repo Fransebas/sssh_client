@@ -16,27 +16,29 @@ export class GotoCommand extends EditorCommand {
 		this.yargs = yargs;
 	}
 
-	yargsOptions(yargs){
-		return yargs
-			.usage("Usage: goto <line> [column]")
+	yargsOptions(program){
+		program.arguments('<line> [column]');
 	}
 
-	async start(yargs) {
+	async start(program) {
 
-		console.log("yargs.argv",yargs.argv);
 		var editor = this.editor.getEditor();
 
 		var line = 0;
 		var column = 0;
 
-		if (yargs.argv._.length > 1)
-			line = yargs.argv._[1];
+		if (program.args.length > 0)
+			line = parseInt(program.args[0]);
 
-		if (yargs.argv._.length > 2)
-			column = yargs.argv._[2];
+		if (program.args.length > 1)
+			column = parseInt(program.args[1]);
 
 		editor.goto(line, column);
 		editor.focus();
+	}
+
+	description(){
+		return "Go to the given line and column in the file"
 	}
 
 	nameAndAlias(): string[] {

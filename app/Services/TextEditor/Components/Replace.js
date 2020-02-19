@@ -16,21 +16,22 @@ export class ReplaceCommand extends EditorCommand {
 		this.yargs = yargs;
 	}
 
-	yargsOptions(yargs){
-		return yargs
-			.usage("Usage: replace [regex]")
+	yargsOptions(program){
+		return program.arguments("[regex]")
 	}
 
-	async start(yargs) {
-
-		console.log("yargs.argv",yargs.argv);
+	async start(program) {
 		var editor = this.editor.getEditor();
 
 		var pattern = "";
 
-		if (yargs.argv._.length > 1)
-			pattern = yargs.argv._[1];
+		if (program.args.length > 0)
+			pattern = program.args[0];
 		editor.replace(pattern + "")
+	}
+
+	description(){
+		return "Find the next match of the given pattern in the text and opens the replace UI"
 	}
 
 	nameAndAlias(): string[] {
