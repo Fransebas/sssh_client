@@ -70,8 +70,8 @@ export class SSHServerInterface {
 		return this.sftpClient.write(remotePath, data);
 	}
 
-	SFTPClient_dowload(callback: Callback, remotePath: string, localPath: string) {
-		return this.sftpClient.dowload(remotePath, localPath, (p) => callback.callback(p));
+	SFTPClient_download(callback: Callback, remotePath: string, localPath: string) {
+		return this.sftpClient.download(remotePath, localPath, (p) => callback.callback(p));
 	}
 
 	SFTPClient_upload(callback: Callback, localPath: string, remotePath: string) {

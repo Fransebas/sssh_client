@@ -22,7 +22,7 @@ export const filesService = {
 		return await sftpClient.info(path);
 	},
 	scpDownload: async (remotePath, localPath, step?: (percentage: number) => void) => {
-		await sftpClient.dowload(remotePath, localPath, step);
+		await sftpClient.download(remotePath, localPath, step);
 		return true;
 	},
 	scpUpload: async (localPath, remotePath, step?: (percentage: number) => void) => {

@@ -51,7 +51,8 @@ export class FileDownloader extends React.Component<FileCreatorProps, FileCreato
 	}
 
 	onFileNameChange(e) {
-		var name = e['name'];
+		var name = e['path'];
+		console.log("name",name);
 		this.setState({ name, path: name });
 	}
 
@@ -83,10 +84,11 @@ export class FileDownloader extends React.Component<FileCreatorProps, FileCreato
 				<Subtitle> Remote file: {remotePath} </Subtitle>
 				<Input style={{
 					width: '70%'
-				}} name={'name'} value={path} type="text" onChange={(e) => this.onFileNameChange(e)}> File
-					name </Input>
+				}} name={'path'} value={path} type="text" onChange={(e) => this.onFileNameChange(e)}>
+					File name
+				</Input>
 
-				<FileSelector onChange={(e) => this.onLocationChange(e)}>
+				<FileSelector onChange={(e) => this.onLocationChange(e)} isFolder={true}>
 					Select a file
 				</FileSelector>
 

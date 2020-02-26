@@ -15,7 +15,21 @@ import { autoUpdater } from 'electron-updater';
 import log from 'electron-log';
 import MenuBuilder from './menu';
 
-const { Worker, isMainThread, parentPort } = require('worker_threads');
+
+// File selector, it has to be done in node because
+// of stupid restrictions on the web
+const ipc = require('electron').ipcMain;
+const dialog = require('electron').dialog;
+ipc.on('open-file-dialog', async function(event, args) {
+	var files = await dialog.showOpenDialog({
+		properties: ['openFile', "openDirectory"]
+	});
+
+	console.log("nnothing?", files);
+	if (files) event.sender.send('selected-file' + args, files)
+});
+// end
+
 
 export default class AppUpdater {
 	constructor() {

@@ -13,7 +13,7 @@ export interface SFTP {
 
 	write(remotePath: string, data: string): Promise<string>;
 
-	dowload(remotePath: string, localPath: string, step: (percentage: number) => void): Promise<void>;
+	download(remotePath: string, localPath: string, step: (percentage: number) => void): Promise<void>;
 
 	upload(localPath: string, remotePath: string, step: (percentage: number) => void): Promise<void>;
 
@@ -140,7 +140,7 @@ export class SFTPClient implements SFTP {
 		});
 	}
 
-	dowload(remotePath: string, localPath: string, step: (percentage: number) => void) {
+	download(remotePath: string, localPath: string, step: (percentage: number) => void) {
 		return new Promise((resolve, reject) => {
 			this.sftp.fastGet(remotePath, localPath, { step: (current, chunk, total) => step && step(current / total) }, (err) => {
 				if (err)
