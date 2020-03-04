@@ -1,4 +1,5 @@
 import { sshConstants } from './ssh.constants';
+import type { SessionModel } from '../../Models/Session';
 
 
 export const SSH_STATES = {
@@ -98,6 +99,24 @@ const sshReducer = (storeState = initialState, action) => {
 			return {
 				...storeState,
 				sessions : [...action.sessions]
+			};
+		case sshConstants.SSH_DELETE_SESSION_SUCCESS:
+			var sessions = [...action.sessions];
+			return {
+				...storeState,
+				sessions,
+				state : sessions.length <= 0 ? SSH_STATES.LOGGED_OUT : storeState.state
+			};
+		case sshConstants.SSH_CHANGE_NAME_SUCCESS:
+			var session :SessionModel = action.session;
+			return {
+				...storeState,
+				session,
+				sessions : storeState.sessions.map((s:SessionModel) => {
+					if (s.ID === session.ID)
+						return {...session};
+					return s
+				})
 			};
 		default:
 			return storeState;

@@ -7,30 +7,50 @@ import { SelectableItem } from '../GUI/SelectableItem';
 import { ClickableDiv } from '../GUI/ClickableDiv';
 import { HorizontalLayout, VerticalLayout } from '../GUI/Layouts/Layouts';
 
-import date from '../../../datePrototype'
+import date from '../../../datePrototype';
+import { Input } from '../GUI/Input';
+import { CIconButton } from '../GUI/IconButton';
 
 interface SessionProps extends ComponentInterface {
 	session: SessionModel;
 	onClick?: (id: string) => void;
+	onDelete?: (id: string) => void;
+	onEdit?: (id: string) => void;
 }
 
-function toDateString(time : number) : string {
-	return new Date(parseInt(time)).format("D MMMM YYYY HH:mm:s")
+function toDateString(time: number): string {
+	return new Date(parseInt(time)).format('D MMMM YYYY HH:mm:s');
 }
 
 export class Session extends React.Component<SessionProps, any> {
 
 	props: SessionProps;
 
+	constructor(props) {
+		super(props);
+		this.state = {
+			editing: false,
+			Name: ''
+		};
+	}
+
+	componentDidMount() {
+		const { session } = this.props;
+		var Name: string = session.Name ? session.Name : session.ID;
+		this.setState({ Name });
+	}
+
+
 	render() {
-		const { session, onClick } = this.props;
+		const { session, onClick, onDelete, onEdit } = this.props;
+		const { editing, Name } = this.state;
 		//var session : SessionModel;
-		var name: string = session.Name ? session.Name : session.ID;
+		var s_name: string = session.Name ? session.Name : session.ID;
 		return (
 			<ClickableDiv style={{
 				height: '100%',
-				borderStyle: "solid",
-				borderWidth: "1px 1px 1px 0",
+				borderStyle: 'solid',
+				borderWidth: '1px 1px 1px 0',
 				barderColor: '#d0d0d0'
 			}} onClick={() => onClick(session.ID)}>
 				<VerticalLayout>
@@ -41,8 +61,14 @@ export class Session extends React.Component<SessionProps, any> {
 
 					<div flex={30}>
 						<HorizontalLayout center>
-							<Subtitle>  Name: </Subtitle>
-							<Title> {name} </Title>
+							<Subtitle> Name: </Subtitle>
+							{
+								!editing ?
+									<Title onDoubleClick={() => this.setState({ editing: true })}> {s_name} </Title> :
+									<Input value={Name} name={'Name'} onChange={(obj) => this.setState(obj)}
+									       type={'text'}/>
+							}
+
 						</HorizontalLayout>
 						<HorizontalLayout center>
 							<Subtitle> ID: </Subtitle>
@@ -50,11 +76,28 @@ export class Session extends React.Component<SessionProps, any> {
 						</HorizontalLayout>
 						<HorizontalLayout center>
 							<Subtitle> Created at: </Subtitle>
-							<Subtitle> {toDateString(session.TimeCreated*1000)} </Subtitle>
+							<Subtitle> {toDateString(session.TimeCreated * 1000)} </Subtitle>
 						</HorizontalLayout>
 						<HorizontalLayout center>
 							<Subtitle> Last connection at: </Subtitle>
-							<Subtitle> {toDateString(session.LastConnected*1000)} </Subtitle>
+							<Subtitle> {toDateString(session.LastConnected * 1000)} </Subtitle>
+						</HorizontalLayout>
+
+						<HorizontalLayout center>
+							<Subtitle> Actions: </Subtitle>
+							{
+								editing ?
+									<CIconButton type={'check'} onClick={() => {
+										this.setState({ editing: false });
+										var nSession = {
+											...session,
+											Name
+										};
+										onEdit && onEdit(nSession);
+									}}/> :
+									<CIconButton type={'edit'} onClick={() => this.setState({ editing: true })}/>
+							}
+							<CIconButton type={'delete'} onClick={() => onDelete && onDelete(session)}/>
 						</HorizontalLayout>
 					</div>
 

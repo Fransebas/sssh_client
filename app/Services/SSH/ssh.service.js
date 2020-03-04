@@ -37,6 +37,9 @@ export const sshService = {
 	changeSessionName : async (session : SessionModel) => {
 		return JSON.parse(await sshClient.sendRequest('session.name', JSON.stringify(session)));
 	},
+	deleteSession : async (session : SessionModel) => {
+		return JSON.parse(await sshClient.sendRequest('session.delete', JSON.stringify(session)));
+	},
 	disconnect: async () => {
 		sshClient.disconnect();
 	}

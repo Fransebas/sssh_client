@@ -81,7 +81,7 @@ export function Input({ name, value, type, onChange, children, sep = ':', style,
 	}
 
 	return (
-		<div style={divStyle}>
+		<div style={divStyle} onClick={(e) => e.stopPropagation()}>
 			{children ? (<Subtitle style={inline}>{children}{sep} </Subtitle>) : null}
 			<input style={istyle} type={type} value={value} onChange={(e) => {
 				var val = {};

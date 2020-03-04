@@ -9,9 +9,9 @@ const style = {
 };
 
 
-export function Title({children} : ComponentInterface) {
+export function Title({children, ...props} : ComponentInterface) {
   return (
-    <h3 style={style}>
+    <h3 style={style} {...props}>
       {children}
     </h3>
   );

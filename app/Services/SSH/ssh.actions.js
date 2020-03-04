@@ -9,6 +9,8 @@ export const sshActions = {
 	startConnection: createStandardAction(sshService.startConnection, sshConstants, 'SSH_CONNECT', 'isConnected'),
 	selectSession: createStandardAction(sshService.selectSession, sshConstants, 'SSH_SESSION_SELECT', 'session'),
 	getSessions: createStandardAction(sshService.getSessions, sshConstants, 'SSH_GET_SESSIONS', 'sessions'),
+	changeSessionName : createStandardAction(sshService.changeSessionName, sshConstants, 'SSH_CHANGE_NAME', 'session'),
+	deleteSession : createStandardAction(sshService.deleteSession, sshConstants, 'SSH_DELETE_SESSION', 'sessions'),
 	selectServer: (server: Server) => {
 		return {
 			type: sshConstants.SERVER_SELECTED,
