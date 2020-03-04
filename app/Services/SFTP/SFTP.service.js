@@ -5,16 +5,26 @@ export const filesService = {
 		if (path[path.length - 1] !== '/') {
 			path += '/';
 		}
+		console.log('ls', path);
 		var files = await sftpClient.ls(path);
+
+		files = files.sort((a, b) => {
+			return (a.filename+ "").localeCompare(b.filename);
+		});
+
 		var fileRes = [];
 		for (let i = 0; i < files.length; i++) {
-			var file = files[i];
-			var info = await filesService.getFileInfo(path + file.filename);
-			fileRes.push({
-				name: file.filename,
-				absolutePath: path + file.filename,
-				...info
-			});
+			try {
+				var file = files[i];
+				var info = await filesService.getFileInfo(path + file.filename);
+				fileRes.push({
+					name: file.filename,
+					absolutePath: path + file.filename,
+					...info
+				});
+			} catch (e) {
+				console.log({ file, e });
+			}
 		}
 		return { files: fileRes, path, nextStack: null };
 	},

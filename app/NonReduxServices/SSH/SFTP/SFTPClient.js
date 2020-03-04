@@ -178,8 +178,10 @@ export class SFTPClient implements SFTP {
 	info(path) {
 		return new Promise((resolve, reject) => {
 			this.sftp.stat(path, (err, data) => {
-				if (err)
+				if (err) {
 					reject(err);
+					return;
+				}
 				var d = {
 					isDirectory: data.isDirectory(),
 					isFile: data.isFile(),

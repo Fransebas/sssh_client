@@ -1,6 +1,6 @@
 import React, { Component, useState } from 'react';
 import { connect } from 'react-redux';
-import { recentCommands } from '../index';
+import history from '../index';
 import { Theme } from '../../../Themes/Themes';
 import terminal from '../../Terminal/index';
 
@@ -71,7 +71,8 @@ class LocalRecentCommands extends Component<RecentCommandsProps, RecentCommandsS
 
 	componentWillMount() {
 		const { dispatch } = this.props;
-		dispatch(recentCommands.dispatchActions().getLocalCommand());
+
+		dispatch(history.dispatchActions().getLocalCommand());
 	}
 
 	OnCommandClick(command) {
@@ -82,7 +83,7 @@ class LocalRecentCommands extends Component<RecentCommandsProps, RecentCommandsS
 
 	OnDelete(id) {
 		const { dispatch } = this.props;
-		dispatch(recentCommands.dispatchActions().deleteLocalCommand(id));
+		dispatch(history.dispatchActions().deleteLocalCommand(id));
 	}
 
 

@@ -54,6 +54,12 @@ export class CModule {
 		throw "Get dispatchActions is not implemented";
 	}
 
+	/**
+	 * If your module wants to set a value in the API state
+	 * */
+	apiReduce(state :any, action : any) : any {
+		return state;
+	}
 
 	/**
 	 Return whatever the reducer should only receive it's data or the whole data

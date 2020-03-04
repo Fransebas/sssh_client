@@ -10,7 +10,11 @@ export const initialState = {
 
 const terminalReducer = (state = initialState, action) => {
 	switch (action.type) {
-
+		case terminalConstants.TERM_RECEIVING_PWD_SUCCESS:
+			return {
+				...state,
+				pwd: action.pwd
+			};
 		// //Change this to API.CONSTANTS.DISCONECT
 		// case 'DISCONECT':
 		// 	return {

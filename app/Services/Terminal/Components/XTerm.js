@@ -11,6 +11,7 @@ import terminal from '../../../Services/Terminal';
 
 import { sshClient } from '../../../Services/utils';
 import { terminalList } from '../../../NonReduxServices/TerminalKeeper/TerminalKeeper';
+import { erase, LogTime } from '../../../DebugUtils';
 
 
 class XTerm extends React.Component {
@@ -47,9 +48,11 @@ class XTerm extends React.Component {
 	}
 
 	componentDidMount() {
+		const {dispatch} = this.props;
 		//this.xterm = terminalList.link('abc', this.container);
 		this.init().then();
 
+		dispatch(terminal.dispatchActions().gettingPWD());
 
 		if (this.props.addons) {
 			this.props.addons.forEach(s => {
@@ -144,7 +147,8 @@ class XTerm extends React.Component {
 		// Send a socket message here of a resize
 		console.log("Xterm resize");
 		if (this.xterm) {
-			this.xterm && sshClient.sendRequest('terminal.resize', JSON.stringify({
+			console.log("Xterm resize2");
+			sshClient.sendRequest('terminal.resize', JSON.stringify({
 				X: this.container.clientWidth,
 				Y: this.container.clientHeight,
 				Cols: this.xterm.cols,

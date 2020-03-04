@@ -65,24 +65,39 @@ class Files extends Component {
 			localPath: '',
 			remotePath: '',
 			percentage: 0,
-			selectedFile: -1
+			selectedFile: -1,
+			showHidden : false,
+			isSync: true // is the component sync with the main terminal directory?
 		};
 	}
 
+	shouldComponentUpdate(nextProps, nextState) {
+		const { dispatch } = this.props;
+		if (nextProps.pwd !== this.props.pwd && this.state.isSync) {
+			dispatch(SFTP.dispatchActions().getFiles(nextProps.pwd));
+		} else if (this.state.isSync === false && nextState.isSync && this.state.rootFile !== this.props.pwd) {
+			dispatch(SFTP.dispatchActions().getFiles(this.props.pwd));
+		}
+		return true;
+	}
+
 	componentDidMount() {
-		const { dispatch, rootFile } = this.props;
-		dispatch(SFTP.dispatchActions().getFiles(rootFile));
+		const { dispatch, pwd } = this.props;
+		if (pwd)
+			dispatch(SFTP.dispatchActions().getFiles(pwd));
 	}
 
 	onBackClick() {
 		const { dispatch, prevRoot } = this.props;
 		//dispatch(filesActions.getFiles(rootFile.getPrevFile()));
 		dispatch(SFTP.dispatchActions().getPrevRoot(prevRoot));
+		this.setState({ isSync: false });
 	}
 
 	onNextClick() {
 		const { dispatch, nextRoot } = this.props;
 		dispatch(SFTP.dispatchActions().getNextRoot(nextRoot));
+		this.setState({ isSync: false });
 	}
 
 	onOpen(path: string) {
@@ -104,6 +119,16 @@ class Files extends Component {
 
 	onUpload() {
 		this.setState({ showUploaderModal: true });
+	}
+
+	onSync() {
+		const { isSync } = this.state;
+		this.setState({ isSync: !isSync });
+	}
+
+	onShowing(){
+		const { showHidden } = this.state;
+		this.setState({ showHidden: !showHidden });
 	}
 
 	onDownloadClick(remotePath) {
@@ -143,11 +168,21 @@ class Files extends Component {
 
 
 	render() {
-		const { rootFile, files } = this.props;
-		const { showModal, remotePath, percentage, showDownloadModal, showUploaderModal, selectedFile } = this.state;
+		const { rootFile, files, pwd } = this.props;
+		const {
+			isSync, showModal, remotePath, percentage,
+			showDownloadModal, showUploaderModal, selectedFile,
+			showHidden
+		} = this.state;
+
+		if (!pwd) {
+			return (<Loading/>);
+		}
 
 		var filesDOM = [];
 		files.forEach((file, i) => {
+			if (!showHidden && file.name.charAt(0) === '.')
+				return;
 			filesDOM.push(<FlatFile key={file.absolutePath} file={file}
 			                        onOpen={(path) => this.onOpen(path)}
 			                        onDownload={(path) => {
@@ -183,6 +218,9 @@ class Files extends Component {
 							</button>
 
 							<CIconButton onClick={() => this.onUpload()} type={'upload'}> </CIconButton>
+							<CIconButton onClick={() => this.onSync()} type={isSync ? 'sync' : 'unsync'}> </CIconButton>
+
+							<CIconButton onClick={() => this.onShowing()} type={showHidden ? 'showing' : 'hiding'}> </CIconButton>
 						</div>
 						<div style={inlineStyles} onKeyPress={(event) => {
 							this.onKeyPress(event);
@@ -206,7 +244,8 @@ class Files extends Component {
 
 function mapStateToProps(state) {
 	return {
-		...state.files
+		...state.files,
+		...state.API.terminal
 	};
 }
 

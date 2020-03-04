@@ -93,12 +93,12 @@ server.interceptors.response.use(response => {
 });
 
 
-export var sshClient = new SSHMultithreadClient();
-export var sftpClient = new SFTPMultithreadClient(sshClient.client);
+// export var sshClient = new SSHMultithreadClient();
+// export var sftpClient = new SFTPMultithreadClient(sshClient.client);
 
 
-// export var sshClient = new SSSHClient();
-// export var sftpClient = new SFTPClient(sshClient);
+export var sshClient = new SSSHClient();
+export var sftpClient = new SFTPClient(sshClient);
 
 
 

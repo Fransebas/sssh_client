@@ -6,6 +6,7 @@ import * as http from 'http';
 import { Callback } from '../WorkerVirtualizer/WorkerVirtualizer';
 import { Server } from '../../Models/Server';
 import { SSHConfig } from '../../Models/SSHConfig';
+import { LogTime } from '../../DebugUtils';
 
 var util = require('util');
 
@@ -221,13 +222,15 @@ export class SSSHClient implements SSSH{
 			// Here we can use any type of call, they are ignored in the server
 			// i.e. shell, exec, etc..
 			// but I'm going to use sell because only receives one argument namely the function
-			this.conn.exec(tag, (err, channel) => {
+
+			this.conn.exec("request&" + tag, (err, channel) => {
 				console.log("this.conn.exec");
 				// console.log('channel created', { err, channel });
 				channel.on('data', (data) => {
 					//console.log("message  recieved", { tag, data });
 					const encoder = new util.TextDecoder();
 					data = encoder.decode(data);
+					//resolve(data);
 					this.packageAssembler.addPackage(JSON.parse(data), resolve);
 				}).write(payload);
 				// the tag represent the action we want to activate on the server
@@ -241,11 +244,12 @@ export class SSSHClient implements SSSH{
 		// TODO: handle errors
 		let received = false;
 		return new Promise((resolve, reject) => {
-			this.conn.exec(tag, (err, channel) => {
+			this.conn.exec("channel&" +tag, (err, channel) => {
 				channel.on('data', (data) => {
 					const encoder = new util.TextDecoder();
 					data = encoder.decode(data);
-					this.packageAssembler.addPackage(JSON.parse(data), f);
+					f(data);
+					//this.packageAssembler.addPackage(JSON.parse(data), f);
 					if (!received) {
 						received = true;
 						resolve(received);

@@ -5,14 +5,6 @@ import type { Service } from '../types';
 import { CModule } from '../types';
 
 
-export const recentCommands : Service = {
-	name: 'recentCommands',
-	reducer: recentCommandReducer,
-	constants: recentCommandsConstants,
-	actions: recentCommandsActions,
-	initialState: initialState,
-	API : null
-};
 
 //export default recentCommands;
 

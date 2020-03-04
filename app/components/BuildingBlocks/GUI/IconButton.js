@@ -22,6 +22,10 @@ import Search from '@material-ui/icons/Search';
 import SaveAlt from '@material-ui/icons/SaveAlt';
 import Input from '@material-ui/icons/Input';
 import Info from '@material-ui/icons/Info';
+import Sync from '@material-ui/icons/Sync';
+import UnSync from '@material-ui/icons/SyncDisabled';
+import Visibility from '@material-ui/icons/Visibility';
+import VisibilityOff from '@material-ui/icons/VisibilityOff';
 
 import IconButton from '@material-ui/core/IconButton/IconButton';
 
@@ -89,6 +93,18 @@ export function CIconButton({ type, onClick, style }) {
 			break;
 		case 'info':
 			Component = Info;
+			break;
+		case 'sync':
+			Component = Sync;
+			break;
+		case 'unsync':
+			Component = UnSync;
+			break;
+		case 'showing':
+			Component = Visibility;
+			break;
+		case 'hiding':
+			Component = VisibilityOff;
 			break;
 		default:
 			return (<>******** No button type selected **********</>);
