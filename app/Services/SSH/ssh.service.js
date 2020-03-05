@@ -2,6 +2,8 @@ import { sftpClient } from './../utils';
 import { sshClient } from './../utils';
 import { randomString } from '../utils';
 import type { SessionModel } from '../../Models/Session';
+import { SSSHClient } from '../../NonReduxServices/SSH/SSSHClient';
+import { SFTPClient } from '../../NonReduxServices/SSH/SFTP/SFTPClient';
 
 export const sshService = {
 	verifyConnection: async (options) : Promise<string> => {

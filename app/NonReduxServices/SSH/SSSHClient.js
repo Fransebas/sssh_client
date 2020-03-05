@@ -169,6 +169,7 @@ export class SSSHClient implements SSSH{
 	disconnect() {
 		this.conn.destroy();
 		this._isConnected = false;
+		this.channels = {};
 	}
 
 	startSFTP(): Promise<any> {
@@ -289,6 +290,11 @@ export class SSSHClient implements SSSH{
 			await this._openChannel(channelReq.tag, channelReq.f);
 		}
 		this.pendingConnections = [];
+	}
+
+	close(){
+		this.channels = {};
+		this.conn = null;
 	}
 
 

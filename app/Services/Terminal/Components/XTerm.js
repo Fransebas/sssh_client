@@ -24,6 +24,8 @@ class XTerm extends React.Component {
 		this.state = {
 			isFocused: false
 		};
+
+
 	}
 
 	applyAddon(addon) {
@@ -41,13 +43,17 @@ class XTerm extends React.Component {
 		this.xterm.on('data', this.onInput);
 		this.xterm.on('resize', this.onResize);
 
+		console.log("yoh");
 		await this.sshClient.openChannel('terminal', (data) => {
-			this.xterm && this.xterm.write(data);
+			this.xterm.write(data);
 		});
 		await this.sshClient.openChannel("terminal.resize", () => {});
 	}
 
+
+
 	componentDidMount() {
+		console.log("Did mount?????????????????");
 		const {dispatch} = this.props;
 		//this.xterm = terminalList.link('abc', this.container);
 		this.init().then();
