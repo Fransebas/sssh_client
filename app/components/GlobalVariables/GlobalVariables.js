@@ -1,14 +1,11 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { Text } from '../BuildingBlocks/GUI/Text';
-import globalVariables from '../../Services/GlobalVariables';
 import { Input } from '../BuildingBlocks/GUI/Input';
-import CloudDownload from '@material-ui/core/SvgIcon/SvgIcon';
-import { Theme } from '../../Themes/Themes';
-import IconButton from '@material-ui/core/IconButton';
 import { CIconButton } from '../BuildingBlocks/GUI/IconButton';
 import { Subtitle } from '../BuildingBlocks/GUI/Subtitle';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
+
+import globalVariables from '../../Services/GlobalVariables'
 
 const divStyle = {
 	//height: "25px",
