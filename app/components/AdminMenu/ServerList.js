@@ -7,7 +7,7 @@ export function ServerList({ servers, onEditClick }) {
 	for (const key in servers) {
 		var server = servers[key];
 		serversDom.push(
-			<StoredServer {...server} onEdit={onEditClick}>
+			<StoredServer  {...server} onEdit={onEditClick}>
 
 			</StoredServer>
 		);

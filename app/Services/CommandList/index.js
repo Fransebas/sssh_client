@@ -1,6 +1,7 @@
 import type { Service } from '../types';
 import commandListReducer, { initialState } from './CommandsList.reducer';
 import { commandListActions, commandsListConstants } from './CommandList.service';
+import { CModule } from '../types';
 
 export const commandList: Service = {
 	name: 'commandsList',
@@ -10,4 +11,40 @@ export const commandList: Service = {
 	initialState: initialState
 };
 
-export default commandList;
+//export default commandList;
+
+export class CommandList extends CModule {
+	name = 'commandsList';
+
+	foreignModuleConstants = {
+		MAN : {
+			FETCH_MANUAL : "FETCH_MANUAL"
+		}
+	};
+
+	getName() : string {
+		return this.name;
+	}
+
+	reduce(state :any, action : any) : any {
+		return commandListReducer(state, action);
+	}
+
+	constants = commandsListConstants;
+
+	getInitialState() : any {
+		return initialState;
+	}
+
+
+	dispatchActions() {
+		return commandListActions;
+	}
+
+
+	messageReceived(action : string, value : any, dispatch){
+		console.log("No current action is public");
+	}
+}
+
+export default new CommandList();

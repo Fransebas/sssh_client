@@ -1,6 +1,11 @@
 import { Terminal } from 'xterm';
 import { sshClient } from '../../Services/utils';
 import { SSSHClient } from '../SSH/SSSHClient';
+
+/**
+ * Deprecated, this code was made when the components only lived while they where on the screen, but now the components
+ * live until the screen is close, so this is deprecated but I'm going to keep it just in case
+ * */
 class TerminalKeeper {
 	xterm : Terminal;
 	sshClient : SSSHClient;
@@ -81,7 +86,7 @@ class TerminalList {
 	}
 	unlink(id){
 		var keeper = this.keepers[id];
-		//delete this.keepers[id];
+		delete this.keepers[id];
 		keeper.unlink();
 	}
 }

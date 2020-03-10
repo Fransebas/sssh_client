@@ -42,8 +42,8 @@ class ValidateNewServer extends React.Component<ValidateNewServerProps, Validate
 		const { dispatch, server, hashedKey } = this.props;
 		const { res } = this.state;
 		if (res.toUpperCase() === 'YES' || res.toUpperCase() === 'Y') {
-			dispatch(ssh.actions.acceptHost(server.host, hashedKey));
-			dispatch(ssh.actions.startConnection());
+			dispatch(ssh.dispatchActions().acceptHost(server.host, hashedKey));
+			dispatch(ssh.dispatchActions().startConnection());
 		}
 	}
 
@@ -55,7 +55,7 @@ class ValidateNewServer extends React.Component<ValidateNewServerProps, Validate
 
 	onBack(){
 		const { dispatch } = this.props;
-		dispatch(ssh.actions.disconnect());
+		dispatch(ssh.dispatchActions().disconnect());
 	}
 
 

@@ -9,6 +9,6 @@ export const Theme = {
 	error: {
 		color:"red"
 	},
-	detailsColor: '#888'
+	detailsColor: '#505050',//'#888',
 };
 

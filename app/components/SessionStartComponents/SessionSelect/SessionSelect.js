@@ -19,22 +19,34 @@ class SessionSelect extends React.Component<SessionProps, any> {
 
 	componentWillMount() {
 		const { dispatch } = this.props;
-		dispatch(ssh.actions.getSessions());
+		dispatch(ssh.dispatchActions().getSessions());
 	}
 
 	onClick(id: string) {
 		const { dispatch } = this.props;
-		dispatch(ssh.actions.selectSession(id));
+		dispatch(ssh.dispatchActions().selectSession(id));
 	}
 
-	onNewSessionClick(){
+	onNewSessionClick() {
 		const { dispatch } = this.props;
-		dispatch(ssh.actions.selectSession());
+		dispatch(ssh.dispatchActions().selectSession());
 	}
 
-	onBack(){
+	onBack() {
 		const { dispatch } = this.props;
-		dispatch(ssh.actions.disconnect());
+		dispatch(ssh.dispatchActions().disconnect());
+	}
+
+	onSessionEdited(session: SessionModel) {
+		const { dispatch } = this.props;
+		console.log('session edited', session);
+		dispatch(ssh.dispatchActions().changeSessionName(session));
+	}
+
+	onSessionDeleted(session : SessionModel) {
+		const { dispatch } = this.props;
+		console.log('delete session', session);
+		dispatch(ssh.dispatchActions().deleteSession(session));
 	}
 
 	render() {
@@ -49,18 +61,19 @@ class SessionSelect extends React.Component<SessionProps, any> {
 		}
 
 		if (sessions.length === 0) {
-			dispatch(ssh.actions.selectSession());
+			dispatch(ssh.dispatchActions().selectSession());
 		}
 
 		var sessionDOM: JSX.Element[] = [];
 		sessions.forEach((session: SessionModel) => {
 			sessionDOM.push(
-				<Session flex={1} onClick={(id: string) => this.onClick(id)} session={session}> </Session>
+				<Session onEdit={(s) => this.onSessionEdited(s)} onDelete={(s) => this.onSessionDeleted(s)} flex={1}
+				         onClick={(id: string) => this.onClick(id)} session={session}> </Session>
 			);
 		});
 		return (
-			<VerticalLayout>
-				<ClickableDiv flex={5} style={{height:"100%"}}  onClick={() => this.onBack()}>
+			<VerticalLayout stretch={true}>
+				<ClickableDiv flex={5} style={{ height: '100%' }} onClick={() => this.onBack()}>
 					<HorizontalLayout>
 						<CIconButton type={'back'}/>
 						back
@@ -69,7 +82,7 @@ class SessionSelect extends React.Component<SessionProps, any> {
 				<HorizontalLayout flex={95}>
 					{sessionDOM}
 				</HorizontalLayout>
-				<ClickableDiv flex={5} style={{height:"100%"}}>
+				<ClickableDiv flex={5} style={{ height: '100%' }}>
 					<HorizontalLayout>
 						New Session
 						<CIconButton onClick={() => this.onNewSessionClick()} type={'arrowright'}/>

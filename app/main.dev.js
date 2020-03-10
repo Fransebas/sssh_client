@@ -10,95 +10,119 @@
  *
  * @flow
  */
-import { app, BrowserWindow } from 'electron';
+import { app, BrowserWindow, globalShortcut } from 'electron';
 import { autoUpdater } from 'electron-updater';
 import log from 'electron-log';
 import MenuBuilder from './menu';
 
+
+// File selector, it has to be done in node because
+// of stupid restrictions on the web
+const ipc = require('electron').ipcMain;
+const dialog = require('electron').dialog;
+ipc.on('open-file-dialog', async function(event, args) {
+	var files = await dialog.showOpenDialog({
+		properties: ['openFile', "openDirectory"]
+	});
+
+	console.log("nnothing?", files);
+	if (files) event.sender.send('selected-file' + args, files)
+});
+// end
+
+
 export default class AppUpdater {
-  constructor() {
-    log.transports.file.level = 'info';
-    autoUpdater.logger = log;
-    autoUpdater.checkForUpdatesAndNotify();
-  }
+	constructor() {
+		log.transports.file.level = 'info';
+		autoUpdater.logger = log;
+		autoUpdater.checkForUpdatesAndNotify();
+	}
 }
 
 let mainWindow = null;
 
 if (process.env.NODE_ENV === 'production') {
-  const sourceMapSupport = require('source-map-support');
-  sourceMapSupport.install();
+	const sourceMapSupport = require('source-map-support');
+	sourceMapSupport.install();
 }
 
 if (
-  process.env.NODE_ENV === 'development' ||
-  process.env.DEBUG_PROD === 'true'
+	process.env.NODE_ENV === 'development' ||
+	process.env.DEBUG_PROD === 'true'
 ) {
-  require('electron-debug')();
+	require('electron-debug')();
 }
 
 const installExtensions = async () => {
-  const installer = require('electron-devtools-installer');
-  const forceDownload = !!process.env.UPGRADE_EXTENSIONS;
-  const extensions = ['REACT_DEVELOPER_TOOLS', 'REDUX_DEVTOOLS'];
+	const installer = require('electron-devtools-installer');
+	const forceDownload = !!process.env.UPGRADE_EXTENSIONS;
+	const extensions = ['REACT_DEVELOPER_TOOLS', 'REDUX_DEVTOOLS'];
 
-  return Promise.all(
-    extensions.map(name => installer.default(installer[name], forceDownload))
-  ).catch(console.log);
+	return Promise.all(
+		extensions.map(name => installer.default(installer[name], forceDownload))
+	).catch(console.log);
 };
 
 /**
  * Add event listeners...
  */
 
-console.log("path",app.getPath('userData'));
+console.log('path', app.getPath('userData'));
 
 app.on('window-all-closed', () => {
-  // Respect the OSX convention of having the application in memory even
-  // after all windows have been closed
-  if (process.platform !== 'darwin') {
-    app.quit();
-  }
+	// Respect the OSX convention of having the application in memory even
+	// after all windows have been closed
+	// Really ?
+
+	//if (process.platform !== 'darwin') {
+		app.quit();
+	//}
 });
 
 app.on('ready', async () => {
-  if (
-    process.env.NODE_ENV === 'development' ||
-    process.env.DEBUG_PROD === 'true'
-  ) {
-    await installExtensions();
-  }
+	if (
+		process.env.NODE_ENV === 'development' ||
+		process.env.DEBUG_PROD === 'true'
+	) {
+		await installExtensions();
+	}
 
-  mainWindow = new BrowserWindow({
-    showServerCreation: false,
-    width: 1024,
-    height: 728
-  });
+	globalShortcut.register('CmdOrCtrl+R', () => {});
 
-  mainWindow.loadURL(`file://${__dirname}/app.html`);
+	mainWindow = new BrowserWindow({
+		showServerCreation: false,
+		width: 1024,
+		height: 728,
+		webPreferences: {
+			nodeIntegrationInWorker: true,
+			nodeIntegration: true
+		}
+	});
 
-  // @TODO: Use 'ready-to-showServerCreation' event
-  //        https://github.com/electron/electron/blob/master/docs/api/browser-window.md#using-ready-to-show-event
-  mainWindow.webContents.on('did-finish-load', () => {
-    if (!mainWindow) {
-      throw new Error('"mainWindow" is not defined');
-    }
-    if (process.env.START_MINIMIZED) {
-      mainWindow.minimize();
-    } else {
-      mainWindow.show();
-      mainWindow.focus();
-    }
-  });
+	mainWindow.loadURL(`file://${__dirname}/app.html`);
 
-  mainWindow.on('closed', () => {
-    mainWindow = null;
-  });
+	// @TODO: Use 'ready-to-showServerCreation' event
+	//        https://github.com/electron/electron/blob/master/docs/api/browser-window.md#using-ready-to-show-event
+	mainWindow.webContents.on('did-finish-load', () => {
+		if (!mainWindow) {
+			throw new Error('"mainWindow" is not defined');
+		}
+		if (process.env.START_MINIMIZED) {
+			mainWindow.minimize();
+		} else {
+			mainWindow.show();
+			mainWindow.focus();
+		}
+	});
 
-  const menuBuilder = new MenuBuilder(mainWindow);
-  menuBuilder.buildMenu();
+	mainWindow.on('closed', () => {
+		mainWindow = null;
+	});
 
-  // Remove this if your app does not use auto updates
-  // eslint-disable-next-line
-  new AppUpdater();
+	const menuBuilder = new MenuBuilder(mainWindow);
+	menuBuilder.buildMenu();
+
+	// Remove this if your app does not use auto updates
+	// eslint-disable-next-line
+	new AppUpdater();
 });

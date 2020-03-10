@@ -47,16 +47,20 @@ export function HorizontalLayout({ children, style = {}, center }: ComponentInte
 	return <BaseLayout parentDivStyle={parentDivStyle} style={style}>{children}</BaseLayout>;
 }
 
-export function VerticalLayout({ children, style = {} }: ComponentInterface) {
+interface VerticalLayoutProps extends ComponentInterface{
+	stretch?: boolean;
+	justify?: "flex-start" | "flex-end" | "center" | "space-between" | "space-around" | "space-evenly" | "start" | "end" | "left" | "right";
+}
+
+export function VerticalLayout({ children, style = {}, stretch = false, justify = "flex-start" }: VerticalLayoutProps) {
 	const parentDivStyle = {
 		display: 'block',
-		//flexDirection: 'column',
-		//justifyContent: 'space-between',
-		//alignContent: 'center',
-		height:"100%",
 		width:"100%",
-		//backgroundColor:Theme.plugin.backgroundColor
+		justifyContent:justify,
 	};
+	if (stretch){
+		parentDivStyle["height"] = "100%";
+	}
 	var children2 = children;
 	if (!Array.isArray(children2))
 		children2 = [children2];

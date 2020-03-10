@@ -5,8 +5,12 @@ import AutoSizer from 'react-virtualized-auto-sizer';
 import { Theme } from '../../../Themes/Themes';
 import type { CommandModel, ComponentInterface } from '../../../Models/model.utils';
 
-const Row = (elements: any) => ({ index, style }) => {
-	return (<div style={style}> {elements[index]} </div>);
+import ReactList from 'react-list';
+import ResizeObserver from 'react-resize-observer';
+
+const Row = (elements: any, reverse : boolean = false) => ({ index, style }) => {
+	var i = !reverse ? index : elements.length - index - 1;
+	return (<div style={style}> {elements[i]} </div>);
 };
 
 
@@ -18,6 +22,7 @@ const parentDiv = {
 interface FastListProps extends ComponentInterface {
 	elements: JSX.Element[];
 	elementSize: number | () => number;
+	reverse : boolean;
 }
 
 
@@ -30,7 +35,8 @@ export class FastList extends React.Component<FastListProps, any> {
 		super(props);
 
 		this.state = {
-			height: 1
+			height: 100,
+			width: 100
 		};
 	}
 
@@ -40,33 +46,36 @@ export class FastList extends React.Component<FastListProps, any> {
 		// this.setState({ height });
 	}
 
+
 	render() {
-		const { elements = [], elementSize } = this.props;
-		const { height } = this.state;
+		const { elements = [], elementSize, reverse = false} = this.props;
+		const { height, width } = this.state;
 
 		let getSize = elementSize;
 		if (typeof elementSize === 'number')
 			getSize = () => elementSize;
 
-
-		console.log('this.state.height', height);
-
-		console.log('elements', elements);
-		console.log('elements.length', elements.length);
+		// return (
+		// 	<ReactList
+		// 		itemRenderer={(index, key) => elements[index] }
+		// 		length={elements.length}
+		// 		type='uniform'
+		// 	/>
+		// );
 		return (
-			<AutoSizer>
-				{
-					({ height, width }) =>(
-						<VariableSizeList
-							itemCount={elements.length}
-							height={height}
-							width={width}
-							itemSize={getSize}>
-							{Row(elements)}
-						</VariableSizeList>)
-				}
-			</AutoSizer>
-
+			<>
+				<ResizeObserver onResize={(rect) => {
+				console.log("w h", { width: rect.width, height: rect.height });
+				this.setState({ width: rect.width, height: rect.height });
+				}}> </ResizeObserver>
+				<VariableSizeList
+					itemCount={elements.length}
+					height={height}
+					width={width}
+					itemSize={getSize}>
+					{Row(elements, reverse)}
+				</VariableSizeList>
+			</>
 		);
 	}
 }

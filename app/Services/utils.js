@@ -1,5 +1,7 @@
 import axios from 'axios';
-import { MultiSessionSSSHCLient, SSSHClient } from '../NonReduxServices/SSH/SSSHClient';
+import { SSSHClient } from '../NonReduxServices/SSH/SSSHClient';
+import { SSHMultithreadClient } from '../NonReduxServices/SSH/SSHMultithread/SSHInterface';
+import { SFTPMultithreadClient } from '../NonReduxServices/SSH/SSHMultithread/SFTPInterface';
 import { SFTPClient } from '../NonReduxServices/SSH/SFTP/SFTPClient';
 
 export function createStandardAction(operation, constants, type, parameter) : (p : any) => {} {
@@ -55,9 +57,10 @@ export function createSocketAction(operation, event, socket, constants, type, re
 
 export function createSSSHAction(operation, tag : string, sshClient : SSSHClient, constants, type : string, responseName) {
   return dispatch => {
+  	console.log("tag",tag);
     sshClient.openChannel(tag, (data) => {
       dispatch(success(operation(data)));
-    }).then();
+    })//.then();
   };
 
   function request(...parameters) {
@@ -89,8 +92,15 @@ server.interceptors.response.use(response => {
   return response.data;
 });
 
-export var sshClient = new MultiSessionSSSHCLient();
+
+// export var sshClient = new SSHMultithreadClient();
+// export var sftpClient = new SFTPMultithreadClient(sshClient.client);
+
+
+export var sshClient = new SSSHClient();
 export var sftpClient = new SFTPClient(sshClient);
+
+
 
 export function randomString(length) {
 	var result           = '';

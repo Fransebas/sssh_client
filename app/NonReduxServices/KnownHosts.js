@@ -1,8 +1,8 @@
-import { DirectoriesManager } from './DirectoriesManager/DirectoriesManager';
-import { sshClient } from '../Services/utils';
+import { FilesManager } from './DirectoriesManager/FilesManager';
+import { exec } from './Exec';
 
-const execSync = require('child_process').execSync;
-
+var child_process = require('child_process');
+const execSync = child_process.execSync;
 
 
 export class HostKey {
@@ -23,28 +23,13 @@ export class HostKey {
 
 }
 
-function exec(command): Promise<string> {
-	const exec = require('child_process').exec;
-
-	return new Promise((resolve, reject) => {
-		exec(command, (err, stdout, stderr) => {
-			if (!err) {
-				resolve(stdout);
-			} else {
-				console.log("stderr",stderr);
-				reject(err);
-			}
-		});
-	});
-
-}
 
 export class KnownHosts {
 
 	hostsFile: string;
 
 	constructor() {
-		this.hostsFile = DirectoriesManager.configFolder('known_hosts');
+		this.hostsFile = new FilesManager().configFolder('known_hosts');
 		execSync(`touch "${this.hostsFile}"`, { encoding: 'utf-8' });
 	}
 

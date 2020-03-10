@@ -2,24 +2,18 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 
-import Login from '../ServerCreator/ServerCreator';
-import RecentCommands from '../RrecentCommands/RecentCommands.coponent';
-import Man from '../Man/Man';
-
-import Files from '../Files/Files';
-import XTerm from '../XTerm/XTerm';
+import Man from '../../Services/Man/Components/Man';
+import Files from '../../Services/SFTP/Components/Files/Files';
+import XTerm from '../../Services/Terminal/Components/XTerm';
 import { Container, Section, Bar } from 'react-simple-resizer';
 import terminal from '../../Services/Terminal';
 import TopBar from '../TopBar/TopBar';
-import AdminMenu from '../AdminMenu/AdminMenu';
-
-import CommandList from '../CommandList/CommandList';
-import SessionSelect from '../SessionStartComponents/SessionSelect/SessionSelect';
 import { CTab, Screen } from '../BuildingBlocks/Screen/Screen';
 import { Theme } from '../../Themes/Themes';
-import TextEditor from '../TextEditor/TextEditor';
-import { SSH_STATES } from '../../Services/SSH/ssh.reducer';
-import FlowControl from '../SessionStartComponents/FlowControl/FlowControl';
+import TextEditor from '../../Services/TextEditor/Components/TextEditor';
+import ResizeObserver from 'react-resize-observer';
+import RecentCommandsMenu from '../../Services/History/Components/RecentCommandMenu';
+import CommandListMenu from '../../Services/CommandList/Components/CommandListMenu.component';
 
 
 const styleFull = {
@@ -29,33 +23,47 @@ const styleFull = {
 };
 
 const barStyle = {
-	background: '#000000',
+	background: Theme.detailsColor,
 	cursor: 'col-resize'
 };
 
 class MainScreen extends Component {
 
+	constructor(props) {
+		super(props);
+		this.state = {
+			width: 600,
+			height: 600
+		};
+	}
+
 	onTerminalResize() {
 		const { dispatch } = this.props;
-		dispatch(terminal.actions.resize());
+		dispatch(terminal.dispatchActions().resize());
 	}
 
 	render() {
+		var barSize = 1;
 		return (
 			<div style={{
 				height: '100%',
 				width: '100%'
 			}}>
+				<ResizeObserver onResize={(rect) => {
+					this.setState({ width: rect.width, height: rect.height });
+				}}> </ResizeObserver>
+
 				<TopBar> </TopBar>
+
 				<Container style={{
-					height: '95%',
+					height: this.state.height - 26,
 					width: '100%'
 				}} afterResizing={() => this.onTerminalResize()}>
 
 					<Section style={styleFull}>
 						<Files> </Files>
 					</Section>
-					<Bar size={3} style={barStyle}/>
+					<Bar size={barSize} style={barStyle}/>
 
 
 					<Section>
@@ -65,7 +73,7 @@ class MainScreen extends Component {
 									backgroundColor: Theme.plugin.backgroundColor,
 									color: Theme.plugin.color
 								}}>
-									<CTab name={'terminal'}>
+									<CTab name={'Terminal'}>
 										<XTerm>
 										</XTerm>
 									</CTab>
@@ -76,7 +84,7 @@ class MainScreen extends Component {
 									</CTab>
 								</Screen>
 							</Section>
-							<Bar size={3} style={barStyle}/>
+							<Bar size={barSize} style={barStyle}/>
 
 							<Section>
 								<Man> </Man>
@@ -84,16 +92,16 @@ class MainScreen extends Component {
 
 						</Container>
 					</Section>
-					<Bar size={3} style={barStyle}/>
+					<Bar size={barSize} style={barStyle}/>
 
 					<Section>
 						<Container vertical={true} style={styleFull}>
 							<Section>
-								<RecentCommands> </RecentCommands>
+								<RecentCommandsMenu> </RecentCommandsMenu>
 							</Section>
-							<Bar size={3} style={barStyle}/>
+							<Bar size={barSize} style={barStyle}/>
 							<Section>
-								<CommandList> </CommandList>
+								<CommandListMenu> </CommandListMenu>
 							</Section>
 						</Container>
 					</Section>

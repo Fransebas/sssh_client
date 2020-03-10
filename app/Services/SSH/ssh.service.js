@@ -1,14 +1,14 @@
 import { sftpClient } from './../utils';
 import { sshClient } from './../utils';
 import { randomString } from '../utils';
-import { Server } from '../../Models/Server';
-import { sshConstants } from './ssh.constants';
 import type { SessionModel } from '../../Models/Session';
+import { SSSHClient } from '../../NonReduxServices/SSH/SSSHClient';
+import { SFTPClient } from '../../NonReduxServices/SSH/SFTP/SFTPClient';
 
 export const sshService = {
 	verifyConnection: async (options) : Promise<string> => {
 		await sshClient.init(options);
-		return await sshClient.verify();
+		return await sshClient.verifyHost();
 	},
 	addHost: async (host : string, hashedKey : string) : Promise<void> => {
 		var pubKey = await sshClient.getPublicKey();
@@ -16,20 +16,16 @@ export const sshService = {
 		return ""
 	},
 	startConnection: async () : Promise<boolean> => {
-		await sshClient.startClient();
+		await sshClient.start();
 		await sftpClient.start();
-		// try {
-		// 	await sshClient.sendRequest('session', sessionID);
-		// } catch (e) {
-		// 	console.log('e', e);
-		// }
-		//console.log('request sended');
 		return true;
 	},
 	selectSession: async (sessionID?: string = null) : Promise<SessionModel> => {
 		if (sessionID == null) {
 			sessionID = randomString(9);
 		}
+		console.log("sessionID",sessionID);
+
 		try {
 			return JSON.parse(await sshClient.sendRequest('session', sessionID));
 		} catch (e) {
@@ -42,6 +38,9 @@ export const sshService = {
 	},
 	changeSessionName : async (session : SessionModel) => {
 		return JSON.parse(await sshClient.sendRequest('session.name', JSON.stringify(session)));
+	},
+	deleteSession : async (session : SessionModel) => {
+		return JSON.parse(await sshClient.sendRequest('session.delete', JSON.stringify(session)));
 	},
 	disconnect: async () => {
 		sshClient.disconnect();

@@ -587,6 +587,9 @@ export default class LocalEchoController {
 					this._input = '';
 					this._cursor = 0;
 					if (this.history) this.history.rewind();
+
+					this._input = '^c';
+					this.handleReadComplete();
 					break;
 			}
 

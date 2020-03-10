@@ -10,11 +10,16 @@ const divStyle = {
   padding: '10px'
 };
 
-export function Selector({ tags, values, onChange, children }) {
+export function Selector({ tags, values, onChange, children, selectedIndex }) {
 
   var optinos = [<option value=""> None </option>];
   for (let i = 0; i < values.length; i++) {
-    optinos.push(<option value={i}> {tags[i]} </option>);
+  	if (i === selectedIndex){
+  		console.log("Here!!!!")
+	    optinos.push(<option selected="selected" value={i}> {tags[i]} </option>);
+    } else {
+	    optinos.push(<option value={i}> {tags[i]} </option>);
+    }
   }
 
   return (

@@ -7,10 +7,12 @@ import webpack from 'webpack';
 import { dependencies } from '../package.json';
 
 const MonacoWebpackPlugin = require('monaco-editor-webpack-plugin');
+const WorkerPlugin = require('worker-plugin');
 
 export default {
-	externals: [...Object.keys(dependencies || {})],
-
+	externals: [
+		...Object.keys(dependencies || {}),
+	],
 	module: {
 		rules: [
 			{
@@ -52,7 +54,8 @@ export default {
 		new webpack.EnvironmentPlugin({
 			NODE_ENV: 'production'
 		}),
-		new MonacoWebpackPlugin(),
+		new WorkerPlugin(),
+		//new MonacoWebpackPlugin(),
 		new webpack.NamedModulesPlugin()
 	]
 };

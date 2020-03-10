@@ -1,4 +1,5 @@
 import { sshConstants } from './ssh.constants';
+import type { SessionModel } from '../../Models/Session';
 
 
 export const SSH_STATES = {
@@ -19,46 +20,56 @@ export const initialState = {
 	session : null,
 	state : SSH_STATES.LOGGED_OUT,
 	hashedKey : "",
-	verifyState : ""
+	verifyState : "",
+	waiting : false
+};
 
+const validationReducer = (storeState = initialState, action) => {
+	var verifyState =  action.res.state;
+	switch (verifyState) {
+		case "invalid":
+			return {
+				...storeState,
+				hashedKey : action.res.hashedKey,
+				verifyState,
+				state : SSH_STATES.INVALID_KEY
+			};
+		case "valid":
+			return {
+				...storeState,
+				hashedKey : action.res.hashedKey,
+				verifyState,
+				state : SSH_STATES.VALID_KEY
+			};
+		case "unregistered":
+			return {
+				...storeState,
+				hashedKey : action.res.hashedKey,
+				verifyState,
+				state : SSH_STATES.VERIFYING
+			};
+		default:
+			return  storeState;
+	}
 };
 
 const sshReducer = (storeState = initialState, action) => {
+
+
 	switch (action.type) {
 		case sshConstants.SSH_VERIFY_CONNECTION_SUCCESS:
-
-			var verifyState =  action.res.state;
-
-			if (verifyState === "invalid")
-				return {
-					...storeState,
-					hashedKey : action.res.hashedKey,
-					verifyState,
-					state : SSH_STATES.INVALID_KEY
-				};
-			else if (verifyState === "valid")
-				return {
-					...storeState,
-					hashedKey : action.res.hashedKey,
-					verifyState,
-					state : SSH_STATES.VALID_KEY
-				};
-			else if (verifyState === "unregistered") // needs human assistance
-				return {
-					...storeState,
-					hashedKey : action.res.hashedKey,
-					verifyState,
-					state : SSH_STATES.VERIFYING
-				};
-			else
-				// Should I put this or should I set the key invalid ?
-				//throw "This code should not run";
-				return  storeState;
+			return validationReducer(storeState, action);
 		case sshConstants.SSH_VERIFY_CONNECTION_FAILURE:
 			return {
 				...storeState,
 				verifyState : "invalid",
 				state : SSH_STATES.INVALID_KEY
+			};
+		case sshConstants.SSH_CONNECT_FAILURE:
+			return {
+				...storeState,
+				verifyState : "",
+				state : SSH_STATES.LOGGED_OUT
 			};
 		case sshConstants.SSH_CONNECT_SUCCESS:
 			return {
@@ -89,8 +100,42 @@ const sshReducer = (storeState = initialState, action) => {
 				...storeState,
 				sessions : [...action.sessions]
 			};
+		case sshConstants.SSH_DELETE_SESSION_SUCCESS:
+			var sessions = [...action.sessions];
+			return {
+				...storeState,
+				sessions,
+				state : sessions.length <= 0 ? SSH_STATES.LOGGED_OUT : storeState.state
+			};
+		case sshConstants.SSH_CHANGE_NAME_SUCCESS:
+			var session :SessionModel = action.session;
+			return {
+				...storeState,
+				session,
+				sessions : storeState.sessions.map((s:SessionModel) => {
+					if (s.ID === session.ID)
+						return {...session};
+					return s
+				})
+			};
 		default:
 			return storeState;
+	}
+};
+
+
+const requestReducer = (storeState = initialState, action) => {
+	var state = sshReducer(storeState, action);
+	if (action.type.includes("REQUEST"))
+		return {
+			...state,
+			waiting : true
+		};
+	else{
+		return {
+			...state,
+			waiting : false
+		};
 	}
 };
 

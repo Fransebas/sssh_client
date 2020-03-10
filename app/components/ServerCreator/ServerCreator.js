@@ -8,63 +8,75 @@ import { Selector } from '../BuildingBlocks/GUI/Selector';
 import { Key } from '../../Models/Key';
 
 const backgroundDiv = {
-  backgroundColor: Theme.plugin.backgroundColor,
-  color: Theme.plugin.color,
+	backgroundColor: Theme.plugin.backgroundColor,
+	color: Theme.plugin.color
 };
 
 export class ServerCreator extends Component {
 
-  constructor(props) {
-    super(props);
-  }
+	constructor(props) {
+		super(props);
+	}
 
-  componentDidMount() {
-    const { dispatch } = this.props;
-    dispatch(localStorage.actions.getKeys());
-  }
+	componentDidMount() {
+		const { dispatch } = this.props;
+		dispatch(localStorage.dispatchActions().getKeys());
+	}
 
-  OnValueChange(value){
-    const { keys, username, password, host, name, port, onChange, keyid  } = this.props;
-    onChange && onChange({ username, password, host, name, port, keyid, ...value });
-  }
+	OnValueChange(value) {
+		const { keys, username, password, host, name, port, onChange, keyid } = this.props;
+		onChange && onChange({ username, password, host, name, port, keyid, ...value });
+	}
 
-  onKeySelected(val){
-    const { keys, username, password, host, name, port, onChange  } = this.props;
-    var keyid = val.value.id;
-    onChange && onChange({ keyid, username, password,  name, port, host });
-  }
+	onKeySelected(val) {
+		const { keys, username, password, host, name, port, onChange } = this.props;
+		if (!val) {
+			onChange && onChange({ keyid : null, username, password, name, port, host });
+		} else {
+			var keyid = val.value.id;
+			onChange && onChange({ keyid, username, password, name, port, host });
+		}
+	}
 
 
-  render() {
-    const { keys, username, password, host, name, port  } = this.props;
-    var tags = [];
-    var values = [];
+	render() {
+		const { keys, username, password, host, name, port, keyid, key } = this.props;
+		var tags = [];
+		var values = [];
 
-    for (const key in keys){
-      var val : Key = keys[key];
-      tags.push(val.name);
-      values.push(val)
-    }
+		var selectedIndex = -1;
+		var i = 0;
+		for (const objkey in keys) {
+			var val: Key = keys[objkey];
+			if (objkey === keyid)
+				selectedIndex = i;
+			tags.push(val.name);
+			values.push(val);
+			i++;
+		}
 
-    return (
-      <div style={backgroundDiv}>
+		return (
+			<div style={backgroundDiv}>
 
-        <Input name={"name"} type="text" value={name} onChange={(val) => this.OnValueChange(val)}> Name </Input>
-        <Input name={"host"} type="text" value={host} onChange={(val) => this.OnValueChange(val)}> Host </Input>
-        <Input name={"port"} type="text" value={port} onChange={(val) => this.OnValueChange(val)}> Port </Input>
-        <Input name={"username"} type="text" value={username} onChange={(val) => this.OnValueChange(val)}> Username </Input>
-        <Input name={"password"} type="text" value={password} onChange={(val) => this.OnValueChange(val)}> Password </Input>
-        <Selector tags={tags} values={values} onChange={(val) => this.onKeySelected(val )} > Key </Selector>
+				<Input name={'name'} type="text" value={name} onChange={(val) => this.OnValueChange(val)}> Name </Input>
+				<Input name={'host'} type="text" value={host} onChange={(val) => this.OnValueChange(val)}> Host </Input>
+				<Input name={'port'} type="text" value={port} onChange={(val) => this.OnValueChange(val)}> Port </Input>
+				<Input name={'username'} type="text" value={username}
+				       onChange={(val) => this.OnValueChange(val)}> Username </Input>
+				<Input name={'password'} type="password" value={password}
+				       onChange={(val) => this.OnValueChange(val)}> Password </Input>
+				<Selector selected={keyid} tags={tags} values={values} selectedIndex={selectedIndex}
+				          onChange={(val) => this.onKeySelected(val)}> Key </Selector>
 
-      </div>
-    );
-  }
+			</div>
+		);
+	}
 }
 
 function mapStateToProps(state) {
-  return {
-    ...state.localStorage
-  };
+	return {
+		...state.localStorage
+	};
 }
 
 export default connect(mapStateToProps)(ServerCreator);

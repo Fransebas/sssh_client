@@ -1,17 +1,30 @@
 import {commandsListConstants} from './CommandList.service'
 
 export const initialState = {
-    commands: []
+    commands: [],
+	localCommands : []
+};
+
+const localCommandChange = (state, action) => {
+	return {
+		...state,
+		localCommands: [...action.localCommands]
+	};
 };
 
 const commandListReducer = (state = initialState, action) => {
     switch (action.type) {
         case commandsListConstants.CMND_LIST_GET_SUCCESS:
-
             return {
                 ...state,
                 commands: action.commands,
             };
+	    case commandsListConstants.CMND_LIST_GET_LOCAL_COMMAND_SUCCESS:
+	    	return localCommandChange(state,action);
+	    case commandsListConstants.CMND_LIST_SAVE_LOCAL_COMMAND_SUCCESS:
+		    return localCommandChange(state,action);
+	    case commandsListConstants.CMND_LIST_DELETE_LOCAL_COMMAND_SUCCESS:
+		    return localCommandChange(state,action);
         default:
             return state;
     }
