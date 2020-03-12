@@ -20,3 +20,24 @@ html, body {
     height: 100vh;
     width: 100vw;
 }
+
+
+/*
+Scrollbar style
+*::-webkit-scrollbar {
+
+}
+*/
+
+
+/**::-webkit-scrollbar-track {*/
+    /*background: rgba(0,0,0,0.1);*/
+/*}*/
+/**::-webkit-scrollbar-thumb {*/
+    /*background: #ddd;*/
+    /*visibility:hidden;*/
+/*}*/
+/**:hover::-webkit-scrollbar-thumb {*/
+    /*visibility:visible;*/
+/*}*/
+

@@ -47,7 +47,7 @@ export class Tabs extends React.Component<TabsProps, TabsState> {
 		const { selectedTab } = this.state;
 
 		var width = '100px';
-		var height = '20px';
+		var height = '19px';
 
 		var tabsObj = tabs.map((t, i) => {
 			return { t, i };
