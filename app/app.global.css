@@ -30,14 +30,14 @@ Scrollbar style
 */
 
 
-/**::-webkit-scrollbar-track {*/
-    /*background: rgba(0,0,0,0.1);*/
-/*}*/
-/**::-webkit-scrollbar-thumb {*/
-    /*background: #ddd;*/
-    /*visibility:hidden;*/
-/*}*/
-/**:hover::-webkit-scrollbar-thumb {*/
-    /*visibility:visible;*/
-/*}*/
+*::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.1);
+}
+*::-webkit-scrollbar-thumb {
+    background: #ddd;
+    visibility:hidden;
+}
+*:hover::-webkit-scrollbar-thumb {
+    visibility:visible;
+}
 
