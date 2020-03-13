@@ -67,11 +67,6 @@ const installExtensions = async () => {
  * Add event listeners...
  */
 
-
-//TODO: remove hardcoded name and read it from package.json
-// For some stupid reason electron doesn't have the right name so I have to hard code it -_-
-app.setName("sssh_client");
-
 console.log('path', app.getPath('userData'));
 
 app.on('window-all-closed', () => {
