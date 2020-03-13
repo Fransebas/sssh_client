@@ -15,7 +15,9 @@ export function ServerList({ servers, onEditClick }) {
 
 	return (
 		<div style={{
-			overflow: 'scroll'
+			height: '100%',
+			width: '100%',
+			overflowX: 'scroll'
 		}}>
 			<Title> Servers </Title>
 			{serversDom}
