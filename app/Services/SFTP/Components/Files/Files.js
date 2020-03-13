@@ -31,7 +31,6 @@ function FileModal({ Component, getSetShow, show, remotePath, onAccept, onCancel
 
 const parentDiv = {
 	height: '100%',
-	overflow: 'scroll',
 	backgroundColor: Theme.plugin.backgroundColor,
 	color: Theme.plugin.color
 };

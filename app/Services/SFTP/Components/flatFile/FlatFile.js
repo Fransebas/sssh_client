@@ -48,9 +48,11 @@ class FlatFile extends Component<  FlatFileProps,any> {
 		const { file, onDownload, onOpen, tab = 0, selected = false } = this.props;
 		return (
 			<ClickableDiv style={{
-				height: '25px'
+				height: '28px'
 			}} onClick={() => this.fileSelected()} selected={selected}>
-				<HorizontalLayout>
+				<HorizontalLayout style={{
+					height: '28px'
+				}}>
 					<HorizontalLayout style={{
 						overflowX:"hidden"
 					}}>

@@ -58,7 +58,7 @@ export class ServerCreator extends Component {
 		return (
 			<div style={backgroundDiv}>
 
-				<Input name={'name'} type="text" value={name} onChange={(val) => this.OnValueChange(val)}> Name </Input>
+				<Input id={"keycreation"}  name={'name'} type="text" value={name} onChange={(val) => this.OnValueChange(val)}> Name </Input>
 				<Input name={'host'} type="text" value={host} onChange={(val) => this.OnValueChange(val)}> Host </Input>
 				<Input name={'port'} type="text" value={port} onChange={(val) => this.OnValueChange(val)}> Port </Input>
 				<Input name={'username'} type="text" value={username}

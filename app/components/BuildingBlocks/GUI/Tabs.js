@@ -1,9 +1,5 @@
-import React, { Component, Dispatch } from 'react';
+import React from 'react';
 import type { ComponentInterface } from '../../../Models/model.utils';
-import { CTab } from '../Screen/Screen';
-import { HorizontalLayout } from './Layouts/Layouts';
-import ReactList from 'react-list';
-import { SelectableItem } from './SelectableItem';
 import { ClickableDiv } from './ClickableDiv';
 import { Subtitle } from './Subtitle';
 
@@ -47,7 +43,7 @@ export class Tabs extends React.Component<TabsProps, TabsState> {
 		const { selectedTab } = this.state;
 
 		var width = '100px';
-		var height = '20px';
+		var height = '19px';
 
 		var tabsObj = tabs.map((t, i) => {
 			return { t, i };
@@ -59,11 +55,13 @@ export class Tabs extends React.Component<TabsProps, TabsState> {
 				<ResizeObserver onResize={(rect) => {
 					this.setState({ width: rect.width, height: rect.height });
 				}}> </ResizeObserver>
-				<div style={{
+				<div className={"Hello1"} style={{
 					borderBottom: '1px solid ' + Theme.detailsColor
 				}}>
 					<List
-
+						style={{
+							overflowY:"hidden"
+						}}
 						height={19}
 						width={this.state.width}
 						itemSize={100}

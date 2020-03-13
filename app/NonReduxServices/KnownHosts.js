@@ -23,6 +23,18 @@ export class HostKey {
 
 }
 
+const process = require('process');
+
+// This sounds dirty and illegal
+function touchFile(path){
+	if (process.platform === "win32"){
+		execSync(`type nul >> "${path}"`, { encoding: 'utf-8' });
+	} else
+	{
+		execSync(`touch "${path}"`, { encoding: 'utf-8' });
+	}
+}
+
 
 export class KnownHosts {
 
@@ -30,7 +42,7 @@ export class KnownHosts {
 
 	constructor() {
 		this.hostsFile = new FilesManager().configFolder('known_hosts');
-		execSync(`touch "${this.hostsFile}"`, { encoding: 'utf-8' });
+		touchFile(this.hostsFile)
 	}
 
 	async _getHotKeys(host: string): HostKey[] {
