@@ -1,22 +1,25 @@
 // @flow
 import React, { Component } from 'react';
 import MainScreen from '../components/MainScreen/MainScreen';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import FlowControl from '../components/SessionStartComponents/FlowControl/FlowControl';
+import ValidateNewServer from '../components/SessionStartComponents/ValidateNewServer/ValidateNewServer';
 
 type Props = {};
 
 export default class HomePage extends Component<Props> {
-  props: Props;
+	props: Props;
 
-  render() {
-    return (
-    	<div style={{
-		    height: '100vh',
-		    width: '100vw'
-	    }}>
-    	    <FlowControl />
-	    </div>
-    );
-  }
+	render() {
+
+
+		return (
+			<div style={{
+				height: '100vh',
+				width: '100vw'
+			}}>
+				<FlowControl/>
+			</div>
+		);
+	}
 }

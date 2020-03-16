@@ -69,13 +69,20 @@ class MainScreen extends Component {
 					<Section>
 						<Container vertical={true} style={styleFull} afterResizing={() => this.onTerminalResize()}>
 							<Section>
+
+								<XTerm>
+								</XTerm>
+
+							</Section>
+							<Bar size={barSize} style={barStyle}/>
+
+							<Section>
 								<Screen style={{
 									backgroundColor: Theme.plugin.backgroundColor,
 									color: Theme.plugin.color
 								}}>
-									<CTab name={'Terminal'}>
-										<XTerm>
-										</XTerm>
+									<CTab name={'Manual'}>
+										<Man> </Man>
 									</CTab>
 									<CTab name={'Editor'}>
 										<TextEditor>
@@ -83,11 +90,6 @@ class MainScreen extends Component {
 										</TextEditor>
 									</CTab>
 								</Screen>
-							</Section>
-							<Bar size={barSize} style={barStyle}/>
-
-							<Section>
-								<Man> </Man>
 							</Section>
 
 						</Container>

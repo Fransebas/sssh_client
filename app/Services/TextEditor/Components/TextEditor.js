@@ -183,9 +183,8 @@ class TextEditorCommands {
 					console.log(e);
 				}
 
-				this.inputManager.write(`Type a command or help for a list of command`);
 			} else {
-				this.inputManager.write(`Command ${args[0]} doesn't exist`);
+				this.inputManager.write(`Command ${args[0]} doesn't exist, try help`);
 			}
 		}
 	}

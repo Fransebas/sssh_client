@@ -119,8 +119,8 @@ class AdminMenu extends Component {
 			showKeyCreation: false,
 			server: {
 				id: '',
-				username: 'testuser',
-				password: 'tiger',
+				username: '',
+				password: '',
 				host: 'localhost',
 				name: '',
 				port: 2222,
@@ -161,13 +161,11 @@ class AdminMenu extends Component {
 	}
 
 	onKeyEdit(key: Key) {
-		console.log('key in list', key);
 		this.setState({ key, editKey : true });
 		this.showKeyModal();
 	}
 
 	onServerEdit(server: Server) {
-		console.log('server 1234', server);
 		this.setState({ server });
 		this.showServerModal();
 	}

@@ -33,6 +33,14 @@ class FlowControl extends React.Component<ValidateNewServerProps, any> {
 	}
 
 	render() {
+		var debug = true;
+
+
+		// if (debug)
+		// 	return (
+		// 		<ValidateNewServer hashedKey={"abc"}/>
+		// 	);
+
 		const { state, waiting } = this.props;
 
 		switch (state) {

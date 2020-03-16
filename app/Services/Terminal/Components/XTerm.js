@@ -153,6 +153,7 @@ class XTerm extends React.Component {
 		// Send a socket message here of a resize
 		console.log("Xterm resize");
 		if (this.xterm) {
+			this.xterm.fit();
 			console.log("Xterm resize2");
 			sshClient.sendRequest('terminal.resize', JSON.stringify({
 				X: this.container.clientWidth,
@@ -160,8 +161,8 @@ class XTerm extends React.Component {
 				Cols: this.xterm.cols,
 				Rows: this.xterm.rows
 			}));
-			this.xterm.fit();
-			this.xterm.resize(Math.round(this.xterm.cols), Math.round(this.xterm.rows));
+
+			//this.xterm.resize(Math.round(this.xterm.cols), Math.round(this.xterm.rows));
 		}
 	}
 

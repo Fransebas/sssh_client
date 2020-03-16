@@ -53,20 +53,26 @@ class ValidateNewServer extends React.Component<ValidateNewServerProps, Validate
 		}
 	}
 
-	onBack(){
+	onBack() {
 		const { dispatch } = this.props;
 		dispatch(ssh.dispatchActions().disconnect());
 	}
 
 
 	render() {
+		//const { hashedKey, server } = this.props;
 		const { hashedKey, server } = this.props;
 
+
+
 		return (
-			<VerticalLayout>
+			<VerticalLayout style={{
+				backgroundColor:Theme.plugin.backgroundColor,
+				height: '100%'
+			}}>
 				<ClickableDiv flex={5} style={{ height: '100%' }} onClick={() => this.onBack()}>
 					<HorizontalLayout>
-						<CIconButton type={'back'} />
+						<CIconButton type={'back'}/>
 						back
 					</HorizontalLayout>
 				</ClickableDiv>
