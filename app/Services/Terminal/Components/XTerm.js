@@ -53,7 +53,6 @@ class XTerm extends React.Component {
 
 
 	componentDidMount() {
-		console.log("Did mount?????????????????");
 		const {dispatch} = this.props;
 		//this.xterm = terminalList.link('abc', this.container);
 		this.init().then();
