@@ -31,7 +31,7 @@ export class Terminal extends CModule {
 
 	apiReduce(state, action) : any {
 		switch (action.type) {
-			case terminalConstants.TERM_RECEIVING_PWD_SUCCESS:
+			case terminalConstants.TERM_RECEIVING_PWD_FULFILLED:
 				return {
 					...state,
 					pwd: action.pwd

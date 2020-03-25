@@ -11,7 +11,7 @@ export const initialState = {
 };
 const textEditorReducer = (state = initialState, action) => {
 	switch (action.type) {
-		case textEditorConstants.TEXT_EDITOR_OPEN_SUCCESS:
+		case textEditorConstants.TEXT_EDITOR_OPEN_FULFILLED:
 			return {
 				...state,
 				path: action.path

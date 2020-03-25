@@ -163,7 +163,7 @@ export class InputManager {
 		return new Promise((resolve, reject) => {
 			var fakeDispatch = (action2) => {
 				console.log('action2', action2);
-				if (!action2.type.includes('_REQUEST')) {
+				if (!action2.type.includes('_PENDING')) {
 					if (action2.type.includes('_FAILURE')) {
 						reject(action2);
 					}

@@ -4,92 +4,93 @@ import { SSHMultithreadClient } from '../NonReduxServices/SSH/SSHMultithread/SSH
 import { SFTPMultithreadClient } from '../NonReduxServices/SSH/SSHMultithread/SFTPInterface';
 import { SFTPClient } from '../NonReduxServices/SSH/SFTP/SFTPClient';
 
-export function createStandardAction(operation, constants, type, parameter) : (p : any) => {} {
-  return (...parameters) => {
+export function createStandardAction(operation, constants, type, parameter): (p: any) => {} {
+	return (...parameters) => {
 
-    return dispatch => {
-      dispatch(request(...parameters));
 
-      return operation(...parameters)
-        .then(data => {
-          dispatch(success(data));
-          return data;
-        }).catch(error => {
-          dispatch(failure(error));
-          return Promise.reject(error);
-        });
-    };
+		//return (dispatch) => {
 
-    function request(...parameters) {
-      return { type: constants[type + '_REQUEST'], parameters };
-    }
+		//dispatch(request(...parameters));
 
-    function success(data) {
-      return { type: constants[type + '_SUCCESS'], [parameter]: data };
-    }
+		return {
+			type,
+			payload: operation(...parameters)
+				.then(data => {
+					return {[parameter]:data};
+				})
+		};
+		//};
 
-    function failure(error) {
-      return { type: constants[type + '_FAILURE'], error };
-    }
-  };
+		function request(...parameters) {
+			return { type: constants[type + '_PENDING'], parameters };
+		}
+
+		function success(data) {
+			return { type: constants[type + '_FULFILLED'], [parameter]: data };
+		}
+
+		function failure(error) {
+			return { type: constants[type + '_REJECTED'], error };
+		}
+	};
 }
 
 
 export function createSocketAction(operation, event, socket, constants, type, responseName) {
-  return dispatch => {
-    socket.On(event, (data) => {
-      dispatch(success(operation(data)));
-    });
-  };
+	return dispatch => {
+		socket.On(event, (data) => {
+			dispatch(success(operation(data)));
+		});
+	};
 
-  function request(...parameters) {
-    return { type: constants[type + '_REQUEST'], parameters };
-  }
+	function request(...parameters) {
+		return { type: constants[type + '_PENDING'], parameters };
+	}
 
-  function success(data) {
-    return { type: constants[type + '_SUCCESS'], [responseName]: data };
-  }
+	function success(data) {
+		return { type: constants[type + '_FULFILLED'], [responseName]: data };
+	}
 
-  function failure(error) {
-    return { type: constants[type + '_FAILURE'], error };
-  }
+	function failure(error) {
+		return { type: constants[type + '_REJECTED'], error };
+	}
 }
 
-export function createSSSHAction(operation, tag : string, sshClient : SSSHClient, constants, type : string, responseName) {
-  return dispatch => {
-  	console.log("tag",tag);
-    sshClient.openChannel(tag, (data) => {
-      dispatch(success(operation(data)));
-    })//.then();
-  };
+export function createSSSHAction(operation, tag: string, sshClient: SSSHClient, constants, type: string, responseName) {
+	return dispatch => {
+		console.log('tag', tag);
+		sshClient.openChannel(tag, (data) => {
+			dispatch(success(operation(data)));
+		});//.then();
+	};
 
-  function request(...parameters) {
-    return { type: constants[type + '_REQUEST'], parameters };
-  }
+	function request(...parameters) {
+		return { type: constants[type + '_PENDING'], parameters };
+	}
 
-  function success(data) {
-    return { type: constants[type + '_SUCCESS'], [responseName]: data };
-  }
+	function success(data) {
+		return { type: constants[type + '_FULFILLED'], [responseName]: data };
+	}
 
-  function failure(error) {
-    return { type: constants[type + '_FAILURE'], error };
-  }
+	function failure(error) {
+		return { type: constants[type + '_REJECTED'], error };
+	}
 }
 
 
 export const server = axios.create({
-  baseURL: 'http://127.0.0.1:2000/'
+	baseURL: 'http://127.0.0.1:2000/'
 });
 
 server.interceptors.response.use(response => {
-  // Check internal response object for errors
-  if (response.status !== 200) {
-    // Reject unsuccessful promises
-    // console.log("asdfalsjk");
-    return Promise.reject(response.data);
-  }
-  // Pass internal response object
-  return response.data;
+	// Check internal response object for errors
+	if (response.status !== 200) {
+		// Reject unsuccessful promises
+		// console.log("asdfalsjk");
+		return Promise.reject(response.data);
+	}
+	// Pass internal response object
+	return response.data;
 });
 
 
@@ -101,12 +102,11 @@ export var sshClient = new SSSHClient();
 export var sftpClient = new SFTPClient(sshClient);
 
 
-
 export function randomString(length) {
-	var result           = '';
-	var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+	var result = '';
+	var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
 	var charactersLength = characters.length;
-	for ( var i = 0; i < length; i++ ) {
+	for (var i = 0; i < length; i++) {
 		result += characters.charAt(Math.floor(Math.random() * charactersLength));
 	}
 	return result;

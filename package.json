@@ -1,7 +1,7 @@
 {
     "name": "sssh-client",
     "productName": "sssh_client",
-    "version": "0.0.7",
+    "version": "0.0.8",
     "description": "A client for the sssh server",
     "scripts": {
         "build": "concurrently \"yarn build-main\" \"yarn build-renderer\" \"yarn worker-build\"",

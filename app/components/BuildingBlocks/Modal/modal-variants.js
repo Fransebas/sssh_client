@@ -12,7 +12,6 @@ export function ButtonModal(props) {
 				margin: '100px',
 				backgroundColor: Theme.plugin.backgroundColor,
 				padding: '10px',
-				overflow:"scroll"
 			}}>
 				<div style={{
 					height: '90%'

@@ -1,0 +1,86 @@
+import React from 'react';
+
+
+
+import ResizeObserver from 'react-resize-observer';
+import type { ComponentInterface } from '../../../../Models/model.utils';
+
+
+
+export interface Layout2Props extends ComponentInterface {
+
+}
+
+export interface Layout2State {
+
+}
+
+export class Layout2 extends React.Component<Layout2Props, Layout2State> {
+
+	constructor(props) {
+		super(props);
+		this.state = {
+			width: 100,
+			height: 100
+		};
+	}
+
+
+	render() {
+		const { children, style = {} } = this.props;
+		const { width, height } = this.state;
+
+		var children2 = children;
+		if (!Array.isArray(children2))
+			children2 = [children2];
+
+		var sizeLeft = height;
+		children2.forEach((element: JSX.Element) =>  {
+			var s = 1;
+			if (element.props && element.props.size){
+				s = element.props.size;
+			}
+			sizeLeft = Math.max(0,sizeLeft - s);
+		});
+
+		var weight = 0;
+		children2.forEach((element: JSX.Element) =>  {
+			// if size if defined, then not weight
+			if (!(element.props && element.props.size)) {
+				var w = 1;
+				if (element.props && element.props.weight){
+					w = element.props.weight;
+				}
+				weight += w;
+			}
+		});
+
+		const items = children2.map((element: JSX.Element) => {
+			var size = 0;
+			if (element.props && element.props.size) {
+				size = element.props.size;
+			} else {
+				var w = 1;
+				if (element.props && element.props.weight){
+					w = element.props.weight;
+				}
+				size = sizeLeft*(w/weight);
+			}
+			return <div className="item" style={{
+				height : size
+			}}> {element} </div>;
+		});
+
+		return (
+			<div style={{
+				...style,
+				height: '100%'
+			}}>
+				<ResizeObserver onResize={(rect) => {
+					this.setState({ width: rect.width, height: rect.height });
+				}}> </ResizeObserver>
+				{items}
+			</div>
+		);
+	}
+}

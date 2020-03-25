@@ -14,16 +14,16 @@ const localCommandChange = (state, action) => {
 
 const commandListReducer = (state = initialState, action) => {
     switch (action.type) {
-        case commandsListConstants.CMND_LIST_GET_SUCCESS:
+        case commandsListConstants.CMND_LIST_GET_FULFILLED:
             return {
                 ...state,
                 commands: action.commands,
             };
-	    case commandsListConstants.CMND_LIST_GET_LOCAL_COMMAND_SUCCESS:
+	    case commandsListConstants.CMND_LIST_GET_LOCAL_COMMAND_FULFILLED:
 	    	return localCommandChange(state,action);
-	    case commandsListConstants.CMND_LIST_SAVE_LOCAL_COMMAND_SUCCESS:
+	    case commandsListConstants.CMND_LIST_SAVE_LOCAL_COMMAND_FULFILLED:
 		    return localCommandChange(state,action);
-	    case commandsListConstants.CMND_LIST_DELETE_LOCAL_COMMAND_SUCCESS:
+	    case commandsListConstants.CMND_LIST_DELETE_LOCAL_COMMAND_FULFILLED:
 		    return localCommandChange(state,action);
         default:
             return state;

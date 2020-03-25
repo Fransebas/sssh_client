@@ -27,7 +27,8 @@ export class StoredServer extends Component {
 	constructor(props) {
 		super(props);
 		this.state = {
-			showOptions: false
+			showOptions: false,
+			loading : false
 		};
 	}
 
@@ -40,8 +41,13 @@ export class StoredServer extends Component {
 
 	onClick() {
 		const { dispatch } = this.props;
-		dispatch(ssh.dispatchActions().selectServer(this.returnServer()));
-		dispatch(ssh.dispatchActions().verifyConnection(this.returnServer()));
+
+		this.setState({
+			loading : true
+		});
+
+		dispatch(ssh.dispatchActions().selectServer(this.returnServer()), { resolve: () => null });
+		dispatch(ssh.dispatchActions().verifyConnection(this.returnServer()), { resolve: () => this.setState({loading : false}) });
 		//dispatch(ssh.dispatchActions().startConnection(this.returnServer()));
 	}
 
@@ -58,7 +64,7 @@ export class StoredServer extends Component {
 	}
 
 	render() {
-		const { showOptions } = this.state;
+		const { showOptions, loading } = this.state;
 		const {
 			name, host, username, onEdit = () => {
 			}

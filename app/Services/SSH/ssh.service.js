@@ -24,14 +24,7 @@ export const sshService = {
 		if (sessionID == null) {
 			sessionID = randomString(9);
 		}
-		console.log("sessionID",sessionID);
-
-		try {
-			return JSON.parse(await sshClient.sendRequest('session', sessionID));
-		} catch (e) {
-			console.log('e', e);
-			return null;
-		}
+		return JSON.parse(await sshClient.sendRequest('session', sessionID));
 	},
 	getSessions : async () : Promise<SessionModel[]> => {
 		return JSON.parse(await sshClient.sendRequest('open.sessions', ""));

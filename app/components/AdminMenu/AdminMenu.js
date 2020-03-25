@@ -19,7 +19,7 @@ import { Server } from '../../Models/Server';
 import { getRandomStr } from '../../NonReduxServices/Random';
 import StoredKey from '../StoredKey/StoredKey';
 import { Key } from '../../Models/Key';
-import { ServerList } from './ServerList';
+import ServerList from './ServerList';
 
 const parentDivStyle = {
 	padding: '20px'
@@ -38,7 +38,6 @@ const serversListDimensions = {
 };
 
 const divStyle = {
-	overflowX: 'scroll',
 	backgroundColor: Theme.plugin.backgroundColor,
 	...styleFull
 };

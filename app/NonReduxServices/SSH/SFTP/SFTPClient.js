@@ -58,7 +58,9 @@ export class SFTPClient implements SFTP {
 						reject(err);
 					} else {
 						// Best effor to close the file
-						this.sftp.close(handle, () => {
+						this.sftp.close(handle, (e) => {
+							if (e)
+								console.log("sftp close", e)
 						});
 						resolve(buffer.slice(0, bytesRead).toString());
 					}
@@ -133,6 +135,10 @@ export class SFTPClient implements SFTP {
 							reject(err);
 						} else {
 							resolve();
+							this.sftp.close(handle, (e) => {
+								if (e)
+									console.log("sftp close", e)
+							});
 						}
 					});
 				}

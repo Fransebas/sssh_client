@@ -107,7 +107,11 @@ export class VirtualWorkerClient {
 			}
 		} else if (rpc.type === 'rpc'){
 			var {resolve, reject} = this.requests[rpc.id];
+
+
+			console.log("rpc",rpc);
 			if (rpc.name === "error"){
+				console.log("its the day!!!!!!!!!",rpc);
 				reject(rpc.res);
 			} else {
 				resolve(rpc.res);

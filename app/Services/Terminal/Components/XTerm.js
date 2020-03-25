@@ -43,6 +43,22 @@ class XTerm extends React.Component {
 		this.xterm.on('data', this.onInput);
 		this.xterm.on('resize', this.onResize);
 
+		console.log("How many?");
+		this.xterm.attachCustomKeyEventHandler((e) => {
+			// Ctrl + Shift + C
+			console.log("Pressed key", e.key);
+			console.log("Pressed keyCode", e.keyCode);
+			if (e.ctrlKey && e.shiftKey && (e.keyCode == 3)) {
+				document.execCommand('copy');
+				return false;
+			}
+
+			if (e.ctrlKey && e.shiftKey && (e.keyCode == 22)) {
+				document.execCommand('paste');
+				return false;
+			}
+		});
+
 		console.log("yoh");
 		await this.sshClient.openChannel('terminal', (data) => {
 			this.xterm.write(data);

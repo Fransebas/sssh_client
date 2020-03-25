@@ -6,12 +6,12 @@ export class FilesManager {
 	configFolder(path : string){
 		var r = app.getPath("userData");
 		console.log("file path", r);
-		return r + path;
+		return r + "/" + path;
 	}
 
 	variableFolder(path : string){
 		var r = app.getPath("userData");
 		console.log("file path", r);
-		return r + path;
+		return r + "/" + path;
 	}
 }

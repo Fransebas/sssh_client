@@ -7,22 +7,30 @@ import createRootReducer from '../reducers';
 import * as counterActions from '../actions/counter';
 import type { counterStateType } from '../reducers/types';
 import promise from 'redux-promise-middleware';
+import { loadingMiddleware } from './LoadingMiddleware';
 
 
 const history = createHashHistory();
 
 const rootReducer = createRootReducer(history);
 
+
 const configureStore = (initialState?: counterStateType) => {
+
+	 console.log("AAABABABABABA");
 	// Redux Configuration
 	const middleware = [];
 	const enhancers = [];
+
+	middleware.push(loadingMiddleware);
 
 	// Thunk Middleware
 	middleware.push(thunk);
 
 	// Promise Middleware
 	middleware.push(promise);
+
+
 
 	// Logging Middleware
 	const logger = createLogger({

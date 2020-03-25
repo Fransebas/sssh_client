@@ -6,7 +6,7 @@ export const initialState = {
 
 const manReducer = (state = initialState, action) => {
     switch (action.type) {
-        case manConstants.MAN_GET_PAGE_SUCCESS:
+        case manConstants.MAN_GET_PAGE_FULFILLED:
             return {
                 ...state,
                 manpage: action.manpage,

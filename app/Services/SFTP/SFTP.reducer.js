@@ -31,33 +31,33 @@ function generalFileReducer(action, prevStack, nextStack) {
 // PrevRoot and nextStack are arrays that works as stacks
 const filesReducer = (state = initialState, action) => {
 	switch (action.type) {
-		case filesConstants.FILES_LS_SUCCESS:
+		case filesConstants.FILES_LS_FULFILLED:
 			var prevStack = [...state.prevStack, state.rootFile];
 			var nextStack = [];
 			return {
 				...state,
 				...generalFileReducer(action, prevStack, nextStack)
 			};
-		case filesConstants.FILES_LS_PREV_SUCCESS:
+		case filesConstants.FILES_LS_PREV_FULFILLED:
 			var prevStack = state.prevStack.slice(0, state.prevStack.length - 1);
 			var nextStack = [...state.nextStack, state.rootFile];
 			return {
 				...state,
 				...generalFileReducer(action, prevStack, nextStack)
 			};
-		case filesConstants.FILES_LS_NEXT_SUCCESS:
+		case filesConstants.FILES_LS_NEXT_FULFILLED:
 			var prevStack = [...state.prevStack, state.rootFile];
 			var nextStack = state.nextStack.slice(0, state.nextStack.length - 1);
 			return {
 				...state,
 				...generalFileReducer(action, prevStack, nextStack)
 			};
-		case filesConstants.FILES_DOWNLOAD_FAILURE:
+		case filesConstants.FILES_DOWNLOAD_REJECTED:
 			return {
 				...state,
 				donwload_error:action.error.toString()
 			};
-		case filesConstants.FILES_DOWNLOAD_SUCCESS:
+		case filesConstants.FILES_DOWNLOAD_FULFILLED:
 			return {
 				...state,
 				donwload_error:null

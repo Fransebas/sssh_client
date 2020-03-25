@@ -47,7 +47,7 @@ class Editors {
 		if (!this.editor) {
 			this.editor = monaco.editor.create(container, {
 				value: '',
-				language: 'javascript',
+				language: 'text',
 				scrollbar: {
 					vertical: 'auto',
 					horizontal: 'auto'
