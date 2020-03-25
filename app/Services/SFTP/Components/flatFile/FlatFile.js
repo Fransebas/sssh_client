@@ -75,9 +75,7 @@ class FlatFile extends Component<  FlatFileProps,any> {
 						</CIconButton>
 
 						<CopyToClipboard text={file.absolutePath}>
-							<CIconButton type="copy" onClick={() => {
-								onDownload && onDownload(file.absolutePath);
-							}}>
+							<CIconButton type="copy">
 							</CIconButton>
 						</CopyToClipboard>
 

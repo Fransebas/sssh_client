@@ -46,8 +46,6 @@ class XTerm extends React.Component {
 		console.log("How many?");
 		this.xterm.attachCustomKeyEventHandler((e) => {
 			// Ctrl + Shift + C
-			console.log("Pressed key", e.key);
-			console.log("Pressed keyCode", e.keyCode);
 			if (e.ctrlKey && e.shiftKey && (e.keyCode == 3)) {
 				document.execCommand('copy');
 				return false;
