@@ -9,6 +9,7 @@ import { SelectableItem } from '../BuildingBlocks/GUI/SelectableItem';
 import { Title } from '../BuildingBlocks/GUI/Title';
 import GlobalVariables from '../GlobalVariables/GlobalVariables';
 import { CIconButton } from '../BuildingBlocks/GUI/IconButton';
+import ProcessStatusC from '../../Services/ProcessStatus/Components/ProcessStatus.component';
 
 const barStyle = {
 	background: Theme.detailsColor,
@@ -30,7 +31,11 @@ export class ServerConfig extends Component {
 	}
 
 	onGlobalClicks() {
+		this.setState({type:"global_variables"})
+	}
 
+	OnProcessStatusClick() {
+		this.setState({type:"process_status"})
 	}
 
 
@@ -41,6 +46,10 @@ export class ServerConfig extends Component {
 		var sectionDom = <GlobalVariables> </GlobalVariables>;
 		if (type === 'global_variables') {
 			sectionDom = <GlobalVariables> </GlobalVariables>;
+		}
+
+		if (type === 'process_status') {
+			sectionDom = <ProcessStatusC> </ProcessStatusC>;
 		}
 
 		return (
@@ -58,6 +67,11 @@ export class ServerConfig extends Component {
 					<Section defaultSize={200}>
 						<SelectableItem onClick={() => this.onGlobalClicks()}>
 							<Subtitle> Global Variables </Subtitle>
+							<CIconButton type={"arrowright"}/>
+						</SelectableItem>
+
+						<SelectableItem onClick={() => this.OnProcessStatusClick()}>
+							<Subtitle> Process Status </Subtitle>
 							<CIconButton type={"arrowright"}/>
 						</SelectableItem>
 					</Section>

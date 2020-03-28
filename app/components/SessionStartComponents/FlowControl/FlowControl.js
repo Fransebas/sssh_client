@@ -8,6 +8,7 @@ import { SSH_STATES } from '../../../Services/SSH/ssh.reducer';
 import AdminMenu from '../../AdminMenu/AdminMenu';
 import MainScreen from '../../MainScreen/MainScreen';
 import { Loading } from '../../BuildingBlocks/GUI/Loading';
+import InvalidHostKey from '../InvalidHostKey/InvalidHostKey';
 
 export interface ValidateNewServerProps extends DispatchableComponentInterface {
 	state : string;
@@ -53,7 +54,7 @@ class FlowControl extends React.Component<ValidateNewServerProps, any> {
 			case SSH_STATES.VERIFYING:
 				return (<ValidateNewServer/>);
 			case SSH_STATES.INVALID_KEY:
-				return (<p> Invalid!!!!!!! </p>);
+				return (<InvalidHostKey/>);
 			case SSH_STATES.CONNECTED_NO_SESSION:
 				if (waiting)
 					return (<Loading/>);

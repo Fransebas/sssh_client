@@ -9,6 +9,7 @@ import { Input } from '../../BuildingBlocks/GUI/Input';
 import { Subtitle } from '../../BuildingBlocks/GUI/Subtitle';
 import { Server } from '../../../Models/Server';
 import { Theme } from '../../../Themes/Themes';
+import { Layout2 } from '../../BuildingBlocks/GUI/Layouts/Layout2';
 
 export interface ValidateNewServerProps extends DispatchableComponentInterface {
 	server: Server;
@@ -66,21 +67,22 @@ class ValidateNewServer extends React.Component<ValidateNewServerProps, Validate
 
 
 		return (
-			<VerticalLayout style={{
+			<Layout2 style={{
 				backgroundColor:Theme.plugin.backgroundColor,
 				height: '100%'
 			}}>
-				<ClickableDiv flex={5} style={{ height: '100%' }} onClick={() => this.onBack()}>
+				<ClickableDiv size={30} style={{ height: '100%' }} onClick={() => this.onBack()}>
 					<HorizontalLayout>
-						<CIconButton type={'back'}/>
-						back
+						<CIconButton onClick={() => this.onBack()} type={'back'}/>
+						<Subtitle> back </Subtitle>
 					</HorizontalLayout>
 				</ClickableDiv>
-				<VerticalLayout flex={95} style={{ backgroundColor: Theme.plugin.backgroundColor }}>
-					<div flex={30}>
+
+				<Layout2 style={{ backgroundColor: Theme.plugin.backgroundColor }}>
+					<div >
 
 					</div>
-					<div flex={30}>
+					<div >
 						<Subtitle> Host: {server.host}</Subtitle>
 						<Subtitle> The key SHA256 fingerprint is {hashedKey} </Subtitle>
 						<Input type={'text'} name={'res'} onChange={(val) => this.onConfirmation(val)}
@@ -88,11 +90,12 @@ class ValidateNewServer extends React.Component<ValidateNewServerProps, Validate
 							Do you wish to continue? (Y/N)
 						</Input>
 					</div>
-					<div flex={30}>
+					<div >
 
 					</div>
-				</VerticalLayout>
-			</VerticalLayout>
+				</Layout2>
+
+			</Layout2>
 		);
 	}
 }

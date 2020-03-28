@@ -7,6 +7,7 @@ import { Session } from '../../BuildingBlocks/Session/Session';
 import { HorizontalLayout, VerticalLayout } from '../../BuildingBlocks/GUI/Layouts/Layouts';
 import { CIconButton } from '../../BuildingBlocks/GUI/IconButton';
 import { ClickableDiv } from '../../BuildingBlocks/GUI/ClickableDiv';
+import { Subtitle } from '../../BuildingBlocks/GUI/Subtitle';
 
 export interface SessionProps extends DispatchableComponentInterface {
 	sessions?: SessionModel[];
@@ -43,7 +44,7 @@ class SessionSelect extends React.Component<SessionProps, any> {
 		dispatch(ssh.dispatchActions().changeSessionName(session));
 	}
 
-	onSessionDeleted(session : SessionModel) {
+	onSessionDeleted(session: SessionModel) {
 		const { dispatch } = this.props;
 		console.log('delete session', session);
 		dispatch(ssh.dispatchActions().deleteSession(session));
@@ -75,16 +76,16 @@ class SessionSelect extends React.Component<SessionProps, any> {
 			<VerticalLayout stretch={true}>
 				<ClickableDiv flex={5} style={{ height: '100%' }} onClick={() => this.onBack()}>
 					<HorizontalLayout>
-						<CIconButton type={'back'}/>
-						back
+						<CIconButton onClick={() => this.onBack()} type={'back'}/>
+						<Subtitle> back </Subtitle>
 					</HorizontalLayout>
 				</ClickableDiv>
 				<HorizontalLayout flex={95}>
 					{sessionDOM}
 				</HorizontalLayout>
-				<ClickableDiv flex={5} style={{ height: '100%' }}>
+				<ClickableDiv onClick={() => this.onNewSessionClick()} flex={5} style={{ height: '100%' }}>
 					<HorizontalLayout>
-						New Session
+						<Subtitle> New Session </Subtitle>
 						<CIconButton onClick={() => this.onNewSessionClick()} type={'arrowright'}/>
 					</HorizontalLayout>
 				</ClickableDiv>

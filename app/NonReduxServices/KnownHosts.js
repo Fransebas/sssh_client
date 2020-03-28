@@ -45,6 +45,10 @@ export class KnownHosts {
 		touchFile(this.hostsFile)
 	}
 
+	getKnownHostFile(){
+		return this.hostsFile;
+	}
+
 	async _getHotKeys(host: string): HostKey[] {
 		console.log("known host", `ssh-keygen -q -l -f "${this.hostsFile}" -F ${host}`);
 		const output = await exec(`ssh-keygen -q -l -f "${this.hostsFile}" -F ${host}`, { encoding: 'utf-8' });  // the default is 'buffer'

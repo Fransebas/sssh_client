@@ -46,10 +46,11 @@ export interface InputProps extends ComponentInterface {
 	onKeyDown?: (key: string) => void;
 	type: 'textarea' | 'text'; // and more hehe
 	sep?: string; // separator between label and input
+	textStyle?: any;
 	// children is the label
 }
 
-export function Input({ name, value, type, onChange, children, sep = ':', style, onKeyDown }: InputProps) {
+export function Input({ name, value, type, onChange, children, sep = ':', style, onKeyDown, textStyle }: InputProps) {
 
 	if (type === 'textarea') {
 		return (
@@ -82,7 +83,7 @@ export function Input({ name, value, type, onChange, children, sep = ':', style,
 
 	return (
 		<div style={divStyle} onClick={(e) => e.stopPropagation()}>
-			{children ? (<Subtitle style={inline}>{children}{sep} </Subtitle>) : null}
+			{children ? (<Subtitle style={{...inline, ...textStyle}}>{children}{sep} </Subtitle>) : null}
 			<input style={istyle} type={type} value={value} onChange={(e) => {
 				var val = {};
 				val[name] = e.target.value;

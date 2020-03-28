@@ -1,0 +1,43 @@
+
+import { CModule } from '../types';
+import { createStandardAction } from '../utils';
+import { Constants } from '../../reducers/Utils';
+import { initialState } from './ProcessStatus.reducer';
+import { processStatusService } from './ProcessStatus.service';
+import processStatusReducer from './ProcessStatus.reducer';
+
+export class ProcessStatus extends CModule {
+	name = 'processStatus';
+
+	foreignModuleConstants = {
+	};
+
+	getName() : string {
+		return this.name;
+	}
+
+	reduce(state :any, action : any) : any {
+		return processStatusReducer(state, action);
+	}
+
+	static constants = Constants('PS', [
+		'GET'
+	]);
+
+	getInitialState() : any {
+		return initialState;
+	}
+
+	dispatchActions() {
+		return {
+			getProcess: createStandardAction(processStatusService.getProcess, ProcessStatus.constants, 'PS_GET', 'processList')
+		};
+	}
+
+
+	messageReceived(action : string, value : any, dispatch){
+		console.log("No current action is public");
+	}
+}
+
+export default new ProcessStatus();

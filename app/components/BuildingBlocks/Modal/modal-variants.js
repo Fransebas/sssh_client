@@ -2,6 +2,7 @@ import { CButton } from '../GUI/CButton/CButton';
 import Modal from './Modal';
 import React from 'react';
 import { Theme } from '../../../Themes/Themes';
+import { Layout2 } from '../GUI/Layouts/Layout2';
 
 export function ButtonModal(props) {
 	var { children, show, buttonText, onCancel, onAccept, style } = props;

@@ -73,8 +73,9 @@ export class Layout2 extends React.Component<Layout2Props, Layout2State> {
 
 		return (
 			<div style={{
+				height: '100%',
+				position:"relative",
 				...style,
-				height: '100%'
 			}}>
 				<ResizeObserver onResize={(rect) => {
 					this.setState({ width: rect.width, height: rect.height });

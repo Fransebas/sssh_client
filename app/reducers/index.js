@@ -13,6 +13,8 @@ import localStorage from '../Services/LocalStorage';
 import globalVariables from '../Services/GlobalVariables';
 import commandList from '../Services/CommandList';
 import textEditor from '../Services/TextEditor';
+import ProcessStatus from '../Services/ProcessStatus';
+
 import { API as API2, globalAPI } from '../NonReduxServices/API/API';
 import { CModule } from '../Services/types';
 
@@ -71,7 +73,8 @@ export default function createRootReducer(history: History) {
 		Files,
 		man,
 		commandList,
-		textEditor
+		textEditor,
+		ProcessStatus
 	];
 
 	var initState = {};

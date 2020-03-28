@@ -55,17 +55,21 @@ export class ServerCreator extends Component {
 			i++;
 		}
 
+		var textStyle = {
+			width : 100
+		};
+
 		return (
 			<div style={backgroundDiv}>
 
-				<Input id={"keycreation"}  name={'name'} type="text" value={name} onChange={(val) => this.OnValueChange(val)}> Name </Input>
-				<Input name={'host'} type="text" value={host} onChange={(val) => this.OnValueChange(val)}> Host </Input>
-				<Input name={'port'} type="text" value={port} onChange={(val) => this.OnValueChange(val)}> Port </Input>
-				<Input name={'username'} type="text" value={username}
+				<Input textStyle={textStyle} id={"keycreation"}  name={'name'} type="text" value={name} onChange={(val) => this.OnValueChange(val)}> Name </Input>
+				<Input textStyle={textStyle} name={'host'} type="text" value={host} onChange={(val) => this.OnValueChange(val)}> Host </Input>
+				<Input textStyle={textStyle} name={'port'} type="text" value={port} onChange={(val) => this.OnValueChange(val)}> Port </Input>
+				<Input textStyle={textStyle} name={'username'} type="text" value={username}
 				       onChange={(val) => this.OnValueChange(val)}> Username </Input>
-				<Input name={'password'} type="password" value={password}
+				<Input textStyle={textStyle} name={'password'} type="password" value={password}
 				       onChange={(val) => this.OnValueChange(val)}> Password </Input>
-				<Selector selected={keyid} tags={tags} values={values} selectedIndex={selectedIndex}
+				<Selector textStyle={textStyle} selected={keyid} tags={tags} values={values} selectedIndex={selectedIndex}
 				          onChange={(val) => this.onKeySelected(val)}> Key </Selector>
 
 			</div>

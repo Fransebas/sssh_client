@@ -10,6 +10,7 @@ import { HorizontalLayout, VerticalLayout } from '../GUI/Layouts/Layouts';
 import date from '../../../datePrototype';
 import { Input } from '../GUI/Input';
 import { CIconButton } from '../GUI/IconButton';
+import { Layout2 } from '../GUI/Layouts/Layout2';
 
 interface SessionProps extends ComponentInterface {
 	session: SessionModel;
@@ -53,13 +54,13 @@ export class Session extends React.Component<SessionProps, any> {
 				borderWidth: '1px 1px 1px 0',
 				barderColor: '#d0d0d0'
 			}} onClick={() => onClick(session.ID)}>
-				<VerticalLayout>
+				<Layout2>
 
-					<div flex={30}>
+					<div >
 
 					</div>
 
-					<div flex={30}>
+					<div >
 						<HorizontalLayout center>
 							<Subtitle> Name: </Subtitle>
 							{
@@ -101,11 +102,11 @@ export class Session extends React.Component<SessionProps, any> {
 						</HorizontalLayout>
 					</div>
 
-					<div flex={30}>
+					<div >
 
 					</div>
 
-				</VerticalLayout>
+				</Layout2>
 			</ClickableDiv>
 		);
 	}
