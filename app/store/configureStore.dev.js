@@ -8,6 +8,7 @@ import * as counterActions from '../actions/counter';
 import type { counterStateType } from '../reducers/types';
 import promise from 'redux-promise-middleware';
 import { loadingMiddleware } from './LoadingMiddleware';
+import { hadToDoItMiddleware } from './configureStore.prod';
 
 
 const history = createHashHistory();
@@ -29,6 +30,8 @@ const configureStore = (initialState?: counterStateType) => {
 
 	// Promise Middleware
 	middleware.push(promise);
+
+	middleware.push(hadToDoItMiddleware);
 
 
 
