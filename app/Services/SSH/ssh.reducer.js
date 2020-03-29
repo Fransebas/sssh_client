@@ -77,7 +77,7 @@ const sshReducerLoading = (state, action) => {
 		case sshConstants.SSH_VERIFY_CONNECTION_FULFILLED:
 			return state;
 		case sshConstants.SSH_VERIFY_CONNECTION_REJECTED:
-			return conectionFinished(state, 'Invalid server, the server might be impersonating someone!!!');
+			return conectionFinished(state, 'Unable to connect, Is your server running?');
 		case sshConstants.SSH_CONNECT_REJECTED:
 			return conectionFinished(state, 'Invalid credentials');
 		case sshConstants.SSH_CONNECT_FULFILLED:
@@ -101,8 +101,8 @@ const sshReducer = (storeStatei = initialState, action) => {
 		case sshConstants.SSH_VERIFY_CONNECTION_REJECTED:
 			return {
 				...storeState,
-				verifyState: 'invalid',
-				state: SSH_STATES.INVALID_KEY
+				verifyState: '',
+				state: SSH_STATES.LOGGED_OUT
 			};
 		case sshConstants.SSH_CONNECT_REJECTED:
 			return {
