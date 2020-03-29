@@ -104,6 +104,10 @@ export class SSSHClient implements SSSH{
 	verifyHost(): Promise<'valid' | 'invalid' | 'unregistered'> {
 		return new Promise((resolve, reject) => {
 			this.ssh_config = this._setDefaults(this.options, resolve);
+			this.conn.on('error', (e) => {
+				console.log('e', e);
+				reject(e);
+			});
 			this.conn.connect(this.ssh_config);
 		});
 	}

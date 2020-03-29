@@ -12,12 +12,12 @@ export default class MenuBuilder {
 
 		console.log('process.env.NODE_ENV ', process.env.NODE_ENV);
 
-		// if (
-		//   process.env.NODE_ENV === 'development' ||
-		//   process.env.DEBUG_PROD === 'true'
-		// ) {
-		this.setupDevelopmentEnvironment();
-		//}
+		if (
+			process.env.NODE_ENV === 'development' ||
+			process.env.DEBUG_PROD === 'true'
+		) {
+			this.setupDevelopmentEnvironment();
+		}
 
 		const template =
 			process.platform === 'darwin'
@@ -31,7 +31,7 @@ export default class MenuBuilder {
 	}
 
 	setupDevelopmentEnvironment() {
-		//this.mainWindow.openDevTools();
+		this.mainWindow.openDevTools();
 		this.mainWindow.webContents.on('context-menu', (e, props) => {
 			const { x, y } = props;
 
@@ -110,14 +110,15 @@ export default class MenuBuilder {
 					click: () => {
 						this.mainWindow.setFullScreen(!this.mainWindow.isFullScreen());
 					}
-				},
-				{
-					label: 'Toggle Developer Tools',
-					accelerator: 'Alt+Command+I',
-					click: () => {
-						this.mainWindow.toggleDevTools();
-					}
 				}
+				// Uncomment this if you want developer tool on production
+				// {
+				// 	label: 'Toggle Developer Tools',
+				// 	accelerator: 'Alt+Command+I',
+				// 	click: () => {
+				// 		this.mainWindow.toggleDevTools();
+				// 	}
+				// }
 			]
 		};
 		const subMenuViewProd = {
