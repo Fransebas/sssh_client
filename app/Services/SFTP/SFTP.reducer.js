@@ -7,7 +7,11 @@ export const initialState = {
 	nextStack: [],
 	prevRoot: null,
 	nextRoot: null,
-	files: []
+	files: [],
+	loadingState : {
+		loading : true,
+		error : ""
+	}
 };
 
 function getTop(stack: []) {
@@ -27,30 +31,88 @@ function generalFileReducer(action, prevStack, nextStack) {
 	};
 }
 
+function loadingReducer(state, action) {
+	switch (action.type) {
+		case filesConstants.FILES_LS_PENDING:
+			return {
+				loading : true,
+				error : ""
+			};
+		case filesConstants.FILES_LS_PREV_PENDING:
+			return {
+				loading : true,
+				error : ""
+			};
+		case filesConstants.FILES_LS_NEXT_PENDING:
+			return {
+				loading : true,
+				error : ""
+			};
+
+
+		case filesConstants.FILES_LS_FULFILLED:
+			return {
+				loading : false,
+				error : ""
+			};
+		case filesConstants.FILES_LS_PREV_FULFILLED:
+			return {
+				loading : false,
+				error : ""
+			};
+		case filesConstants.FILES_LS_NEXT_FULFILLED:
+			return {
+				loading : false,
+				error : ""
+			};
+
+
+		case filesConstants.FILES_LS_REJECTED:
+			return {
+				loading : false,
+				error : "Error fetching files"
+			};
+		case filesConstants.FILES_LS_PREV_REJECTED:
+			return {
+				loading : false,
+				error : "Error fetching files"
+			};
+		case filesConstants.FILES_LS_NEXT_REJECTED:
+			return {
+				loading : false,
+				error : "Error fetching files"
+			};
+		default:
+			return state;
+	}
+}
 
 // PrevRoot and nextStack are arrays that works as stacks
 const filesReducer = (state = initialState, action) => {
+
+	state.loadingState = loadingReducer(state.loadingState, action);
+
 	switch (action.type) {
 		case filesConstants.FILES_LS_FULFILLED:
 			var prevStack = [...state.prevStack, state.rootFile];
 			var nextStack = [];
 			return {
 				...state,
-				...generalFileReducer(action, prevStack, nextStack)
+				...generalFileReducer(action, prevStack, nextStack),
 			};
 		case filesConstants.FILES_LS_PREV_FULFILLED:
 			var prevStack = state.prevStack.slice(0, state.prevStack.length - 1);
 			var nextStack = [...state.nextStack, state.rootFile];
 			return {
 				...state,
-				...generalFileReducer(action, prevStack, nextStack)
+				...generalFileReducer(action, prevStack, nextStack),
 			};
 		case filesConstants.FILES_LS_NEXT_FULFILLED:
 			var prevStack = [...state.prevStack, state.rootFile];
 			var nextStack = state.nextStack.slice(0, state.nextStack.length - 1);
 			return {
 				...state,
-				...generalFileReducer(action, prevStack, nextStack)
+				...generalFileReducer(action, prevStack, nextStack),
 			};
 		case filesConstants.FILES_DOWNLOAD_REJECTED:
 			return {

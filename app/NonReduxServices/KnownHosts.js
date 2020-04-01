@@ -1,6 +1,10 @@
 import { FilesManager } from './DirectoriesManager/FilesManager';
 import { exec } from './Exec';
 
+var temp = require("temp").track();
+const process = require('process');
+const fs = require('fs');
+
 var child_process = require('child_process');
 const execSync = child_process.execSync;
 
@@ -23,7 +27,7 @@ export class HostKey {
 
 }
 
-const process = require('process');
+
 
 // This sounds dirty and illegal
 function touchFile(path){
@@ -78,12 +82,36 @@ export class KnownHosts {
 		}
 	}
 
+	async _createTempFile(data) : string {
+		return new Promise((resolve, reject) => {
+			temp.open('sssh', function(err, info) {
+				if (!err) {
+					fs.write(info.fd, data, (err) => {
+						if (err){
+							console.log(err);
+							reject(err)
+						}
+					});
+					fs.close(info.fd, function(err) {
+						if (err){
+							console.log(err);
+							reject(err)
+						} else {
+							resolve(info.path)
+						}
+					});
+				}
+			});
+		});
+	}
+
 
 	/**
 	 * Returns a HostKey object from a given public hostKey string and
 	 * */
 	async getHostKeyFromStr(hostKey: string) {
-		const output = await exec(`ssh-keygen -q -l -F localhost -f /dev/stdin <<<'localhost ${hostKey}'`, { encoding: 'utf-8' });  // the default is 'buffer'
+		var keyfilename = await this._createTempFile(`localhost ${hostKey}`);
+		const output = await exec(`ssh-keygen -q -l -F localhost -f '${keyfilename}'`, { encoding: 'utf-8' });  // the default is 'buffer'
 		return HostKey.fromString(output);
 	}
 

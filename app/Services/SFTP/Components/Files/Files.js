@@ -167,14 +167,14 @@ class Files extends Component {
 
 
 	render() {
-		const { rootFile, files, pwd } = this.props;
+		const { rootFile, files, pwd, loadingState } = this.props;
 		const {
 			isSync, showModal, remotePath, percentage,
 			showDownloadModal, showUploaderModal, selectedFile,
 			showHidden
 		} = this.state;
 
-		if (!pwd) {
+		if (loadingState.loading) {
 			return (<Loading/>);
 		}
 
