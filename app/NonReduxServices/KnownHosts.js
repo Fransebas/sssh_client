@@ -81,6 +81,7 @@ export class KnownHosts {
 			return false;
 		}
 	}
+	
 
 	async _createTempFile(data) : string {
 		return new Promise((resolve, reject) => {
