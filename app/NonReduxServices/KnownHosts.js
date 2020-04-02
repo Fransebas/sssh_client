@@ -55,7 +55,9 @@ export class KnownHosts {
 
 	async _getHotKeys(host: string): HostKey[] {
 		console.log("known host", `ssh-keygen -q -l -f "${this.hostsFile}" -F ${host}`);
+	    console.log("last thing", `ssh-keygen -q -l -f "${this.hostsFile}" -F ${host}`);
 		const output = await exec(`ssh-keygen -q -l -f "${this.hostsFile}" -F ${host}`, { encoding: 'utf-8' });  // the default is 'buffer'
+		console.log("last thing", output);
 		if (output === '')
 			return [];
 		var lines: string[] = output.split('\n');
@@ -78,14 +80,26 @@ export class KnownHosts {
 			var hostkeys: HostKey[] = await this._getHotKeys(host);
 			return hostkeys.length > 0;
 		} catch (e) {
+			console.log(e);
 			return false;
 		}
 	}
 	
 
+	/** For some weird reason, in windows the path is not returned correctly 
+ 	* and I need to add \ at the beginning, god knows why
+	* */
+	_fixWindowsPath(path : string){
+		if (path[0] === "C"){
+	 		var parts = path.split(":");
+	 		return parts[0] + ":" + "\\" + parts[1];
+		}
+		return path;
+   	}
+
 	async _createTempFile(data) : string {
 		return new Promise((resolve, reject) => {
-			temp.open('sssh', function(err, info) {
+			temp.open('sssh', (err, info) => {
 				if (!err) {
 					fs.write(info.fd, data, (err) => {
 						if (err){
@@ -93,12 +107,12 @@ export class KnownHosts {
 							reject(err)
 						}
 					});
-					fs.close(info.fd, function(err) {
+					fs.close(info.fd, (err) => {
 						if (err){
 							console.log(err);
 							reject(err)
 						} else {
-							resolve(info.path)
+							resolve(info.path);
 						}
 					});
 				}
@@ -112,13 +126,14 @@ export class KnownHosts {
 	 * */
 	async getHostKeyFromStr(hostKey: string) {
 		var keyfilename = await this._createTempFile(`localhost ${hostKey}`);
-		const output = await exec(`ssh-keygen -q -l -F localhost -f '${keyfilename}'`, { encoding: 'utf-8' });  // the default is 'buffer'
+		const output = await exec(`ssh-keygen -q -l -F localhost -f "${keyfilename}"`, { encoding: 'utf-8' });  // the default is 'buffer'
 		return HostKey.fromString(output);
 	}
 
 	// Host to valid host list i.e. known_hosts
 	async addHost(host: string, publicKey : string): Promise<void> {
 		var pubKeyStored = `${host} ${publicKey}`;
-		await exec(`echo "${pubKeyStored}" >> "${this.hostsFile}"`, { encoding: 'utf-8' });
+		console.log("write to know host",`echo ${pubKeyStored} >> "${this.hostsFile}"`);
+		fs.appendFileSync(this.hostsFile, pubKeyStored);
 	}
 }
