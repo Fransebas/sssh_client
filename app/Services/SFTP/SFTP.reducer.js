@@ -48,8 +48,6 @@ function loadingReducer(state, action) {
 				loading : true,
 				error : ""
 			};
-
-
 		case filesConstants.FILES_LS_FULFILLED:
 			return {
 				loading : false,

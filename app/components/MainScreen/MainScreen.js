@@ -60,7 +60,7 @@ class MainScreen extends Component {
 					width: '100%'
 				}} afterResizing={() => this.onTerminalResize()}>
 
-					<Section style={styleFull} size={300}>
+					<Section style={styleFull} defaultSize={300} disableResponsive={false}>
 						<Files> </Files>
 					</Section>
 					<Bar size={barSize} style={barStyle}/>
@@ -96,7 +96,7 @@ class MainScreen extends Component {
 					</Section>
 					<Bar size={barSize} style={barStyle}/>
 
-					<Section size={200}>
+					<Section defaultSize={200} disableResponsive={false}>
 						<Container vertical={true} style={styleFull}>
 							<Section>
 								<RecentCommandsMenu> </RecentCommandsMenu>

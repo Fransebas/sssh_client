@@ -57,7 +57,6 @@ class Editors {
 			});
 		} else {
 			var model = this.editor.getModel();
-			console.log('language id', model.getLanguageIdentifier());
 			this.editor = monaco.editor.create(container, {
 				automaticLayout: true,
 				language: 'javascript'
@@ -103,7 +102,7 @@ class Editors {
 	}
 
 	replace(pattern, isRegex: boolean = false, matchCase: boolean = false, wordSeparator?: string = null){
-		console.log("this.editor.getSupportedActions()",this.editor.getSupportedActions());
+		//console.log("this.editor.getSupportedActions()",this.editor.getSupportedActions());
 		this.find(pattern,isRegex,matchCase,wordSeparator);
 		this.editor.getAction('editor.action.startFindReplaceAction').run().then();
 	}

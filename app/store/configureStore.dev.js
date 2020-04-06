@@ -18,7 +18,6 @@ const rootReducer = createRootReducer(history);
 
 const configureStore = (initialState?: counterStateType) => {
 
-	 console.log("AAABABABABABA");
 	// Redux Configuration
 	const middleware = [];
 	const enhancers = [];

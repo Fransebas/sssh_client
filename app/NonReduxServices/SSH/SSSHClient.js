@@ -90,7 +90,7 @@ export class SSSHClient implements SSSH{
 		//   }
 		// };
 
-		console.log('options', options);
+		//console.log('options', options);
 
 		return options;
 	}
@@ -164,7 +164,6 @@ export class SSSHClient implements SSSH{
 	}
 
 	constructor(options) {
-		console.log(options);
 		this.conn = Client();
 		this.options = options;
 	}
@@ -177,7 +176,6 @@ export class SSSHClient implements SSSH{
 	}
 
 	startSFTP(): Promise<any> {
-		console.log("startSFTP()");
 		return new Promise((resolve, reject) => {
 			this.conn.sftp((err, sftp) => {
 				if (err) {
@@ -220,7 +218,6 @@ export class SSSHClient implements SSSH{
 
 	// Send a request, trying to emulate http request
 	sendRequest(tag: string, payload: string): Promise<T> {
-		console.log("sendRequest(tag: string, payload: string): Promise");
 		while (!this.isConnected()) {
 		}
 		return new Promise((resolve, reject) => {
@@ -229,7 +226,6 @@ export class SSSHClient implements SSSH{
 			// but I'm going to use sell because only receives one argument namely the function
 
 			this.conn.exec("request&" + tag, (err, channel) => {
-				console.log("this.conn.exec");
 				// console.log('channel created', { err, channel });
 				channel.on('data', (data) => {
 					//console.log("message  recieved", { tag, data });

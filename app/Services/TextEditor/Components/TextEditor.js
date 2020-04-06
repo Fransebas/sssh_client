@@ -37,7 +37,7 @@ class TextEditor extends React.Component<TextEditorProps, any> {
 
 	getPath() {
 		const { path } = this.props;
-		console.log("path = ", path);
+
 		return path;
 	}
 
@@ -164,7 +164,7 @@ class TextEditorCommands {
 				const program = new commander.Command();
 
 				program.on('--help', function(){
-					console.log("what?");
+
 				});
 				program.exitOverride((e) => {
 					this.inputManager.write(e.message);

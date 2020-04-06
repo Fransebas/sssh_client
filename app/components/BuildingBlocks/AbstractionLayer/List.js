@@ -8,7 +8,7 @@ import type { CommandModel, ComponentInterface } from '../../../Models/model.uti
 import ReactList from 'react-list';
 import ResizeObserver from 'react-resize-observer';
 
-const Row = (elements: any, reverse : boolean = false) => ({ index, style }) => {
+const Row = (elements: any, reverse: boolean = false) => ({ index, style }) => {
 	var i = !reverse ? index : elements.length - index - 1;
 	return (<div style={style}> {elements[i]} </div>);
 };
@@ -22,7 +22,7 @@ const parentDiv = {
 interface FastListProps extends ComponentInterface {
 	elements: JSX.Element[];
 	elementSize: number | () => number;
-	reverse : boolean;
+	reverse: boolean;
 }
 
 
@@ -48,7 +48,7 @@ export class FastList extends React.Component<FastListProps, any> {
 
 
 	render() {
-		const { elements = [], elementSize, reverse = false} = this.props;
+		const { elements = [], elementSize, reverse = false } = this.props;
 		const { height, width } = this.state;
 
 		let getSize = elementSize;
@@ -65,8 +65,7 @@ export class FastList extends React.Component<FastListProps, any> {
 		return (
 			<>
 				<ResizeObserver onResize={(rect) => {
-				console.log("w h", { width: rect.width, height: rect.height });
-				this.setState({ width: rect.width, height: rect.height });
+					this.setState({ width: rect.width, height: rect.height });
 				}}> </ResizeObserver>
 				<VariableSizeList
 					itemCount={elements.length}

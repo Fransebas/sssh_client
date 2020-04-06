@@ -72,7 +72,7 @@ export class Layout2 extends React.Component<Layout2Props, Layout2State> {
 		});
 
 		return (
-			<div style={{
+			<div {...this.props} style={{
 				height: '100%',
 				position:"relative",
 				...style,

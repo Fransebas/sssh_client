@@ -5,7 +5,6 @@ export const filesService = {
 		if (path[path.length - 1] !== '/') {
 			path += '/';
 		}
-		console.log('ls', path);
 		var files = await sftpClient.ls(path);
 
 		files = files.sort((a, b) => {

@@ -41,11 +41,14 @@ export class Command extends React.Component {
 	}
 
 	render() {
-		const { onClick,
+		const {
+			onClick,
 			onInfoClick = () => console.log('onInfoClick'),
 			onRunClick = () => console.log('onRunClick'),
 			onSaveClick = () => console.log('onSaveClick'),
-			style = commandDiv, command, styleOnHover = commandDivHover } = this.props;
+			showInfo = true,
+			style = commandDiv, command, styleOnHover = commandDivHover
+		} = this.props;
 //onClick={() => onClick(command)}
 		return (
 			<SelectableItem>
@@ -58,7 +61,7 @@ export class Command extends React.Component {
 				<React.Fragment>
 					<CIconButton type={'save'} onClick={() => onSaveClick(command)}/>
 					<CIconButton type={'run'} onClick={() => onRunClick(command)}/>
-					<CIconButton type={'info'} onClick={() => onInfoClick(command)}/>
+					{showInfo ? <CIconButton type={'info'} onClick={() => onInfoClick(command)}/> : null}
 				</React.Fragment>
 
 			</SelectableItem>

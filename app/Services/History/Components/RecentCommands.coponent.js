@@ -84,6 +84,7 @@ class RecentCommands extends Component<RecentCommandsProps, RecentCommandsState>
 		filteredCommands.forEach(command => {
 			DOMCommands.push(
 				<Command
+					showInfo={false}
 					key={command.Cmnd + i}
 					command={command.Cmnd}
 					onSaveClick={(cmnd) => this.OnCommandSave(cmnd)}

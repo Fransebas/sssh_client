@@ -58,7 +58,6 @@ export function createSocketAction(operation, event, socket, constants, type, re
 
 export function createSSSHAction(operation, tag: string, sshClient: SSSHClient, constants, type: string, responseName) {
 	return dispatch => {
-		console.log('tag', tag);
 		sshClient.openChannel(tag, (data) => {
 			dispatch(success(operation(data)));
 		});//.then();

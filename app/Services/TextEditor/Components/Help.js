@@ -39,7 +39,6 @@ export class HelpCommand extends EditorCommand {
 	}
 
 	async start(programs) {
-		console.log("programs.args",programs.args);
 		if (programs.args.length < 1) {
 			var s = "Command List: \n";
 
@@ -50,11 +49,9 @@ export class HelpCommand extends EditorCommand {
 			});
 
 			s += "\n";
-			console.log("hi 1");
 			var r = await showHelp(programs);
 			globalAPI.sendMessage(TextEditorModule.foreignModuleConstants.MAN.DISPLAY, s + r, this.dispatch);
 		} else {
-			console.log("aaaaa");
 			var commandName = programs.args[0];
 			var command = null;
 			this.commands.forEach((c: EditorCommand) => {
@@ -67,13 +64,11 @@ export class HelpCommand extends EditorCommand {
 				return;
 			}
 
-			console.log("bbbb");
-
 			const commander = require('commander');
 			const program = new commander.Command();
 
 			program.on('--help', function(){
-				console.log("what?");
+
 			});
 			program.exitOverride((e) => {
 				this.inputManager.write(e.message);
@@ -83,11 +78,11 @@ export class HelpCommand extends EditorCommand {
 			command.yargsOptions(program);
 			program.description(command.description());
 
-			console.log("11111");
+
 
 			//program.parse([]);
 			var r = await showHelp(program);
-			console.log("22222");
+
 			globalAPI.sendMessage(TextEditorModule.foreignModuleConstants.MAN.DISPLAY, r, this.dispatch);
 		}
 	}

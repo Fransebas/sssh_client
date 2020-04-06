@@ -13,6 +13,7 @@ import FileUploader from '../FileSelector/FileUploader';
 import FileDownloader from '../FileSelector/FileDownloader';
 import { Loading } from '../../../../components/BuildingBlocks/GUI/Loading';
 import KeyboardEventHandler from 'react-keyboard-event-handler';
+import { Layout2 } from '../../../../components/BuildingBlocks/GUI/Layouts/Layout2';
 
 
 function FileModal({ Component, getSetShow, show, remotePath, onAccept, onCancel }) {
@@ -48,7 +49,7 @@ const buttonStyle = {
 };
 
 const buttonDivStyle = {
-	//height:"50px",
+	height:"100%",
 	width: 'Auto',
 	overflow: 'auto',
 	borderBottom: '1px solid ' + Theme.detailsColor
@@ -65,7 +66,7 @@ class Files extends Component {
 			remotePath: '',
 			percentage: 0,
 			selectedFile: -1,
-			showHidden : false,
+			showHidden: false,
 			isSync: true // is the component sync with the main terminal directory?
 		};
 	}
@@ -125,7 +126,12 @@ class Files extends Component {
 		this.setState({ isSync: !isSync });
 	}
 
-	onShowing(){
+	onRefresh() {
+		const { dispatch } = this.props;
+		dispatch(SFTP.dispatchActions().getFiles(this.props.pwd));
+	}
+
+	onShowing() {
 		const { showHidden } = this.state;
 		this.setState({ showHidden: !showHidden });
 	}
@@ -149,7 +155,6 @@ class Files extends Component {
 		const { selectedFile } = this.state;
 		const { files } = this.props;
 
-		console.log('keydown');
 		switch (key) {
 			case 'ArrowUp':
 				this.setState({ selectedFile: (selectedFile <= 0 ? 0 : selectedFile - 1) });
@@ -200,17 +205,18 @@ class Files extends Component {
 					handleKeys={['up', 'down', 'a']}
 					onKeyEvent={(key, e) => this.onKeyPress(key)}
 				>
-					<div style={parentDiv} onKeyPress={(event) => {
+					<FileModal onCancel={() => this.setState({ showDownloadModal: false })} remotePath={remotePath}
+					           Component={FileDownloader} show={showDownloadModal}/>
+					<FileModal onCancel={() => this.setState({ showUploaderModal: false })} remotePath={rootFile}
+					           Component={FileUploader} show={showUploaderModal}/>
+
+					<Layout2 onKeyPress={(event) => {
 						this.onKeyPress(event);
 					}}>
 
-						<FileModal onCancel={() => this.setState({ showDownloadModal: false })} remotePath={remotePath}
-						           Component={FileDownloader} show={showDownloadModal}/>
-						<FileModal onCancel={() => this.setState({ showUploaderModal: false })} remotePath={rootFile}
-						           Component={FileUploader} show={showUploaderModal}/>
 
+						<div size={35} style={buttonDivStyle}>
 
-						<div style={buttonDivStyle}>
 							<button onClick={() => this.onBackClick()} style={buttonStyle}><Icon>arrow_left</Icon>
 							</button>
 							<button onClick={() => this.onNextClick()} style={buttonStyle}><Icon>arrow_right</Icon>
@@ -219,8 +225,12 @@ class Files extends Component {
 							<CIconButton onClick={() => this.onUpload()} type={'upload'}> </CIconButton>
 							<CIconButton onClick={() => this.onSync()} type={isSync ? 'sync' : 'unsync'}> </CIconButton>
 
-							<CIconButton onClick={() => this.onShowing()} type={showHidden ? 'showing' : 'hiding'}> </CIconButton>
+							<CIconButton onClick={() => this.onShowing()}
+							             type={showHidden ? 'showing' : 'hiding'}> </CIconButton>
+
+							<CIconButton onClick={() => this.onRefresh()} type={'refresh'}> </CIconButton>
 						</div>
+
 						<div style={inlineStyles} onKeyPress={(event) => {
 							this.onKeyPress(event);
 						}}>
@@ -234,7 +244,8 @@ class Files extends Component {
 							</FlatFile>
 							{filesDOM.length <= 0 ? <Loading/> : filesDOM}
 						</div>
-					</div>
+
+					</Layout2>
 				</KeyboardEventHandler>
 			</>
 		);

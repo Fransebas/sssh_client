@@ -52,7 +52,6 @@ export class FileDownloader extends React.Component<FileCreatorProps, FileCreato
 
 	onFileNameChange(e) {
 		var name = e['path'];
-		console.log("name",name);
 		this.setState({ name, path: name });
 	}
 

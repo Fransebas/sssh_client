@@ -26,7 +26,6 @@ export class FindCommand extends EditorCommand {
 
 		var pattern = "";
 
-		console.log("program.args",program.args);
 		if (program.args.length > 0)
 			pattern = program.args[0];
 		editor.find(pattern + "")

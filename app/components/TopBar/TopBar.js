@@ -74,7 +74,7 @@ export class TopBar extends React.Component<TopBarProps, any> {
 
 				</div>
 
-				<div className="item"> { session.Name } </div>
+				<div className="item"> Session: { session.Name } </div>
 
 				<div className="item">
 					<IconButton onClick={() => this.showConfig()}>
