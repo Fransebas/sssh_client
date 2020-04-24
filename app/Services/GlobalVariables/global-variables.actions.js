@@ -1,4 +1,4 @@
-import { createSSSHAction, createStandardAction } from '../utils';
+import { createStandardAction } from '../utils';
 import { globalVariablesService } from './global-variables.sevice';
 import { globalVariablesConstants } from './global-variables.constants';
 

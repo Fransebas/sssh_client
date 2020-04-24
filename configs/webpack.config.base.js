@@ -8,7 +8,7 @@ import { dependencies } from '../package.json';
 
 const MonacoWebpackPlugin = require('monaco-editor-webpack-plugin');
 const WorkerPlugin = require('worker-plugin');
-
+//loader: "file-loader",
 export default {
 	externals: [
 		...Object.keys(dependencies || {}),
@@ -55,7 +55,13 @@ export default {
 			NODE_ENV: 'production'
 		}),
 		new WorkerPlugin(),
-		new MonacoWebpackPlugin(),
-		new webpack.NamedModulesPlugin()
+		//new MonacoWebpackPlugin(),
+		new webpack.NamedModulesPlugin(),
+		new webpack.ProvidePlugin({
+			React: 'react',
+			ReactDOM: 'react-dom',
+			$: 'jquery',
+			jQuery: 'jquery'
+		}),
 	]
 };

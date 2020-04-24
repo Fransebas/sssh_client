@@ -27,6 +27,7 @@ import UnSync from '@material-ui/icons/SyncDisabled';
 import Visibility from '@material-ui/icons/Visibility';
 import VisibilityOff from '@material-ui/icons/VisibilityOff';
 import Refresh from '@material-ui/icons/Refresh';
+import Send from '@material-ui/icons/Send';
 
 import IconButton from '@material-ui/core/IconButton/IconButton';
 
@@ -109,6 +110,9 @@ export function CIconButton({ type, onClick, style }) {
 			break;
 		case 'refresh':
 			Component = Refresh;
+			break;
+		case 'send':
+			Component = Send;
 			break;
 		default:
 			return (<>******** No button type selected **********</>);

@@ -2,6 +2,7 @@ import localFilesReducer, {initialState} from './LocalFiles.reducer';
 import { localFileConstants } from './LocalFiles.constants';
 import { localFilesActions } from './LocalFiles.actions';
 import { CModule } from '../types';
+import { FileSelector } from './Components/FileSelector';
 
 
 const service = {
@@ -19,6 +20,10 @@ export class LocalFiles extends CModule {
 
 	getName() : string {
 		return this.name;
+	}
+
+	rootComponent() : Element {
+		return FileSelector
 	}
 
 	reduce(state :any, action : any) : any {

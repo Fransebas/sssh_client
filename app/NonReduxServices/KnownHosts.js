@@ -54,10 +54,7 @@ export class KnownHosts {
 	}
 
 	async _getHotKeys(host: string): HostKey[] {
-		console.log("known host", `ssh-keygen -q -l -f "${this.hostsFile}" -F ${host}`);
-	    console.log("last thing", `ssh-keygen -q -l -f "${this.hostsFile}" -F ${host}`);
 		const output = await exec(`ssh-keygen -q -l -f "${this.hostsFile}" -F ${host}`, { encoding: 'utf-8' });  // the default is 'buffer'
-		console.log("last thing", output);
 		if (output === '')
 			return [];
 		var lines: string[] = output.split('\n');
@@ -84,9 +81,9 @@ export class KnownHosts {
 			return false;
 		}
 	}
-	
 
-	/** For some weird reason, in windows the path is not returned correctly 
+
+	/** For some weird reason, in windows the path is not returned correctly
  	* and I need to add \ at the beginning, god knows why
 	* */
 	_fixWindowsPath(path : string){
@@ -133,7 +130,6 @@ export class KnownHosts {
 	// Host to valid host list i.e. known_hosts
 	async addHost(host: string, publicKey : string): Promise<void> {
 		var pubKeyStored = `${host} ${publicKey}`;
-		console.log("write to know host",`echo ${pubKeyStored} >> "${this.hostsFile}"`);
 		fs.appendFileSync(this.hostsFile, pubKeyStored);
 	}
 }

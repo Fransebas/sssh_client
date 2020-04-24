@@ -19,7 +19,6 @@ function processPromise(action, res, rej) {
 }
 
 export const loadingMiddleware = store => next => (action, b)  => {
-	console.log("abhhb", isPromise(action.payload));
 	if (isPromise(action.payload)) {
 		var resolve, reject;
 		if (b) {

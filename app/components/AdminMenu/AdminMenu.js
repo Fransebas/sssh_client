@@ -13,7 +13,6 @@ import ServerCreator from '../ServerCreator/ServerCreator';
 
 import localStorage from '../../Services/LocalStorage';
 import KeyCreation from '../KeyCreation/KeyCreation';
-import StoredServer from '../StoredServer/StoredServer';
 import { Server } from '../../Models/Server';
 
 import { getRandomStr } from '../../NonReduxServices/Random';
@@ -21,10 +20,17 @@ import StoredKey from '../StoredKey/StoredKey';
 import { Key } from '../../Models/Key';
 import ServerList from './ServerList';
 
+import { Layout2 } from '../BuildingBlocks/GUI/Layouts/Layout2';
+
+import PluginSection from './Plugins/PluginSection';
+
+import { pluginLoaderSingleton } from '../../NonReduxServices/Plugins/Plugins'
+import PluginList from './Plugins/PluginList';
+
 const parentDivStyle = {
-	padding: '20px'
+	padding: '20px',
 	// margin: "25% auto", /* 15% from the top and centered */
-	//width: '80%'
+	height: '100%'
 };
 
 const styleFull = {
@@ -137,7 +143,7 @@ class AdminMenu extends Component {
 				passphrase: '',
 				id: null
 			},
-			editKey : false,
+			editKey: false,
 			showList: 'servers'
 		};
 	}
@@ -160,7 +166,7 @@ class AdminMenu extends Component {
 	}
 
 	onKeyEdit(key: Key) {
-		this.setState({ key, editKey : true });
+		this.setState({ key, editKey: true });
 		this.showKeyModal();
 	}
 
@@ -181,7 +187,7 @@ class AdminMenu extends Component {
 			passphrase: '',
 			id: getRandomStr(25)
 		};
-		this.setState({ key, editKey : false });
+		this.setState({ key, editKey: false });
 		this.showKeyModal();
 	}
 
@@ -220,9 +226,12 @@ class AdminMenu extends Component {
 
 		var listShowing = null;
 		if (showList === 'servers')
-			listShowing = <ServerList servers={servers} onEditClick={(s) => this.onServerEdit(s)}> </ServerList>;
+			listShowing = <ServerList servers={servers} onEditClick={(s) => this.onServerEdit(s)}/>;
 		if (showList === 'keys')
-			listShowing = <KeyList keys={keys} onEditClick={(k) => this.onKeyEdit(k)}> </KeyList>;
+			listShowing = <KeyList keys={keys} onEditClick={(k) => this.onKeyEdit(k)}/>;
+		if (showList === 'plugins') {
+			listShowing = (<PluginList/>);
+		}
 
 		return (
 			<div style={divStyle}>
@@ -238,32 +247,35 @@ class AdminMenu extends Component {
 						             onAccept={() => this.onNewServer()}>
 							<ServerCreator {...server}
 							               key={server.key}
-							               onChange={(server) => this.onLoginChange(server)}> </ServerCreator>
+							               onChange={(server) => this.onLoginChange(server)}/>
 						</ButtonModal>
 
 						<ButtonModal style={{
 							//height:"80%"
 						}} show={showKeyCreation} onCancel={() => this.hideModal()}
 						             onAccept={() => this.onNewKey()}>
-							<KeyCreation isEdit={editKey} {...key} onChange={(k) => this.onKeyChange(k)}> </KeyCreation>
+							<KeyCreation isEdit={editKey} {...key} onChange={(k) => this.onKeyChange(k)}/>
 						</ButtonModal>
 
-						<div style={parentDivStyle}>
-							<Title> SSSH super secure shell </Title>
+						<div style={parentDivStyle} id={"here"}>
 
-							<Container>
-								<Section>
+
+							<Layout2>
+								<Title size={50}> SSSH super secure shell </Title>
+								<Layout2 side={'width'}>
 									<ServerSection onAddClick={() => this.onAddServer()}
-									               onShowClick={() => this.setState({ showList: 'servers' })}> </ServerSection>
-
-								</Section>
-
-								<Section>
+									               onShowClick={() => this.setState({ showList: 'servers' })}/>
 									<KeysSection onAddClick={() => this.onAddKey()}
-									             onShowClick={() => this.setState({ showList: 'keys' })}> </KeysSection>
-								</Section>
+									             onShowClick={() => this.setState({ showList: 'keys' })}/>
+								</Layout2>
 
-							</Container>
+								<Layout2 side={'width'}>
+									<PluginSection onShowClick={() => this.setState({ showList: 'plugins' })}/>
+									<div>
+
+									</div>
+								</Layout2>
+							</Layout2>
 
 						</div>
 

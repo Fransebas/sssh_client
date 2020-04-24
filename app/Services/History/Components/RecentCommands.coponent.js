@@ -13,6 +13,11 @@ import { Input } from '../../../components/BuildingBlocks/GUI/Input';
 import { Subtitle } from '../../../components/BuildingBlocks/GUI/Subtitle';
 import { FastList } from '../../../components/BuildingBlocks/AbstractionLayer/List';
 import ResizeObserver from 'react-resize-observer';
+import { IOChannelWrapper } from '../../../NonReduxServices/SSH/SSSHClient';
+
+import ResizeSensor from 'css-element-queries/src/ResizeSensor';
+
+import Measure from 'react-measure';
 
 const parentDiv = {
 	width: '100%',
@@ -50,10 +55,17 @@ class RecentCommands extends Component<RecentCommandsProps, RecentCommandsState>
 		};
 	}
 
+	onChannelOpen(channel: IOChannelWrapper) {
+		const { dispatch } = this.props;
+		channel.onInput((rawCmd) => {
+			dispatch(recentCommands.dispatchActions().processCommands(rawCmd));
+		});
+	}
 
 	componentDidMount() {
 		const { dispatch } = this.props;
-		dispatch(recentCommands.dispatchActions().gettingCommands());
+		dispatch(recentCommands.dispatchActions().gettingCommands((channel) => this.onChannelOpen(channel)));
+
 	}
 
 	OnCommandClick(command) {
@@ -104,32 +116,44 @@ class RecentCommands extends Component<RecentCommandsProps, RecentCommandsState>
 
 
 		return (
-			<div style={{
-				width: '100%',
-				height: '100%',
-				position: 'relative'
-			}}>
-				<ResizeObserver onResize={({ width, height }) => this.setState({ width, height })}> </ResizeObserver>
+			<Measure
+				bounds
+				onResize={contentRect => {
+					this.setState({
+						width : contentRect.bounds.width,
+						height : contentRect.bounds.height,
+					});
+				}}
+			>
+				{({ measureRef }) => (
+					<div id={'tamales'} style={{
+						width: '100%',
+						height: '100%',
+						position: 'relative'
+					}} ref={measureRef}>
 
-				<HorizontalLayout style={{
-					height: 35
-				}}>
-					<CIconButton flex={0} type={'back'} onClick={onBack}/>
-					{header}
-					<CIconButton flex={0} type={'search'} onClick={() => this.setState({ searching: !searching })}/>
-				</HorizontalLayout>
+						<HorizontalLayout style={{
+							height: 35
+						}}>
+							<CIconButton flex={0} type={'back'} onClick={onBack}/>
+							{header}
+							<CIconButton flex={0} type={'search'} onClick={() => this.setState({ searching: !searching })}/>
+						</HorizontalLayout>
 
-				<div style={{
-					height: height - 35,
-					width
-				}}>
-					<FastList elementSize={25} elements={DOMCommands} reverse={true}> </FastList>
-				</div>
+						<div style={{
+							height: height - 35,
+							width: '100%',
+						}}>
+							<FastList elementSize={25} elements={DOMCommands} reverse={true}> </FastList>
+						</div>
 
-				{/*<div style={parentDiv}>*/}
-				{/*{DOMCommands}*/}
-				{/*</div>*/}
-			</div>
+						{/*<div style={parentDiv}>*/}
+						{/*{DOMCommands}*/}
+						{/*</div>*/}
+					</div>
+				)}
+
+			</Measure>
 		);
 	}
 }

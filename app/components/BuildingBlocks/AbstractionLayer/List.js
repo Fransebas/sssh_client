@@ -1,12 +1,9 @@
 import React, { Component } from 'react';
-import { connect } from 'react-redux';
 import { VariableSizeList } from 'react-window';
-import AutoSizer from 'react-virtualized-auto-sizer';
-import { Theme } from '../../../Themes/Themes';
-import type { CommandModel, ComponentInterface } from '../../../Models/model.utils';
+import type { ComponentInterface } from '../../../Models/model.utils';
 
-import ReactList from 'react-list';
 import ResizeObserver from 'react-resize-observer';
+import Measure from 'react-measure';
 
 const Row = (elements: any, reverse: boolean = false) => ({ index, style }) => {
 	var i = !reverse ? index : elements.length - index - 1;
@@ -63,18 +60,31 @@ export class FastList extends React.Component<FastListProps, any> {
 		// 	/>
 		// );
 		return (
-			<>
-				<ResizeObserver onResize={(rect) => {
-					this.setState({ width: rect.width, height: rect.height });
-				}}> </ResizeObserver>
-				<VariableSizeList
-					itemCount={elements.length}
-					height={height}
-					width={width}
-					itemSize={getSize}>
-					{Row(elements, reverse)}
-				</VariableSizeList>
-			</>
+			<Measure
+				bounds
+				onResize={contentRect => {
+					this.setState({
+						width: contentRect.bounds.width,
+						height: contentRect.bounds.height
+					});
+				}}
+			>
+				{({ measureRef }) => (
+					<div style={{
+						width: '100%',
+						height: '100%',
+						position: 'relative'
+					}} ref={measureRef}>
+						<VariableSizeList
+							itemCount={elements.length}
+							height={height}
+							width={width}
+							itemSize={getSize}>
+							{Row(elements, reverse)}
+						</VariableSizeList>
+					</div>
+				)}
+			</Measure>
 		);
 	}
 }

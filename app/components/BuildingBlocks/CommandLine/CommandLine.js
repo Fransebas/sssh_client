@@ -109,6 +109,7 @@ class CommandLine extends React.Component<CommandLineProps, any> {
 	}
 
 	onResize() {
+		this.xterm && this.xterm.fit();
 	}
 
 

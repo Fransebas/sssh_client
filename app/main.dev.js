@@ -1,5 +1,4 @@
 /* eslint global-require: off */
-
 /**
  * This module executes inside of electron's main process. You can start
  * electron renderer process from here and communicate with the other processes
@@ -87,7 +86,9 @@ app.on('ready', async () => {
 		await installExtensions();
 	}
 
-	globalShortcut.register('CmdOrCtrl+R', () => {});
+
+	//globalShortcut.register('CmdOrCtrl+R', () => {});
+
 
 	mainWindow = new BrowserWindow({
 		showServerCreation: false,
@@ -95,11 +96,14 @@ app.on('ready', async () => {
 		height: 728,
 		webPreferences: {
 			nodeIntegrationInWorker: true,
-			nodeIntegration: true
+			nodeIntegration: true,
+			allowRunningInsecureContent : true,
+			sandbox : false
 		}
 	});
+	//mainWindow.loadURL(`file://${__dirname}/app.html`);
+	mainWindow.loadFile(`${__dirname}/app.html`);
 
-	mainWindow.loadURL(`file://${__dirname}/app.html`);
 
 	// @TODO: Use 'ready-to-showServerCreation' event
 	//        https://github.com/electron/electron/blob/master/docs/api/browser-window.md#using-ready-to-show-event

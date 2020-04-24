@@ -8,7 +8,7 @@ import type { ComponentInterface } from '../../../../Models/model.utils';
 
 
 export interface Layout2Props extends ComponentInterface {
-
+	side?: "height" | "width";
 }
 
 export interface Layout2State {
@@ -27,14 +27,23 @@ export class Layout2 extends React.Component<Layout2Props, Layout2State> {
 
 
 	render() {
-		const { children, style = {} } = this.props;
+		const { side = "height", children, style = {} } = this.props;
 		const { width, height } = this.state;
+
+		if (side !== "height" && side !== "width"){
+			throw "Invalid option";
+		}
+
+		var sizes = {
+			width,
+			height
+		};
 
 		var children2 = children;
 		if (!Array.isArray(children2))
 			children2 = [children2];
 
-		var sizeLeft = height;
+		var sizeLeft = sizes[side];
 		children2.forEach((element: JSX.Element) =>  {
 			var s = 1;
 			if (element.props && element.props.size){
@@ -66,14 +75,24 @@ export class Layout2 extends React.Component<Layout2Props, Layout2State> {
 				}
 				size = sizeLeft*(w/weight);
 			}
+
+			var style2 = {};
+			if (side === "width"){
+				style2["float"] = "left";
+			}
+
 			return <div className="item" style={{
-				height : size
+				[side] : size,
+					...style2
 			}}> {element} </div>;
 		});
 
+
 		return (
 			<div {...this.props} style={{
-				height: '100%',
+				// [side]: '100%',
+				height : "100%",
+				witdh : "100%",
 				position:"relative",
 				...style,
 			}}>

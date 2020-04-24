@@ -18,6 +18,10 @@ export const ssh : Service = {
 export class SSHModule extends CModule {
 	name = 'ssh';
 
+	init(API){
+		this.hasRootComponent = false;
+	}
+
 	getName() : string {
 		return this.name;
 	}

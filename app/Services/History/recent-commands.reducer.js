@@ -16,7 +16,7 @@ const localCommandChange = (state, action) => {
 
 const recentCommandReducer = (state = initialState, action) => {
 	switch (action.type) {
-		case recentCommandsConstants.RC_RECEIVING_COMMANDS_FULFILLED:
+		case recentCommandsConstants.PROCESS_CMD:
 			return {
 				...state,
 				commands: state.commands.concat(action.commands)

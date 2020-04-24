@@ -2,6 +2,10 @@ import filesReducer, {initialState} from './SFTP.reducer';
 import { filesConstants } from './SFTP.constants';
 import { filesActions } from './SFTP.actions';
 import { CModule } from '../types';
+import { Element } from 'react';
+import ProcessStatusC from '../ProcessStatus/Components/ProcessStatus.component';
+
+import FilesComponent from "./Components/Files/Files";
 
 const service = {
 	name: 'files',
@@ -18,6 +22,10 @@ export class Files extends CModule {
 
 	getName() : string {
 		return this.name;
+	}
+
+	rootComponent() : Element {
+		return FilesComponent
 	}
 
 	reduce(state :any, action : any) : any {

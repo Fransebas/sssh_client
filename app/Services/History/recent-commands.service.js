@@ -5,11 +5,6 @@ import { FilesManager } from '../../NonReduxServices/DirectoriesManager/FilesMan
 
 
 export const rCommandsService = {
-    gettingCommands: (data : string) => {
-        var commands = JSON.parse(data);
-        commands.map(a => new Command(a));
-        return commands;
-    },
 	getLocalCommand : async () => {
 		return await commandsDatabase.getCommands();
 	},

@@ -1,20 +1,17 @@
 // @flow
+//require('module').globalPaths.push("/Users/fransebas/Documents/aux");
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 
-import Man from '../../Services/Man/Components/Man';
-import Files from '../../Services/SFTP/Components/Files/Files';
-import XTerm from '../../Services/Terminal/Components/XTerm';
 import { Container, Section, Bar } from 'react-simple-resizer';
 import terminal from '../../Services/Terminal';
 import TopBar from '../TopBar/TopBar';
-import { CTab, Screen } from '../BuildingBlocks/Screen/Screen';
 import { Theme } from '../../Themes/Themes';
-import TextEditor from '../../Services/TextEditor/Components/TextEditor';
 import ResizeObserver from 'react-resize-observer';
-import RecentCommandsMenu from '../../Services/History/Components/RecentCommandMenu';
-import CommandListMenu from '../../Services/CommandList/Components/CommandListMenu.component';
-
+import GoldenLayoutWrapper from '../GoldenLayoutWrapper/GoldenLayoutWrapper';
+import { store } from '../../index';
+import { GoldenLayoutComponent } from '../GoldenLayoutWrapper/GoldenLayoutComponent';
+import { goldenLayoutSingleton } from '../../NonReduxServices/GoldenLayout/GoldenLayoutSingleton';
 
 const styleFull = {
 	height: '100%',
@@ -27,7 +24,12 @@ const barStyle = {
 	cursor: 'col-resize'
 };
 
+
+
+
 class MainScreen extends Component {
+
+	reference;
 
 	constructor(props) {
 		super(props);
@@ -35,6 +37,7 @@ class MainScreen extends Component {
 			width: 600,
 			height: 600
 		};
+
 	}
 
 	onTerminalResize() {
@@ -43,6 +46,7 @@ class MainScreen extends Component {
 	}
 
 	render() {
+		const { height } = this.state;
 		var barSize = 1;
 		return (
 			<div style={{
@@ -53,62 +57,24 @@ class MainScreen extends Component {
 					this.setState({ width: rect.width, height: rect.height });
 				}}> </ResizeObserver>
 
-				<TopBar> </TopBar>
+				<div style={{
+					height: 25
+				}}>
+					<TopBar> </TopBar>
+				</div>
 
-				<Container style={{
-					height: this.state.height - 26,
-					width: '100%'
-				}} afterResizing={() => this.onTerminalResize()}>
-
-					<Section style={styleFull} defaultSize={300} disableResponsive={false}>
-						<Files> </Files>
-					</Section>
-					<Bar size={barSize} style={barStyle}/>
-
-
-					<Section>
-						<Container vertical={true} style={styleFull} afterResizing={() => this.onTerminalResize()}>
-							<Section>
-
-								<XTerm>
-								</XTerm>
-
-							</Section>
-							<Bar size={barSize} style={barStyle}/>
-
-							<Section>
-								<Screen style={{
-									backgroundColor: Theme.plugin.backgroundColor,
-									color: Theme.plugin.color
-								}}>
-									<CTab name={'Manual'}>
-										<Man> </Man>
-									</CTab>
-									<CTab name={'Editor'}>
-										<TextEditor>
-
-										</TextEditor>
-									</CTab>
-								</Screen>
-							</Section>
-
-						</Container>
-					</Section>
-					<Bar size={barSize} style={barStyle}/>
-
-					<Section defaultSize={200} disableResponsive={false}>
-						<Container vertical={true} style={styleFull}>
-							<Section>
-								<RecentCommandsMenu> </RecentCommandsMenu>
-							</Section>
-							<Bar size={barSize} style={barStyle}/>
-							<Section>
-								<CommandListMenu> </CommandListMenu>
-							</Section>
-						</Container>
-					</Section>
-
-				</Container>
+				<GoldenLayoutWrapper context/>
+				<GoldenLayoutComponent
+					htmlAttrs={{ style: { height: height - 25, width: "100%" } }}
+					config={goldenLayoutSingleton.getConfig()}
+					registerComponents={layout => {
+						var components = goldenLayoutSingleton.getComponents();
+						for (var name in components){
+							var component = components[name];
+							layout.registerComponent(name, component);
+						}
+					}}
+				> </GoldenLayoutComponent>
 			</div>
 		);
 

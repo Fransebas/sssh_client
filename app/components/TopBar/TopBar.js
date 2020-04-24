@@ -15,7 +15,7 @@ import type { SessionModel } from '../../Models/Session';
 
 
 var divStyle = {
-	height: '25px',
+	height: '100%',
 	width: '100%',
 	display: 'flex',
 	justifyContent: 'space-between',

@@ -1,4 +1,4 @@
-import { createSSSHAction, createStandardAction } from '../utils';
+import { createStandardAction } from '../utils';
 import { sshService } from './ssh.service';
 import { sshConstants } from './ssh.constants';
 import { Server } from '../../Models/Server';

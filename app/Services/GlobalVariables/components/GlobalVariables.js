@@ -1,11 +1,11 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { Input } from '../BuildingBlocks/GUI/Input';
-import { CIconButton } from '../BuildingBlocks/GUI/IconButton';
-import { Subtitle } from '../BuildingBlocks/GUI/Subtitle';
+import { Input } from '../../../components/BuildingBlocks/GUI/Input';
+import { CIconButton } from '../../../components/BuildingBlocks/GUI/IconButton';
+import { Subtitle } from '../../../components/BuildingBlocks/GUI/Subtitle';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 
-import globalVariables from '../../Services/GlobalVariables'
+import globalVariables from '../index'
 
 const divStyle = {
 	//height: "25px",

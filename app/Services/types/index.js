@@ -1,4 +1,5 @@
 import { API } from '../../NonReduxServices/API/API';
+import { Element } from 'react';
 
 export interface Service {
 	name: string;
@@ -16,6 +17,8 @@ type actions = { [name] : () => any } ;
 export class CModule {
 
 	foreignModuleConstants;
+
+	hasRootComponent = true;
 
 	constructor(API){
 		this.API = API;
@@ -59,6 +62,16 @@ export class CModule {
 	 * */
 	apiReduce(state :any, action : any) : any {
 		return state;
+	}
+
+	/**
+	 * Returns the root component that the user chan choose to show
+	 * */
+	rootComponent() : Element {
+		if (this.hasRootComponent)
+			throw `${this.getName()} is component-less e.e`;
+		else
+			console.log(`No root component implemented in ${this.getName()}`);
 	}
 
 	/**

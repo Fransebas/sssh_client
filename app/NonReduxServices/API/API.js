@@ -5,9 +5,15 @@ import { CModule } from '../../Services/types';
 export class API {
 
 	serviceName:string;
+	createSSSHAction;
+	sshClient;
+	components = {};
 
-	constructor(serviceName){
-		this.serviceName = serviceName;
+	constructor(createSSSHAction, sshClient){
+		//this.serviceName = serviceName;
+		this.createSSSHAction = createSSSHAction;
+		this.sshClient = sshClient;
+
 	}
 
 	getFileManager() : FilesManager {

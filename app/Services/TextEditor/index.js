@@ -5,6 +5,9 @@ import { CModule } from '../types';
 import terminalReducer from '../Terminal/terminal.reducer';
 import { terminalConstants } from '../Terminal/terminal.constants';
 import { terminalActions } from '../Terminal/terminal.actions';
+import { Element } from 'react';
+
+import TextEditorComponent from "./Components/TextEditor";
 
 const textEditor = {
 	name: 'textEditor',
@@ -28,6 +31,10 @@ export class TextEditor extends CModule {
 
 	getName() : string {
 		return this.name;
+	}
+
+	rootComponent() : Element {
+		return TextEditorComponent
 	}
 
 	reduce(state :any, action : any) : any {

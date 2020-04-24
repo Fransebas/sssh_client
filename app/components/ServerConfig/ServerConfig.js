@@ -7,7 +7,7 @@ import ChevronRight from '@material-ui/core/SvgIcon/SvgIcon';
 import { Theme } from '../../Themes/Themes';
 import { SelectableItem } from '../BuildingBlocks/GUI/SelectableItem';
 import { Title } from '../BuildingBlocks/GUI/Title';
-import GlobalVariables from '../GlobalVariables/GlobalVariables';
+import GlobalVariables from '../../Services/GlobalVariables/components/GlobalVariables';
 import { CIconButton } from '../BuildingBlocks/GUI/IconButton';
 import ProcessStatusC from '../../Services/ProcessStatus/Components/ProcessStatus.component';
 

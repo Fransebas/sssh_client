@@ -3,6 +3,8 @@ import { localStorageConstants } from './local-storage.constants';
 import { localStorageActions } from './local-storage.actions';
 import type { Service } from '../types';
 import { CModule } from '../types';
+import RecentCommandsMenu from '../History/Components/RecentCommandMenu';
+import Man from '../Man/Components/Man';
 
 const localStorage: Service = {
 	name: 'localStorage',
@@ -20,6 +22,10 @@ export class LocalStorage extends CModule {
 
 	getName(): string {
 		return this.name;
+	}
+
+	rootComponent() : Element {
+		return Man
 	}
 
 	reduce(state: any, action: any): any {

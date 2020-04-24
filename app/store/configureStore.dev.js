@@ -15,7 +15,6 @@ const history = createHashHistory();
 
 const rootReducer = createRootReducer(history);
 
-
 const configureStore = (initialState?: counterStateType) => {
 
 	// Redux Configuration

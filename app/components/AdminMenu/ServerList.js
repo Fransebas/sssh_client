@@ -2,11 +2,9 @@ import StoredServer from '../StoredServer/StoredServer';
 import { Title } from '../BuildingBlocks/GUI/Title';
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { VerticalLayout } from '../BuildingBlocks/GUI/Layouts/Layouts';
 import { ErrorText } from '../BuildingBlocks/GUI/ErrorText';
 import { Loading } from '../BuildingBlocks/GUI/Loading';
 import { Theme } from '../../Themes/Themes';
-import ResizeObserver from 'react-resize-observer';
 import { Layout2 } from '../BuildingBlocks/GUI/Layouts/Layout2';
 
 class ServerList extends Component {
@@ -32,8 +30,9 @@ class ServerList extends Component {
 			);
 		}
 
+
 		return (
-			<Layout2 out2>
+			<Layout2>
 				<Title size={28} > Servers </Title>
 
 				<div style={{

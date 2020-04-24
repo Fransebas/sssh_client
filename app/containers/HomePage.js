@@ -12,6 +12,8 @@ export default class HomePage extends Component<Props> {
 
 	render() {
 
+		console.log("CONTEXT", this.context);
+
 
 		return (
 			<div style={{

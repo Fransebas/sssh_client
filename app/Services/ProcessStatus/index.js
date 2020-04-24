@@ -5,6 +5,8 @@ import { Constants } from '../../reducers/Utils';
 import { initialState } from './ProcessStatus.reducer';
 import { processStatusService } from './ProcessStatus.service';
 import processStatusReducer from './ProcessStatus.reducer';
+import { Element } from 'react';
+import ProcessStatusC from './Components/ProcessStatus.component';
 
 export class ProcessStatus extends CModule {
 	name = 'processStatus';
@@ -14,6 +16,10 @@ export class ProcessStatus extends CModule {
 
 	getName() : string {
 		return this.name;
+	}
+
+	rootComponent() : Element {
+		return ProcessStatusC
 	}
 
 	reduce(state :any, action : any) : any {
@@ -30,7 +36,7 @@ export class ProcessStatus extends CModule {
 
 	dispatchActions() {
 		return {
-			getProcess: createStandardAction(processStatusService.getProcess, ProcessStatus.constants, 'PS_GET', 'processList')
+			getProcess: () => createStandardAction(processStatusService.getProcess, ProcessStatus.constants, 'PS_GET', 'processList')
 		};
 	}
 

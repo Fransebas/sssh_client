@@ -3,6 +3,8 @@ import { globalVariablesConstants } from './global-variables.constants';
 import { globalVariablesActions } from './global-variables.actions';
 import { CModule } from '../types';
 
+import { GlobalVariables as GlobalVariablesComponent } from "./components/GlobalVariables"
+
 export const globalVariables = {
 	name: 'globalVariables',
 	reducer: globalVariablesReducer,
@@ -18,6 +20,10 @@ export class GlobalVariables extends CModule {
 
 	getName(): string {
 		return this.name;
+	}
+
+	rootComponent() : Element {
+		return GlobalVariablesComponent;
 	}
 
 	reduce(state: any, action: any): any {

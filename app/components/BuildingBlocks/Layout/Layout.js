@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import {FileModel} from "../../../Models/FileModel";
 import {commandsActions} from "../../../Services/index";
 import Icon from '@material-ui/core/Icon';
-import './FlatFile.css'
+//import './FlatFile.css'
 
 const childStyle = {
     paddingLeft : "10px",

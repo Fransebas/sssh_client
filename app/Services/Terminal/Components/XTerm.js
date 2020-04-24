@@ -12,14 +12,17 @@ import terminal from '../../../Services/Terminal';
 import { sshClient } from '../../../Services/utils';
 import { terminalList } from '../../../NonReduxServices/TerminalKeeper/TerminalKeeper';
 import { erase, LogTime } from '../../../DebugUtils';
+import { IOChannelWrapper } from '../../../NonReduxServices/SSH/SSSHClient';
 
 
 class XTerm extends React.Component {
-	xterm : Terminal;
+	xterm: Terminal;
 	container: JSX.Element;
+	terminalChannel = null;
+	resizeChannel = null;
 
 	constructor(props, context) {
-		console.log("XTerm constructor");
+		console.log('XTerm constructor');
 		super(props, context);
 		this.state = {
 			isFocused: false
@@ -33,17 +36,18 @@ class XTerm extends React.Component {
 	}
 
 
-	async init(){
+	async init() {
 		// TODO this only work once
 		this.sshClient = sshClient;
-		this.xterm = new Terminal();
+		this.xterm = new Terminal({
+			fontFamily: 'Ubuntu Mono, courier-new, courier, monospace'
+		});
 
 		this.xterm.open(this.container);
 
 		this.xterm.on('data', this.onInput);
 		this.xterm.on('resize', this.onResize);
 
-		console.log("How many?");
 		this.xterm.attachCustomKeyEventHandler((e) => {
 			// Ctrl + Shift + C
 			if (e.ctrlKey && e.shiftKey && (e.keyCode == 3)) {
@@ -57,21 +61,32 @@ class XTerm extends React.Component {
 			}
 		});
 
-		console.log("yoh");
-		await this.sshClient.openChannel('terminal', (data) => {
-			this.xterm.write(data);
+		await this.sshClient.openChannel('terminal', (channel) => {
+			this.terminalChannel = channel;
+			this.terminalChannel.onInput((data) => {
+				this.xterm.write(data);
+			});
 		});
-		await this.sshClient.openChannel("terminal.resize", () => {});
+		await this.sshClient.openChannel('terminal.resize', (channel) => {
+			this.resizeChannel = channel;
+		});
+	}
+
+	onPWDChannel(channel: IOChannelWrapper) {
+		console.log('89281');
+		const { dispatch } = this.props;
+		channel.onInput((pwd) => {
+			dispatch(terminal.dispatchActions().processPWD(pwd));
+		});
 	}
 
 
-
 	componentDidMount() {
-		const {dispatch} = this.props;
+		const { dispatch } = this.props;
 		//this.xterm = terminalList.link('abc', this.container);
 		this.init().then();
 
-		dispatch(terminal.dispatchActions().gettingPWD());
+		dispatch(terminal.dispatchActions().gettingPWD((channel) => this.onPWDChannel(channel)));
 
 		if (this.props.addons) {
 			this.props.addons.forEach(s => {
@@ -157,24 +172,23 @@ class XTerm extends React.Component {
 	}
 
 	onInput = data => {
-		if (sshClient.isConnected)
-			sshClient.sendInChannel('terminal', data);
+		this.terminalChannel && this.terminalChannel.write(data);
 		this.props.onInput && this.props.onInput(data);
 	};
 
 	onResize() {
 		// Send a socket message here of a resize
-		console.log("Xterm resize");
 		if (this.xterm) {
 			this.xterm.fit();
-			console.log("Xterm resize2");
-			sshClient.sendRequest('terminal.resize', JSON.stringify({
-				X: this.container.clientWidth,
-				Y: this.container.clientHeight,
-				Cols: this.xterm.cols,
-				Rows: this.xterm.rows
-			}));
-
+			this.resizeChannel && this.resizeChannel.write(
+				JSON.stringify({
+					X: this.container.clientWidth,
+					Y: this.container.clientHeight,
+					Cols: this.xterm.cols,
+					Rows: this.xterm.rows
+				})
+			);
+			//sshClient.sendRequest('terminal.resize', );
 			//this.xterm.resize(Math.round(this.xterm.cols), Math.round(this.xterm.rows));
 		}
 	}

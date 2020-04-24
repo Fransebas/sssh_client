@@ -3,6 +3,9 @@ import { terminalConstants } from './terminal.constants';
 import { CModule } from '../types';
 import { createSSSHAction, sshClient } from '../utils';
 
+import { Element } from 'react';
+import XTerm from './Components/XTerm';
+
 
 export class Terminal extends CModule {
 	name = 'terminal';
@@ -10,6 +13,10 @@ export class Terminal extends CModule {
 	static PUBLIC_INTERFACE = {
 		PWD: 'PWD',
 	};
+
+	rootComponent() : Element {
+		return XTerm
+	}
 
 	getName() : string {
 		return this.name;
@@ -31,7 +38,7 @@ export class Terminal extends CModule {
 
 	apiReduce(state, action) : any {
 		switch (action.type) {
-			case terminalConstants.TERM_RECEIVING_PWD_FULFILLED:
+			case terminalConstants.PWD_PROCESSED:
 				return {
 					...state,
 					pwd: action.pwd
@@ -40,10 +47,13 @@ export class Terminal extends CModule {
 				return state
 		}
 	}
-
+//
 	dispatchActions() {
 		return {
-			gettingPWD: () => createSSSHAction(this.gettingPWD, 'terminal.pwd', sshClient, terminalConstants, 'TERM_RECEIVING_PWD', 'pwd'),
+			gettingPWD: (f) => createSSSHAction(f, 'terminal.pwd', sshClient, terminalConstants, 'TERM_RECEIVING_PWD', 'pwd'),
+			processPWD: (pwd) => {
+				return { type: terminalConstants.PWD_PROCESSED, pwd };
+			},
 			write: (command) => {
 				return { type: terminalConstants.NEW_COMMAND, command };
 			},

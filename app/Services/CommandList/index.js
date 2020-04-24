@@ -3,6 +3,9 @@ import commandListReducer, { initialState } from './CommandsList.reducer';
 import { commandListActions, commandsListConstants } from './CommandList.service';
 import { CModule } from '../types';
 
+import CommandListMenu from './Components/CommandListMenu.component';
+
+
 export const commandList: Service = {
 	name: 'commandsList',
 	reducer: commandListReducer,
@@ -34,6 +37,10 @@ export class CommandList extends CModule {
 
 	getInitialState() : any {
 		return initialState;
+	}
+
+	rootComponent() : Element {
+		return CommandListMenu
 	}
 
 

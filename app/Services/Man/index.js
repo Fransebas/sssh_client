@@ -3,6 +3,9 @@ import manReducer, { initialState } from './Man.reducer';
 import { manActions, manConstants, manService } from './Man.service';
 import { createStandardAction, sshClient } from '../utils';
 import { Constants } from '../../reducers/Utils';
+import { Element } from 'react';
+
+import ManComponent from "./Components/Man";
 
 const man: Service = {
 	name: 'man',
@@ -29,6 +32,10 @@ export class Man extends CModule {
 
 	getName(): string {
 		return this.name;
+	}
+
+	rootComponent() : Element {
+		return ManComponent;
 	}
 
 	reduce(state: any, action: any): any {

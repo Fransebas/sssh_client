@@ -19,6 +19,7 @@ class FlowControl extends React.Component<ValidateNewServerProps, any> {
 
 	componentWillMount() {
 		const { dispatch } = this.props;
+		console.log("CONTEXT", this.context);
 		if (this.props.state === SSH_STATES.VALID_KEY){
 			dispatch(ssh.dispatchActions().startConnection());
 		}
@@ -73,6 +74,7 @@ function mapStateToProps(state) {
 }
 
 export default connect(mapStateToProps)(FlowControl);
+//export default connect(mapStateToProps)(FlowControl);
 
 
 

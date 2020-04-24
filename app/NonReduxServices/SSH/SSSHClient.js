@@ -4,9 +4,9 @@ import { HostKey, KnownHosts } from '../KnownHosts';
 
 import * as http from 'http';
 import { Callback } from '../WorkerVirtualizer/WorkerVirtualizer';
-import { Server } from '../../Models/Server';
 import { SSHConfig } from '../../Models/SSHConfig';
-import { LogTime } from '../../DebugUtils';
+
+const Denque = require("denque");
 
 var util = require('util');
 
@@ -16,8 +16,7 @@ export class VerifyResonse {
 }
 
 
-
-export class SSSHClient implements SSSH{
+export class SSSHClient implements SSSH {
 	// TODO: handle errors
 
 
@@ -42,7 +41,7 @@ export class SSSHClient implements SSSH{
 		return this._isConnected;
 	}
 
-	init(server){
+	init(server) {
 		this.options = SSHConfig.FromServer(server);
 	}
 
@@ -225,7 +224,7 @@ export class SSSHClient implements SSSH{
 			// i.e. shell, exec, etc..
 			// but I'm going to use sell because only receives one argument namely the function
 
-			this.conn.exec("request&" + tag, (err, channel) => {
+			this.conn.exec('request&' + tag, (err, channel) => {
 				// console.log('channel created', { err, channel });
 				channel.on('data', (data) => {
 					//console.log("message  recieved", { tag, data });
@@ -241,24 +240,35 @@ export class SSSHClient implements SSSH{
 
 	// returns the channel to make subsequent write calls and send data
 	// the tag is the desired action we want to call in the server
-	_openChannel(tag: string, f: (string) => void) {
-		// TODO: handle errors
-		let received = false;
-		return new Promise((resolve, reject) => {
-			this.conn.exec("channel&" +tag, (err, channel) => {
-				channel.on('data', (data) => {
-					const encoder = new util.TextDecoder();
-					data = encoder.decode(data);
-					f(data);
-					//this.packageAssembler.addPackage(JSON.parse(data), f);
-					if (!received) {
-						received = true;
-						resolve(received);
-					}
-				});
-				// the tag represent the action we want to activate on the server
-				this.channels[tag] = channel;
-			});
+	_openChannel(tag: string,
+	             onReadyWriting: () => void = () => {},
+	             ef: (string) => void = () => {},
+	) {
+		this.conn.exec('channel&' + tag, (err, channel) => {
+			if (err)
+				ef(err);
+			else {
+				onReadyWriting && onReadyWriting(new IOChannelWrapper(channel));
+
+				// channel.on('data', (data) => {
+				// 	const encoder = new util.TextDecoder();
+				// 	data = encoder.decode(data);
+				// 	f(data);
+				// 	//this.packageAssembler.addPackage(JSON.parse(data), f);
+				// 	if (!received) {
+				// 		received = true;
+				// 		resolve(received);
+				// 	}
+				// });
+				//
+				// channel.on('close', (code, signal) => {
+				// 	ef({ code, signal });
+				// 	// Remove tag
+				// 	this.channels[tag] = null;
+				// });
+				// // the tag represent the action we want to activate on the server
+				// this.channels[tag] = channel;
+			}
 		});
 	}
 
@@ -266,15 +276,18 @@ export class SSSHClient implements SSSH{
 	// Opens a communication channel with the server,
 	// If the connection isn't stablished it stores the information to later initialization
 	// the tag is the desired action we want to call in the server
-	async openChannel(tag: string, f : () => void): Promise<any> {
-		if (tag in this.channels)
-			return;
+	openChannel(tag: string,
+	                  onChannel: () => void = () => {
+	                  },
+	                  onError: () => void = () => {
+	                  }
+	) {
 		// If we haven't establish a connection, store the request for later initialization
 		// else just do the connection
 		if (this.isConnected()) {
-			await this._openChannel(tag, f);
+			this._openChannel(tag, onChannel, onError);
 		} else {
-			this.pendingConnections.push({ tag, f });
+			this.pendingConnections.push({ tag, onChannel });
 		}
 	}
 
@@ -287,24 +300,63 @@ export class SSSHClient implements SSSH{
 		// this should only happen onece and shouldn't take more than 2 seconds
 		for (let i = 0; i < this.pendingConnections.length; i++) {
 			var channelReq = this.pendingConnections[i];
-			await this._openChannel(channelReq.tag, channelReq.f);
+			await this._openChannel(channelReq.tag, channelReq.onChannel);
 		}
 		this.pendingConnections = [];
 	}
 
-	close(){
+	close() {
 		this.channels = {};
 		this.conn = null;
 	}
 
 
-	sendInChannel(tag: string, data: string) {
-		if (tag in this.channels) {
-			this.channels[tag].write(data);
-		} else {
-			console.log('this.channels', this.channels);
-			console.log(`channel ${tag} not in map`);
+	// sendInChannel(tag: string, data: string) {
+	// 	if (tag in this.channels) {
+	// 		this.channels[tag].write(data);
+	// 	} else {
+	// 		console.log('this.channels', this.channels);
+	// 		console.log(`channel ${tag} not in map`);
+	// 	}
+	// }
+}
+
+export class IOChannelWrapper {
+	channel;
+	queue = new Denque();
+	inputFunction = null;
+
+	constructor(channel) {
+		channel.on('data', (data) => {
+			if (this.inputFunction){
+				const encoder = new util.TextDecoder();
+				data = encoder.decode(data);
+				this.inputFunction(data);
+			} else {
+				this.queue.push(data);
+			}
+
+		});
+		this.channel = channel;
+	}
+
+	write(data: string) {
+		this.channel.write(data);
+	}
+
+	onInput(f: (data: string) => void) {
+		// TODO: I have some multithread worries, but maybe I shouldn't worry because of V8 js
+		while (!this.queue.isEmpty()){
+			var d = this.queue.pop();
+			f(d);
 		}
+		this.inputFunction = f;
+	}
+
+	onClose(f: (data: string) => void) {
+		this.channel.on('close', (code, signal) => {
+			f({ code, signal });
+		});
 	}
 }
 
