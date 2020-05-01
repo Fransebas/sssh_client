@@ -4,7 +4,9 @@ import GoldenLayout from "golden-layout";
 import "golden-layout/src/css/goldenlayout-base.css";
 import "golden-layout/src/css/goldenlayout-dark-theme.css";
 import { ReactReduxContext } from 'react-redux';
-import Provider from 'react-redux/es/components/Provider';
+import { Provider } from 'react-redux';
+
+import { goldenLayoutSingleton } from "../../NonReduxServices/GoldenLayout/GoldenLayoutSingleton"
 
 export class GoldenLayoutComponent extends React.Component {
 	state = {};
@@ -59,6 +61,7 @@ export class GoldenLayoutComponent extends React.Component {
 			this.props.config || {},
 			this.containerRef.current
 		);
+		goldenLayoutSingleton.setInstance(this.goldenLayoutInstance);
 		if (this.props.registerComponents instanceof Function) {
 
 			var wrap = {

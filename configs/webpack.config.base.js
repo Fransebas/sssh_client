@@ -6,9 +6,14 @@ import path from 'path';
 import webpack from 'webpack';
 import { dependencies } from '../package.json';
 
+
+
 const MonacoWebpackPlugin = require('monaco-editor-webpack-plugin');
 const WorkerPlugin = require('worker-plugin');
 //loader: "file-loader",
+
+//console.log("dependencies",dependencies)/;
+
 export default {
 	externals: [
 		...Object.keys(dependencies || {}),

@@ -24,8 +24,9 @@ import { Layout2 } from '../BuildingBlocks/GUI/Layouts/Layout2';
 
 import PluginSection from './Plugins/PluginSection';
 
-import { pluginLoaderSingleton } from '../../NonReduxServices/Plugins/Plugins'
+import { modulesSingleton } from '../../NonReduxServices/Modules/Modules'
 import PluginList from './Plugins/PluginList';
+import Plugins from '../../Services/Plugins';
 
 const parentDivStyle = {
 	padding: '20px',
@@ -152,6 +153,8 @@ class AdminMenu extends Component {
 		const { dispatch } = this.props;
 		dispatch(localStorage.dispatchActions().getServers());
 		dispatch(localStorage.dispatchActions().getKeys());
+
+		dispatch(Plugins.dispatchActions().load());
 	}
 
 	hideModal() {

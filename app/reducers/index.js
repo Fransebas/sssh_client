@@ -51,7 +51,7 @@ import { Layout2 } from '../components/BuildingBlocks/GUI/Layouts/Layout2.js';
 import Modal from '../components/BuildingBlocks/Modal/Modal.js';
 import { ButtonModal } from '../components/BuildingBlocks/Modal/modal-variants.js';
 import { Session } from '../components/BuildingBlocks/Session/Session.js';
-import { pluginLoaderSingleton } from '../NonReduxServices/Plugins/Plugins';
+import { modulesSingleton } from '../NonReduxServices/Modules/Modules';
 import { goldenLayoutSingleton } from '../NonReduxServices/GoldenLayout/GoldenLayoutSingleton';
 
 
@@ -63,43 +63,34 @@ var Components = [{ Layout }, { InputManager }, { CommandLine }, { HistoryContro
 
 // end of imports for plugins
 
-/**
- * This reducer makes the state returns to the default values
- * */
-function generalReducer(state, action, initialState) {
-	switch (action.type) {
-		case '@@INIT':
-			return {
-				...initialState, disconnect: {
-					disconnect: true
-				}
-			};
-		case 'DISCONNECT':
-			return {
-				...initialState, disconnect: {
-					disconnect: true
-				}
-			};
-		case 'SSH_CONNECT_SUCCESS':
-			return {
-				...state, disconnect: {
-					disconnect: false
-				}
-			};
-		default:
-			return state;
-	}
-
-}
-
-const API = (services: CModule[], initState) => (state = initState, action) => {
-	const newState = state;
-	services.forEach(service => {
-		const publicState = newState[service.getName()];
-		newState[service.getName()] = service.apiReduce(publicState, action);
-	});
-	return newState;
-};
+// /**
+//  * This reducer makes the state returns to the default values
+//  * */
+// function generalReducer(state, action, initialState) {
+// 	switch (action.type) {
+// 		case '@@INIT':
+// 			return {
+// 				...initialState, disconnect: {
+// 					disconnect: true
+// 				}
+// 			};
+// 		case 'DISCONNECT':
+// 			return {
+// 				...initialState, disconnect: {
+// 					disconnect: true
+// 				}
+// 			};
+// 		case 'SSH_CONNECT_SUCCESS':
+// 			return {
+// 				...state, disconnect: {
+// 					disconnect: false
+// 				}
+// 			};
+// 		default:
+// 			return state;
+// 	}
+//
+// }
 
 function disconnect(state = { disconnect: true }, action) {
 	return state;
@@ -109,9 +100,8 @@ export default function createRootReducer(history: History) {
 	const reducers = {
 		router: connectRouter(history),
 		disconnect: disconnect,
-
+		modules : (state = {}, action) => state
 	};
-	const initialState = {};
 	const services: CModule[] = [
 		plugins,
 		globalVariables,
@@ -125,10 +115,8 @@ export default function createRootReducer(history: History) {
 		commandList,
 		textEditor,
 		ProcessStatus,
-		tail
 	];
 
-	var initState = {};
 
 	var api = new API2( createSSSHAction, sshClient);
 	Components.forEach(c => {
@@ -138,34 +126,27 @@ export default function createRootReducer(history: History) {
 		}
 	});
 
-	console.log("api.components",api.components);
+	modulesSingleton.init(api);
 
 	services.forEach((module: CModule) => {
 		//var moduleInstance : CModule = new module();
-		var moduleInstance = module;
+		modulesSingleton.initModule2(module, reducers);
 
-		initialState[moduleInstance.getName()] = { ...moduleInstance.getInitialState() };
-
-		reducers[moduleInstance.getName()] = (state = moduleInstance.getInitialState(), action) => moduleInstance.reduce(state, action);
-
-		moduleInstance.init(api);
-		initState[module.getName()] = {};
-
-		try {
-			goldenLayoutSingleton.registerComponent(moduleInstance.getName(), moduleInstance.rootComponent());
-		} catch (e) {
-			// The try and catch is needed if someone makes a bad plugin it will not crash everything
-			console.log("e", e);
-		}
+		// initialState[moduleInstance.getName()] = { ...moduleInstance.getInitialState() };
+		//
+		// reducers[moduleInstance.getName()] = (state = moduleInstance.getInitialState(), action) => moduleInstance.reduce(state, action);
+		//
+		// moduleInstance.init(api);
+		// initState[module.getName()] = {};
 		//service["API"] = new API(service.getName());
 	});
 
-	reducers["modules"] = (state, action) => pluginLoaderSingleton.pluginReducer(state, action);
+	console.log("modulesSingleton.initialState",modulesSingleton.initialState);
 
-	console.log('Initial state', initialState);
+	//reducers["modules"] = (state = {}, action) => modulesSingleton.modulesReducer(state, action);
 
-	reducers['API'] = API(services, initState);
-	return (state = initialState, action) => {
-		return combineReducers<{}, *>(reducers)(generalReducer(state, action, { ...initialState }), action);
+	return (state, action) => {
+		var s = modulesSingleton.modulesReducer(state, action);
+		return combineReducers<{}, *>(reducers)(s, action);
 	};
 }

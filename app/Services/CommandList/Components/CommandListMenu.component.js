@@ -9,7 +9,6 @@ import { ClickableDiv } from '../../../components/BuildingBlocks/GUI/ClickableDi
 
 import CommandsList from './CommandList';
 import LocalCommandList from './LocalCommandList.component';
-import ResizeObserver from 'react-resize-observer';
 
 const MENUS_STATES = {
 	MENU: 'MENU',

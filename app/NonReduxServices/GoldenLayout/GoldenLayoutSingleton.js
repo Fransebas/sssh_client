@@ -11,6 +11,18 @@ import CommandList from '../../Services/CommandList';
 
 
 var config = {
+	settings:{
+		// hasHeaders: true,
+		// constrainDragToContainer: true,
+		// reorderEnabled: true,
+		// selectionEnabled: false,
+		// popoutWholeStack: false,
+		// blockedPopoutsThrowError: true,
+		// closePopoutsOnUnload: true,
+		showPopoutIcon: false,
+		//showMaximiseIcon: true,
+		//showCloseIcon: true
+	},
 	content: [{
 		type: 'row',
 		content: [
@@ -74,10 +86,19 @@ var config = {
 class GoldenLayoutSingleton {
 
 	components = {};
+	layout;
 
 	registerComponent(name : string, element: Component) {
-		if (element)
+		if (element) {
+			if (this.layout) {
+				try {
+					this.layout.registerComponent(name, element);
+				} catch (e) {
+					console.log("e",e)
+				}
+			}
 			this.components[name] = element;
+		}
 	}
 
 	getComponents(){
@@ -88,6 +109,14 @@ class GoldenLayoutSingleton {
 		return config;
 	}
 
+	setInstance(layout){
+		this.layout = layout;
+	}
+
+	createDragSource( element, newItemConfig){
+		if (this.layout)
+		this.layout.createDragSource( element, newItemConfig);
+	}
 
 	create(ref){
 		var layout = new GoldenLayout(config, ref);

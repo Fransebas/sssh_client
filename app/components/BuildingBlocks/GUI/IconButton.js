@@ -28,6 +28,8 @@ import Visibility from '@material-ui/icons/Visibility';
 import VisibilityOff from '@material-ui/icons/VisibilityOff';
 import Refresh from '@material-ui/icons/Refresh';
 import Send from '@material-ui/icons/Send';
+import LibraryAdd from '@material-ui/icons/LibraryAdd';
+import Settings from '@material-ui/icons/Settings';
 
 import IconButton from '@material-ui/core/IconButton/IconButton';
 
@@ -113,6 +115,12 @@ export function CIconButton({ type, onClick, style }) {
 			break;
 		case 'send':
 			Component = Send;
+			break;
+		case 'library_add':
+			Component = LibraryAdd;
+			break;
+		case 'settings':
+			Component = Settings;
 			break;
 		default:
 			return (<>******** No button type selected **********</>);

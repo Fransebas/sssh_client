@@ -2,7 +2,6 @@ import React, { Component } from 'react';
 import { VariableSizeList } from 'react-window';
 import type { ComponentInterface } from '../../../Models/model.utils';
 
-import ResizeObserver from 'react-resize-observer';
 import Measure from 'react-measure';
 
 const Row = (elements: any, reverse: boolean = false) => ({ index, style }) => {

@@ -12,6 +12,8 @@ import GoldenLayoutWrapper from '../GoldenLayoutWrapper/GoldenLayoutWrapper';
 import { store } from '../../index';
 import { GoldenLayoutComponent } from '../GoldenLayoutWrapper/GoldenLayoutComponent';
 import { goldenLayoutSingleton } from '../../NonReduxServices/GoldenLayout/GoldenLayoutSingleton';
+import Drawer from '@material-ui/core/Drawer/Drawer';
+import PluginBar from '../Plugin/PluginBar';
 
 const styleFull = {
 	height: '100%',
@@ -35,7 +37,8 @@ class MainScreen extends Component {
 		super(props);
 		this.state = {
 			width: 600,
-			height: 600
+			height: 600,
+			showPlugin : false
 		};
 
 	}
@@ -46,8 +49,8 @@ class MainScreen extends Component {
 	}
 
 	render() {
-		const { height } = this.state;
-		var barSize = 1;
+		const { height, showPlugin } = this.state;
+
 		return (
 			<div style={{
 				height: '100%',
@@ -57,10 +60,24 @@ class MainScreen extends Component {
 					this.setState({ width: rect.width, height: rect.height });
 				}}> </ResizeObserver>
 
+				<Drawer
+					//className={classes.drawer}
+					variant="persistent"
+					anchor="right"
+					open={showPlugin}
+					// classes={{
+					// 	paper: classes.drawerPaper,
+					// }}
+				>
+					<PluginBar onHideClick={() => this.setState({ showPlugin : false })} />
+				</Drawer>
+
 				<div style={{
 					height: 25
 				}}>
-					<TopBar> </TopBar>
+					<TopBar showPluginMenu={() => {
+						this.setState({ showPlugin : true })}
+					}/>
 				</div>
 
 				<GoldenLayoutWrapper context/>
@@ -74,7 +91,7 @@ class MainScreen extends Component {
 							layout.registerComponent(name, component);
 						}
 					}}
-				> </GoldenLayoutComponent>
+				/>
 			</div>
 		);
 

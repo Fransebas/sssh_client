@@ -7,6 +7,7 @@ import * as fit from 'xterm/lib/addons/fit/fit';
 import LocalEchoController from './LocalEchoController';
 import type { DispatchableComponentInterface } from '../../../Models/model.utils';
 import { Queue } from '../../../NonReduxServices/Collections/Queue.src';
+import Measure from 'react-measure';
 
 
 export interface CommandLineProps extends DispatchableComponentInterface {
@@ -50,7 +51,9 @@ class CommandLine extends React.Component<CommandLineProps, any> {
 			prompt: ':',
 			inputSuggest: '',
 			state: 'cmnd',
-			stdout: ''
+			stdout: '',
+			width: 100,
+			height: 100
 		};
 	}
 
@@ -73,7 +76,13 @@ class CommandLine extends React.Component<CommandLineProps, any> {
 
 	componentDidMount() {
 		const { getInputManager, dispatch } = this.props;
-		this.xterm = new Terminal({ rows: this.props.rows, scrollback: this.props.scrollback });
+		var options = {};
+		if (this.props.rows)
+			options["row"] = this.props.rows;
+		if (this.props.scrollback)
+			options["scrollback"] = this.props.scrollback;
+		console.log("options",options);
+		this.xterm = new Terminal(options);
 		this.xterm.open(this.container);
 		Terminal.applyAddon(fit);
 		fit.fit(this.xterm);
@@ -109,7 +118,15 @@ class CommandLine extends React.Component<CommandLineProps, any> {
 	}
 
 	onResize() {
-		this.xterm && this.xterm.fit();
+		const { width, height } = this.state;
+		if (this.container) {
+			console.log("container", this.container.clientHeight);
+			console.log("container", this.container.clientWidth);
+			if (this.container.clientHeight > 0 && this.container.clientWidth > 0) {
+				console.log("clientHeight")
+				this.xterm && this.xterm.fit();
+			}
+		}
 	}
 
 
@@ -120,12 +137,25 @@ class CommandLine extends React.Component<CommandLineProps, any> {
 			this.initTerm();
 
 		return (
-			<React.Fragment>
-				<div id={terminalClassName} ref={ref => (this.container = ref)} className={terminalClassName}>
-					<ResizeObserver onResize={() => this.onResize()}> </ResizeObserver>
-				</div>
-			</React.Fragment>
-
+			<Measure
+				bounds
+				onResize={contentRect => {
+					this.setState({
+						width: contentRect.bounds.width,
+						height: contentRect.bounds.height
+					});
+					this.onResize();
+				}}
+			>
+				{({ measureRef }) => (
+					<div ref={measureRef} style={{
+						width: "100%",
+						height: "100%",
+					}}>
+						<div id={terminalClassName} ref={ref => (this.container = ref)} className={terminalClassName}/>
+					</div>
+				)}
+			</Measure>
 		);
 	}
 }

@@ -4,6 +4,7 @@ import React from 'react';
 
 import ResizeObserver from 'react-resize-observer';
 import type { ComponentInterface } from '../../../../Models/model.utils';
+import Measure from 'react-measure';
 
 
 
@@ -89,18 +90,29 @@ export class Layout2 extends React.Component<Layout2Props, Layout2State> {
 
 
 		return (
-			<div {...this.props} style={{
-				// [side]: '100%',
-				height : "100%",
-				witdh : "100%",
-				position:"relative",
-				...style,
-			}}>
-				<ResizeObserver onResize={(rect) => {
-					this.setState({ width: rect.width, height: rect.height });
-				}}> </ResizeObserver>
-				{items}
-			</div>
+			<Measure
+				bounds
+				onResize={contentRect => {
+					console.log("Tail Size changed", contentRect);
+					this.setState({
+						width: contentRect.bounds.width,
+						height: contentRect.bounds.height
+					});
+				}}
+			>
+				{({measureRef}) => (
+					<div ref={measureRef} {...this.props} style={{
+						// [side]: '100%',
+						height : "100%",
+						witdh : "100%",
+						position:"relative",
+						...style,
+					}}>
+						{items}
+					</div>
+				)}
+			</Measure>
+
 		);
 	}
 }

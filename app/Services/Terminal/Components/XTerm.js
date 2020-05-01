@@ -5,14 +5,13 @@ import './XTerm.css';
 import * as fit from 'xterm/lib/addons/fit/fit';
 import { connect } from 'react-redux';
 import '../../../../node_modules/xterm/dist/xterm.css';
-import ResizeObserver from 'react-resize-observer';
 
 import terminal from '../../../Services/Terminal';
 
 import { sshClient } from '../../../Services/utils';
-import { terminalList } from '../../../NonReduxServices/TerminalKeeper/TerminalKeeper';
 import { erase, LogTime } from '../../../DebugUtils';
 import { IOChannelWrapper } from '../../../NonReduxServices/SSH/SSSHClient';
+import Measure from 'react-measure';
 
 
 class XTerm extends React.Component {
@@ -210,9 +209,28 @@ class XTerm extends React.Component {
 		this.onResize();
 		return (
 
-			<div id={terminalClassName} ref={ref => (this.container = ref)} className={terminalClassName}>
-				<ResizeObserver onResize={() => this.onResize()}> </ResizeObserver>
-			</div>
+			<Measure
+				bounds
+				onResize={contentRect => {
+					this.setState({
+						width: contentRect.bounds.width,
+						height: contentRect.bounds.height
+					});
+					this.onResize();
+				}}
+			>{({ measureRef }) => (
+				<div
+					ref={measureRef}
+					style={{
+						height: '100%',
+						width: '100%'
+					}}>
+					<div id={terminalClassName} ref={ref => (this.container = ref)} className={terminalClassName}>
+					</div>
+				</div>
+			)}
+
+			</Measure>
 		);
 	}
 }

@@ -255,7 +255,7 @@ class Files extends Component {
 function mapStateToProps(state) {
 	return {
 		...state.files,
-		...state.API.terminal
+		...state.terminal
 	};
 }
 

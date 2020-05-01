@@ -54,8 +54,8 @@ export class TopBar extends React.Component<TopBarProps, any> {
 	}
 
 	render() {
-		const { session } = this.props;
-		const { showConfigModal } = this.state;
+		const { session , showPluginMenu} = this.props;
+		const { showConfigModal,  } = this.state;
 
 		console.log('showConfigModal', showConfigModal);
 
@@ -77,9 +77,8 @@ export class TopBar extends React.Component<TopBarProps, any> {
 				<div className="item"> Session: { session.Name } </div>
 
 				<div className="item">
-					<IconButton onClick={() => this.showConfig()}>
-						<ApplicationSettings htmlColor={Theme.plugin.color}> </ApplicationSettings>
-					</IconButton>
+					<CIconButton onClick={() => this.showConfig()} type={"settings"}/>
+					<CIconButton type={"library_add"} onClick={showPluginMenu}/>
 				</div>
 			</div>
 		);

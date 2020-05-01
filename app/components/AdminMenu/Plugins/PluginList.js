@@ -12,7 +12,7 @@ class PluginList extends Component {
 		var pluginsDom = plugins.map((plugin) => (<Plugin key={"Plugin-" + name} name={plugin}/>));
 		return (
 			<div>
-				<Title> Keys </Title>
+				<Title> Plugins </Title>
 				{pluginsDom}
 			</div>
 		);

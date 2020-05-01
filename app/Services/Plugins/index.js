@@ -1,7 +1,7 @@
 import { CModule } from '../types';
 import { Components } from '../Tail';
 import { Constants } from '../../reducers/Utils';
-import { pluginLoaderSingleton } from '../../NonReduxServices/Plugins/Plugins';
+import { modulesSingleton } from '../../NonReduxServices/Modules/Modules';
 import { createStandardAction } from '../utils';
 
 export class Plugins extends CModule {
@@ -61,10 +61,9 @@ export class Plugins extends CModule {
 	}
 
 	async load() {
-		var plugins : CModule[] = await pluginLoaderSingleton.loadPlugins();
+		var plugins : CModule[] = await modulesSingleton.loadPlugins();
 		console.log("plugins",plugins);
 		return plugins.map(p => p.getName());
-
 	}
 
 	dispatchActions() {
