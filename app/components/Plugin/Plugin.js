@@ -1,7 +1,8 @@
 import { Component } from 'react';
 import React from 'react';
 import { Subtitle } from '../BuildingBlocks/GUI/Subtitle';
-import { goldenLayoutSingleton } from "../../NonReduxServices/GoldenLayout/GoldenLayoutSingleton"
+import { flexLayoutSingleton } from '../../NonReduxServices/FlexLayout/FlexLayoutSingleton';
+import type { ConfigPart } from '../DockerLayout/DockerProps';
 
 export class Plugin extends Component {
 
@@ -9,13 +10,15 @@ export class Plugin extends Component {
 
 	}
 
-	setDragSource(element){
+	startDragSource(){
 		const { name } = this.props;
-		var newItemConfig = {
-			type: 'react-component',
-			component: name,
+		var newItemConfig :ConfigPart = {
+			type: 'component',
+			name,
+			componentName : name,
 		};
-		goldenLayoutSingleton.createDragSource(element, newItemConfig);
+
+		flexLayoutSingleton.createDragSource(newItemConfig);
 	}
 
 	render() {
@@ -25,7 +28,7 @@ export class Plugin extends Component {
 				height: '40',
 				width: '100%'
 			}}
-			     ref={r => this.setDragSource(r)}
+			     onClick={() => this.startDragSource()}
 			>
 				<Subtitle> {name} </Subtitle>
 			</div>

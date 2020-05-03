@@ -39,7 +39,8 @@ const parentDiv = {
 const inlineStyles = {
 
 	height: '100%',
-	overflow: 'scroll'
+	overflowY: 'scroll',
+	overflowX: 'hidden'
 };
 
 const buttonStyle = {
@@ -200,7 +201,11 @@ class Files extends Component {
 
 
 		return (
-			<>
+			<div style={{
+				height : "100%",
+				width : "100%",
+				//overflowX : "hidden"
+			}}>
 				<KeyboardEventHandler
 					handleKeys={['up', 'down', 'a']}
 					onKeyEvent={(key, e) => this.onKeyPress(key)}
@@ -247,7 +252,7 @@ class Files extends Component {
 
 					</Layout2>
 				</KeyboardEventHandler>
-			</>
+			</div>
 		);
 	}
 }

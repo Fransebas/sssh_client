@@ -52,8 +52,6 @@ import Modal from '../components/BuildingBlocks/Modal/Modal.js';
 import { ButtonModal } from '../components/BuildingBlocks/Modal/modal-variants.js';
 import { Session } from '../components/BuildingBlocks/Session/Session.js';
 import { modulesSingleton } from '../NonReduxServices/Modules/Modules';
-import { goldenLayoutSingleton } from '../NonReduxServices/GoldenLayout/GoldenLayoutSingleton';
-
 
 
 var Components = [{ Layout }, { InputManager }, { CommandLine }, { HistoryController }, { FastList },

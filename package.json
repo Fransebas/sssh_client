@@ -261,6 +261,7 @@
         "electron-log": "^3.0.4",
         "electron-store": "^4.0.0",
         "electron-updater": "^4.3.1",
+        "flexlayout-react": "^0.3.6",
         "golden-layout": "^1.5.9",
         "history": "^4.9.0",
         "jquery": "^3.5.0",
@@ -289,6 +290,7 @@
         "shell-quote": "^1.7.2",
         "source-map-support": "^0.5.19",
         "ssh2": "^0.8.9",
+        "sssh-flexlayout-react": "^0.3.7",
         "temp": "^0.9.1",
         "xterm": "^3.14.5",
         "yargs": "^15.3.1"

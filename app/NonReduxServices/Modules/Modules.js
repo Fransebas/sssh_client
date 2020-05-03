@@ -2,10 +2,10 @@ import { FilesManager } from '../DirectoriesManager/FilesManager';
 import { CModule } from '../../Services/types';
 import { API } from '../API/API';
 import ReactRedux, { connect } from 'react-redux';
-import { goldenLayoutSingleton } from '../GoldenLayout/GoldenLayoutSingleton';
 import React, { Component } from 'react';
 
 import reactDOM from "react-dom";
+import { flexLayoutSingleton } from '../FlexLayout/FlexLayoutSingleton';
 
 var fs = require('fs');
 var path = require('path');
@@ -120,7 +120,6 @@ function test1(s) {
 }
 
 function test2(s) {
-	console.log("22222222", require.cache);
 	try{
 		var r = global.require("react" + s.substr(0,0));
 		console.log("22222I guess it works");
@@ -128,7 +127,6 @@ function test2(s) {
 		console.log("testing", e);
 	}
 
-	console.log("77777777");
 }
 
 export class Modules {
@@ -153,15 +151,14 @@ export class Modules {
 		state = generalReducer(state, action, {
 			...this.initialState
 		});
+		if (state.modules) {
+			for (var name in this.modules) {
+				var pluginState = state.modules[name];
 
-		console.log("state",state);
-		console.log("modules",this.modules);
-		for (var name in this.modules){
-			var pluginState = state.modules[name];
-
-			if (pluginState === null || pluginState === undefined)
-				pluginState = this.initialState[name];
-			state.modules[name] = this.modules[name].reduce(pluginState, action);
+				if (pluginState === null || pluginState === undefined)
+					pluginState = this.initialState[name];
+				state.modules[name] = this.modules[name].reduce(pluginState, action);
+			}
 		}
 
 		return state;
@@ -180,9 +177,8 @@ export class Modules {
 		try {
 
 			let component = connect(mapStateToProps)(module.rootComponent(store));
-			//component = module.rootComponent(store);
-			console.log("component",component);
-			goldenLayoutSingleton.registerComponent(module.getName(), component);
+			flexLayoutSingleton.registerComponent(module.getName(), component);
+			//goldenLayoutSingleton.registerComponent(module.getName(), component);
 		} catch (e) {
 			// The try and catch is needed if someone makes a bad plugin it will not crash everything
 			console.log("e", e);
@@ -199,7 +195,9 @@ export class Modules {
 		reducers[module.getName()] = (state = module.getInitialState(), action) => module.reduce(state, action);
 		try {
 			let component = module.rootComponent();
-			goldenLayoutSingleton.registerComponent(module.getName(), component);
+			flexLayoutSingleton.registerComponent(module.getName(), component);
+
+			//goldenLayoutSingleton.registerComponent(module.getName(), component);
 		} catch (e) {
 			// The try and catch is needed if someone makes a bad plugin it will not crash everything
 			console.log("e", e);

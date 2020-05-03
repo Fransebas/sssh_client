@@ -1,0 +1,3 @@
+[submodule "app/subrepositories/FlexLayout"]
+	path = app/subrepositories/FlexLayout
+	url = https://github.com/Fransebas/FlexLayout.git

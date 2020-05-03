@@ -8,12 +8,13 @@ import terminal from '../../Services/Terminal';
 import TopBar from '../TopBar/TopBar';
 import { Theme } from '../../Themes/Themes';
 import ResizeObserver from 'react-resize-observer';
-import GoldenLayoutWrapper from '../GoldenLayoutWrapper/GoldenLayoutWrapper';
-import { store } from '../../index';
-import { GoldenLayoutComponent } from '../GoldenLayoutWrapper/GoldenLayoutComponent';
-import { goldenLayoutSingleton } from '../../NonReduxServices/GoldenLayout/GoldenLayoutSingleton';
+import FlexLayout from 'flexlayout-react';
 import Drawer from '@material-ui/core/Drawer/Drawer';
 import PluginBar from '../Plugin/PluginBar';
+import { DockerAdapter } from '../DockerLayout/DockerAdapter';
+import { FlexLayoutAdapter } from '../FlexLayout/FlexLayout';
+
+import {flexLayoutSingleton} from '../../NonReduxServices/FlexLayout/FlexLayoutSingleton';
 
 const styleFull = {
 	height: '100%',
@@ -27,8 +28,6 @@ const barStyle = {
 };
 
 
-
-
 class MainScreen extends Component {
 
 	reference;
@@ -38,7 +37,7 @@ class MainScreen extends Component {
 		this.state = {
 			width: 600,
 			height: 600,
-			showPlugin : false
+			showPlugin: false
 		};
 
 	}
@@ -50,6 +49,8 @@ class MainScreen extends Component {
 
 	render() {
 		const { height, showPlugin } = this.state;
+
+		var components = flexLayoutSingleton.getComponents();
 
 		return (
 			<div style={{
@@ -69,29 +70,32 @@ class MainScreen extends Component {
 					// 	paper: classes.drawerPaper,
 					// }}
 				>
-					<PluginBar onHideClick={() => this.setState({ showPlugin : false })} />
+					<PluginBar onHideClick={() => this.setState({ showPlugin: false })}/>
 				</Drawer>
 
-				<div style={{
-					height: 25
-				}}>
+				<div>
 					<TopBar showPluginMenu={() => {
-						this.setState({ showPlugin : true })}
+						this.setState({ showPlugin: true });
+					}
 					}/>
 				</div>
 
-				<GoldenLayoutWrapper context/>
-				<GoldenLayoutComponent
-					htmlAttrs={{ style: { height: height - 25, width: "100%" } }}
-					config={goldenLayoutSingleton.getConfig()}
-					registerComponents={layout => {
-						var components = goldenLayoutSingleton.getComponents();
-						for (var name in components){
-							var component = components[name];
-							layout.registerComponent(name, component);
-						}
-					}}
-				/>
+
+
+				<div style={{
+					height: height - 25,
+					width:"100%",
+					top:"25px",
+					position:"absolute"
+				}}>
+					<DockerAdapter adapter={FlexLayoutAdapter}
+					               DockerComponent={FlexLayout.Layout}
+					               config={flexLayoutSingleton.getConfig()}
+					               getComponent={(name) => flexLayoutSingleton.getComponent(name)}
+					               shouldAdaptConfig={flexLayoutSingleton.shouldAdapt()}
+					               onConfigChange={(config) => flexLayoutSingleton.storeConfig(config)}
+					/>
+				</div>
 			</div>
 		);
 
