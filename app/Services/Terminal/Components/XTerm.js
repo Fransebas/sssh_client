@@ -12,6 +12,8 @@ import { sshClient } from '../../../Services/utils';
 import { erase, LogTime } from '../../../DebugUtils';
 import { IOChannelWrapper } from '../../../NonReduxServices/SSH/SSSHClient';
 import Measure from 'react-measure';
+import TerminalBar from './TerminalBar';
+import { Layout2 } from '../../../components/BuildingBlocks/GUI/Layouts/Layout2';
 
 
 class XTerm extends React.Component {
@@ -21,7 +23,6 @@ class XTerm extends React.Component {
 	resizeChannel = null;
 
 	constructor(props, context) {
-		console.log('XTerm constructor');
 		super(props, context);
 		this.state = {
 			isFocused: false
@@ -72,7 +73,6 @@ class XTerm extends React.Component {
 	}
 
 	onPWDChannel(channel: IOChannelWrapper) {
-		console.log('89281');
 		const { dispatch } = this.props;
 		channel.onInput((pwd) => {
 			dispatch(terminal.dispatchActions().processPWD(pwd));
@@ -176,17 +176,20 @@ class XTerm extends React.Component {
 	};
 
 	onResize() {
+
+		console.log("Terminal resize");
 		// Send a socket message here of a resize
 		if (this.xterm) {
 			this.xterm.fit();
-			this.resizeChannel && this.resizeChannel.write(
-				JSON.stringify({
-					X: this.container.clientWidth,
-					Y: this.container.clientHeight,
-					Cols: this.xterm.cols,
-					Rows: this.xterm.rows
-				})
-			);
+			var body = JSON.stringify({
+				X: this.container.clientWidth,
+				Y: this.container.clientHeight,
+				Cols: this.xterm.cols,
+				Rows: this.xterm.rows
+			});
+			console.log("Terminal resize 2", {c: this.resizeChannel,body});
+			this.resizeChannel && this.resizeChannel.write(body);
+			this.xterm.fit();
 			//sshClient.sendRequest('terminal.resize', );
 			//this.xterm.resize(Math.round(this.xterm.cols), Math.round(this.xterm.rows));
 		}
@@ -205,6 +208,7 @@ class XTerm extends React.Component {
 	}
 
 	render() {
+		const {height} = this.props;
 		const terminalClassName = 'myTerminal';
 		this.onResize();
 		return (
@@ -225,8 +229,11 @@ class XTerm extends React.Component {
 						height: '100%',
 						width: '100%'
 					}}>
-					<div id={terminalClassName} ref={ref => (this.container = ref)} className={terminalClassName}>
-					</div>
+
+					<Layout2>
+						<div id={terminalClassName} ref={ref => (this.container = ref)} className={terminalClassName}> </div>
+						<TerminalBar size={25} />
+					</Layout2>
 				</div>
 			)}
 

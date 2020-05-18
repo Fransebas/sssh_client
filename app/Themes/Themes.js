@@ -9,6 +9,12 @@ export const Theme = {
 	error: {
 		color:"red"
 	},
+	textStyle : {
+		color: '#b4b4b4',
+		fontSize : "14px",
+		fontFamily : 'monospace'
+	},
 	detailsColor: '#505050',//'#888',
+
 };
 

@@ -29,6 +29,10 @@ export class CommandList extends CModule {
 		return this.name;
 	}
 
+	getTitle(){
+		return "Commands List";
+	}
+
 	reduce(state :any, action : any) : any {
 		return commandListReducer(state, action);
 	}

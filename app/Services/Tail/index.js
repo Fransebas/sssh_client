@@ -26,6 +26,10 @@ export class Tail extends CModule {
 		return this.name;
 	}
 
+	getTitle(){
+		return "Tailf"
+	}
+
 	reduce(state: any, action: any): any {
 		switch (action.type) {
 			case Tail.constants.TAIL_GET_FULFILLED:

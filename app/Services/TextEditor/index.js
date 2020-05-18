@@ -29,6 +29,10 @@ export class TextEditor extends CModule {
 		}
 	};
 
+	getTitle(){
+		return "Text Editor";
+	}
+
 	getName() : string {
 		return this.name;
 	}

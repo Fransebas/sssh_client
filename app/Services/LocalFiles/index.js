@@ -18,6 +18,10 @@ const service = {
 export class LocalFiles extends CModule {
 	name = 'localFiles';
 
+	getTitle(){
+		return "Local Files"
+	}
+
 	getName() : string {
 		return this.name;
 	}

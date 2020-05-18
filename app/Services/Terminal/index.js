@@ -22,6 +22,10 @@ export class Terminal extends CModule {
 		return this.name;
 	}
 
+	getTitle(){
+		return "Terminal";
+	}
+
 	reduce(state :any, action : any) : any {
 		return terminalReducer(state, action);
 	}

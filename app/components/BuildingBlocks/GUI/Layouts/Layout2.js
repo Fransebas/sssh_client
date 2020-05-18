@@ -35,6 +35,8 @@ export class Layout2 extends React.Component<Layout2Props, Layout2State> {
 			throw "Invalid option";
 		}
 
+		var otherSide = side === "height" ? "width" : "height";
+
 		var sizes = {
 			width,
 			height
@@ -46,6 +48,10 @@ export class Layout2 extends React.Component<Layout2Props, Layout2State> {
 
 		var sizeLeft = sizes[side];
 		children2.forEach((element: JSX.Element) =>  {
+
+			if (!element)
+				return;
+
 			var s = 1;
 			if (element.props && element.props.size){
 				s = element.props.size;
@@ -55,6 +61,9 @@ export class Layout2 extends React.Component<Layout2Props, Layout2State> {
 
 		var weight = 0;
 		children2.forEach((element: JSX.Element) =>  {
+			if (!element)
+				return;
+
 			// if size if defined, then not weight
 			if (!(element.props && element.props.size)) {
 				var w = 1;
@@ -66,6 +75,9 @@ export class Layout2 extends React.Component<Layout2Props, Layout2State> {
 		});
 
 		const items = children2.map((element: JSX.Element) => {
+			if (!element)
+				return;
+
 			var size = 0;
 			if (element.props && element.props.size) {
 				size = element.props.size;
@@ -84,6 +96,7 @@ export class Layout2 extends React.Component<Layout2Props, Layout2State> {
 
 			return <div className="item" style={{
 				[side] : size,
+				[otherSide] : "100%",
 					...style2
 			}}> {element} </div>;
 		});
@@ -93,7 +106,6 @@ export class Layout2 extends React.Component<Layout2Props, Layout2State> {
 			<Measure
 				bounds
 				onResize={contentRect => {
-					console.log("Tail Size changed", contentRect);
 					this.setState({
 						width: contentRect.bounds.width,
 						height: contentRect.bounds.height

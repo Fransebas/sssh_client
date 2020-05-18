@@ -120,8 +120,6 @@ class CommandLine extends React.Component<CommandLineProps, any> {
 	onResize() {
 		const { width, height } = this.state;
 		if (this.container) {
-			console.log("container", this.container.clientHeight);
-			console.log("container", this.container.clientWidth);
 			if (this.container.clientHeight > 0 && this.container.clientWidth > 0) {
 				console.log("clientHeight")
 				this.xterm && this.xterm.fit();

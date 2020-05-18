@@ -12,6 +12,8 @@ import { HorizontalLayout, VerticalLayout } from '../../../../components/Buildin
 import { ClickableDiv } from '../../../../components/BuildingBlocks/GUI/ClickableDiv';
 import { FileModel } from '../../../../Models/FileModel';
 import type { DispatchableComponentInterface } from '../../../../Models/model.utils';
+import { Layout2 } from '../../../../components/BuildingBlocks/GUI/Layouts/Layout2';
+import { Theme } from '../../../../Themes/Themes';
 
 
 const childStyle = {
@@ -20,15 +22,15 @@ const childStyle = {
 };
 
 interface FlatFileProps extends DispatchableComponentInterface {
-	file : FileModel;
-	onDownload : (file : FileModel) => void;
-	onOpen : (file : FileModel) => void;
-	tab : number; // How deep is this file in the current hirachy or how much tab to put on the left
-	selected : boolean;
-	onClick : (file : FileModel) => void;
+	file: FileModel;
+	onDownload: (file: FileModel) => void;
+	onOpen: (file: FileModel) => void;
+	tab: number; // How deep is this file in the current hirachy or how much tab to put on the left
+	selected: boolean;
+	onClick: (file: FileModel) => void;
 }
 
-class FlatFile extends Component<  FlatFileProps,any> {
+class FlatFile extends Component<FlatFileProps, any> {
 
 	fileSelected() {
 		const { dispatch, file, selected, onClick } = this.props;
@@ -40,47 +42,63 @@ class FlatFile extends Component<  FlatFileProps,any> {
 			onClick && onClick(file);
 	}
 
+	componentDidMount(){
+		const { dispatch, file, selected, onClick } = this.props;
+		console.log("file?", file);
+		if (file.isRaw){
+			dispatch(Files.dispatchActions().getFileInfo(file.fabsolutePath));
+		}
+	}
+
 	onMouseOver() {
 
 	}
 
 	render() {
 		const { file, onDownload, onOpen, tab = 0, selected = false } = this.props;
+
+		if (file.isRaw){
+			file.isDirectory = false;
+
+		}
+
 		return (
 			<ClickableDiv style={{
 				height: '28px'
 			}} onClick={() => this.fileSelected()} selected={selected}>
-				<HorizontalLayout style={{
-					height: '28px'
-				}}>
-					<HorizontalLayout style={{
-						overflowX:"hidden"
+
+				<Layout2 side={'width'}>
+
+					<div size={10}/>
+					<span size={30}>{file.isDirectory ? <Icon> folder </Icon> : null} </span>
+					<div style={{
+						...Theme.textStyle,
+						width: '100%',
+						height: '100%',
+						padding : "5",
+						overflowX: 'hidden',
+						whiteSpace: "nowrap"
 					}}>
-						<div style={{
-							width: tab * 10 + 'px'
-						}}> </div>
-						<span>{file.isDirectory ? <Icon> folder </Icon> : null} </span>
-						<Text> {file.name} </Text>
-					</HorizontalLayout>
+						{file.name}
+					</div>
 
-					<HorizontalLayout>
-						<CIconButton type="open" onClick={() => {
-							onOpen && onOpen(file.absolutePath);
-						}}>
+
+					<CIconButton size={25} type="open" onClick={() => {
+						onOpen && onOpen(file.fabsolutePath);
+					}}>
+					</CIconButton>
+
+					<CIconButton size={25} type="download" onClick={() => {
+						onDownload && onDownload(file.fabsolutePath);
+					}}>
+					</CIconButton>
+
+					<CopyToClipboard size={25} text={file.fabsolutePath}>
+						<CIconButton type="copy">
 						</CIconButton>
+					</CopyToClipboard>
 
-						<CIconButton type="download" onClick={() => {
-							onDownload && onDownload(file.absolutePath);
-						}}>
-						</CIconButton>
-
-						<CopyToClipboard text={file.absolutePath}>
-							<CIconButton type="copy">
-							</CIconButton>
-						</CopyToClipboard>
-
-					</HorizontalLayout>
-				</HorizontalLayout>
+				</Layout2>
 
 			</ClickableDiv>
 		);

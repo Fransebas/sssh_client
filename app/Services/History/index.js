@@ -18,6 +18,10 @@ export class RecentCommands extends CModule {
 		}
 	};
 
+	getTitle(){
+		return "History"
+	}
+
 	getName() : string {
 		return this.name;
 	}

@@ -170,6 +170,7 @@ export class SFTPClient implements SFTP {
 
 
 	ls(path) {
+		console.log("path", path);
 		return new Promise((resolve, reject) => {
 			this.sftp.readdir(path, (err, data) => {
 				if (err) {
@@ -185,10 +186,11 @@ export class SFTPClient implements SFTP {
 		return new Promise((resolve, reject) => {
 			this.sftp.stat(path, (err, data) => {
 				if (err) {
-					reject(err);
+					//reject(err);
 					return;
 				}
 				var d = {
+					path : path,
 					isDirectory: data.isDirectory(),
 					isFile: data.isFile(),
 					isSymbolicLink: data.isSymbolicLink()

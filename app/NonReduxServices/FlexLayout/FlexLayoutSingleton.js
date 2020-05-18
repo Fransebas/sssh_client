@@ -23,7 +23,7 @@ var initConfig = {
 			weight: 20,
 			children: [{
 				type: 'component',
-				name: Files.getName(),
+				name: Files.getTitle(),
 				componentName: Files.getName()
 			}]
 		},
@@ -37,7 +37,7 @@ var initConfig = {
 					children : [
 						{
 							type: 'component',
-							name: Terminal.getName(),
+							name: Terminal.getTitle(),
 							componentName: Terminal.getName(),
 							canClose : false
 						},
@@ -49,12 +49,12 @@ var initConfig = {
 					children : [
 						{
 							type: 'component',
-							name: TextEditor.getName(),
+							name: TextEditor.getTitle(),
 							componentName: TextEditor.getName()
 						},
 						{
 							type: 'component',
-							name: Man.getName(),
+							name: Man.getTitle(),
 							componentName: Man.getName()
 						},
 					]
@@ -71,7 +71,7 @@ var initConfig = {
 					children : [
 						{
 							type: 'component',
-							name: RecentCommands.getName(),
+							name: RecentCommands.getTitle(),
 							componentName: RecentCommands.getName()
 						},
 					]
@@ -82,7 +82,7 @@ var initConfig = {
 					children : [
 						{
 							type: 'component',
-							name: CommandList.getName(),
+							name: CommandList.getTitle(),
 							componentName: CommandList.getName()
 						},
 					]
@@ -100,7 +100,6 @@ class FlexLayoutSingleton {
 	model;
 
 	registerComponent(name: string, element: Component) {
-		console.log(name, element);
 		if (element) {
 			var Element = element;
 			this.components[name] = (<Element></Element>);
@@ -121,7 +120,6 @@ class FlexLayoutSingleton {
 	getComponent(node){
 
 		var componentName = node.getComponent();
-		console.log("componentName", { componentName, component : this.components});
 		return this.components[componentName];
 	}
 
@@ -135,13 +133,11 @@ class FlexLayoutSingleton {
 
 	createDragSource(newItemConfig : ConfigPart){
 		this.layout.addTabWithDragAndDropIndirect(newItemConfig.name, adaptConfig(newItemConfig), () => {
-			console.log("hi567");
 		})
 	}
 
 	storeConfig(config){
 		this.model = config.toJson();
-		console.log("this.model",this.model);
 	}
 }
 

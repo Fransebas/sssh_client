@@ -11,8 +11,8 @@ const style = {
 
 export function Text({ children }) {
   return (
-    <p style={style}>
+    <span style={style}>
       { children }
-    </p>
+    </span>
   );
 }

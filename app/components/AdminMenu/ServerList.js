@@ -6,6 +6,7 @@ import { ErrorText } from '../BuildingBlocks/GUI/ErrorText';
 import { Loading } from '../BuildingBlocks/GUI/Loading';
 import { Theme } from '../../Themes/Themes';
 import { Layout2 } from '../BuildingBlocks/GUI/Layouts/Layout2';
+import { Scroller } from '../BuildingBlocks/GUI/Scroller';
 
 class ServerList extends Component {
 
@@ -33,17 +34,14 @@ class ServerList extends Component {
 
 		return (
 			<Layout2>
-				<Title size={28} > Servers </Title>
+				<Title size={28}> Servers </Title>
 
-				<div style={{
-					height:"100%",
-					overflowY : "scroll"
-				}}>
+				<Scroller>
 					{serversDom}
-				</div>
+				</Scroller>
 
 				<div size={40} style={{
-					height: "100%",
+					height: '100%',
 					borderTop: '1px solid ' + Theme.detailsColor,
 					backgroundColor: Theme.plugin.backgroundColor
 				}}>

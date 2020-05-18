@@ -58,6 +58,9 @@ export class FileDownloader extends React.Component<FileCreatorProps, FileCreato
 	componentWillMount() {
 		const { remotePath } = this.props;
 
+		console.log("remotePath",remotePath);
+		console.log("this.props",this.props);
+
 		// Suggest the same name as the remote file
 		var aux: string[] = remotePath.split('/');
 		var name = aux[aux.length - 1];

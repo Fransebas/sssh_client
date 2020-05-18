@@ -22,6 +22,10 @@ export class GlobalVariables extends CModule {
 		return this.name;
 	}
 
+	getTitle(){
+		return "Global Variables";
+	}
+
 	rootComponent() : Element {
 		return GlobalVariablesComponent;
 	}

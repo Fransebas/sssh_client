@@ -54,7 +54,7 @@ export class TopBar extends React.Component<TopBarProps, any> {
 	}
 
 	render() {
-		const { session , showPluginMenu} = this.props;
+		const { session , showPluginMenu, server} = this.props;
 		const { showConfigModal,  } = this.state;
 
 		console.log('showConfigModal', showConfigModal);
@@ -74,7 +74,7 @@ export class TopBar extends React.Component<TopBarProps, any> {
 
 				</div>
 
-				<div className="item"> Session: { session.Name } </div>
+				<div className="item"> {server.username}  @ {server.host} in session : { session.Name } </div>
 
 				<div className="item">
 					<CIconButton onClick={() => this.showConfig()} type={"settings"}/>

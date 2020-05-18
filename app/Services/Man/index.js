@@ -30,6 +30,10 @@ export class Man extends CModule {
 
 	name = 'man';
 
+	getTitle() {
+		return "Manuals"
+	}
+
 	getName(): string {
 		return this.name;
 	}

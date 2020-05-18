@@ -20,6 +20,10 @@ export class CModule {
 
 	hasRootComponent = true;
 
+	getTitle(){
+		return this.getName();
+	}
+
 	constructor(API){
 		this.API = API;
 	}

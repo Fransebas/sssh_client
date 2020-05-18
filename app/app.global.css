@@ -27,35 +27,37 @@ Scrollbar style
 padding-right: 16px;
 */
 
-*::-webkit-scrollbar {
-    width: 0px;
-    height: 0px;
+.scroller::-webkit-scrollbar {
+    /*width: 0px;*/
+    /*height: 0px;*/
+    width: 10px;
+    height: 10px;
 }
-*::-webkit-scrollbar-track {
+.scroller::-webkit-scrollbar-track {
     background: rgba(0,0,0,0.1);
 
 }
-*::-webkit-scrollbar-thumb {
+.scroller::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.67);
-    visibility:hidden;
-    display: none;
+    /*visibility:hidden;*/
+    /*display: none;*/
     border-radius: 10px;
 }
-*:hover::-webkit-scrollbar-thumb {
-    visibility:visible;
-    display: inline;
+.scroller:hover::-webkit-scrollbar-thumb {
+    /*visibility:visible;*/
+    /*display: inline;*/
 }
 
-*:hover::-webkit-scrollbar {
+.scroller:hover::-webkit-scrollbar {
     width: 10px;
     height: 10px;
 }
 
-* ::-webkit-scrollbar-corner {
+.scroller::-webkit-scrollbar-corner {
     background: rgba(0,0,0,0);
 }
 
-*::-webkit-scrollbar-button {
+.scroller::-webkit-scrollbar-button {
     background: rgba(0,0,0,0);
 }
 

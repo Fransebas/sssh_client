@@ -20,6 +20,10 @@ const service = {
 export class Files extends CModule {
 	name = 'files';
 
+	getTitle() : string {
+		return "Files";
+	}
+
 	getName() : string {
 		return this.name;
 	}

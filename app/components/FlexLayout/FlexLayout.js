@@ -5,7 +5,7 @@ import { flexLayoutSingleton } from '../../NonReduxServices/FlexLayout/FlexLayou
 import FlexLayout from 'flexlayout-react';
 
 function setPropetry(obj, modelName, value) {
-	if (value) {
+	if (value !== undefined) {
 
 		if (modelName === 'type') {
 			switch (value) {
@@ -62,7 +62,6 @@ export function FlexLayoutAdapter(props: DockerProps) {
 
 	if (shouldAdaptConfig){
 		var layout = adaptConfig(config);
-
 		model = {
 			global: {
 				splitterSize : 2,

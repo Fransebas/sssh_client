@@ -65,6 +65,11 @@ function loadingReducer(state, action) {
 			};
 
 
+		case filesConstants.FILES_LS_INFO_REJECTED:
+			return {
+				loading : false,
+				error : "Error fetching files"
+			};
 		case filesConstants.FILES_LS_REJECTED:
 			return {
 				loading : false,
@@ -91,7 +96,21 @@ const filesReducer = (state = initialState, action) => {
 	state.loadingState = loadingReducer(state.loadingState, action);
 
 	switch (action.type) {
+		case filesConstants.FILES_LS_INFO_FULFILLED:
+			var prevStack = [...state.prevStack, state.rootFile];
+			var nextStack = [];
+			return {
+				...state,
+				...generalFileReducer(action, prevStack, nextStack),
+			};
 		case filesConstants.FILES_LS_FULFILLED:
+			var prevStack = [...state.prevStack, state.rootFile];
+			var nextStack = [];
+			return {
+				...state,
+				...generalFileReducer(action, prevStack, nextStack),
+			};
+		case filesConstants.FILES_LS_RAW_FULFILLED:
 			var prevStack = [...state.prevStack, state.rootFile];
 			var nextStack = [];
 			return {
@@ -121,6 +140,22 @@ const filesReducer = (state = initialState, action) => {
 			return {
 				...state,
 				donwload_error:null
+			};
+
+		case filesConstants.FILES_INFO_FULFILLED:
+			//name: ".497918.padl"
+			// fabsolutePath: "/Users/fransebas/.497918.padl"
+			var info = action.info;
+			var files = state.files.map((file) => {
+				if (file.fabsolutePath === info.path){
+					console.log("Yes baby");
+					return {...file, ...info, isRaw : false}
+				}
+				return file;
+			});
+			return {
+				...state,
+				files
 			};
 		default:
 			return state;

@@ -14,6 +14,10 @@ export class ProcessStatus extends CModule {
 	foreignModuleConstants = {
 	};
 
+	getTitle() {
+		return "Process Status (ps -aux)"
+	}
+
 	getName() : string {
 		return this.name;
 	}

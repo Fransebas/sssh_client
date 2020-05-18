@@ -14,6 +14,7 @@ import FileDownloader from '../FileSelector/FileDownloader';
 import { Loading } from '../../../../components/BuildingBlocks/GUI/Loading';
 import KeyboardEventHandler from 'react-keyboard-event-handler';
 import { Layout2 } from '../../../../components/BuildingBlocks/GUI/Layouts/Layout2';
+import { Scroller } from '../../../../components/BuildingBlocks/GUI/Scroller';
 
 
 function FileModal({ Component, getSetShow, show, remotePath, onAccept, onCancel }) {
@@ -39,7 +40,7 @@ const parentDiv = {
 const inlineStyles = {
 
 	height: '100%',
-	overflowY: 'scroll',
+	//overflowY: 'scroll',
 	overflowX: 'hidden'
 };
 
@@ -50,7 +51,7 @@ const buttonStyle = {
 };
 
 const buttonDivStyle = {
-	height:"100%",
+	height: '100%',
 	width: 'Auto',
 	overflow: 'auto',
 	borderBottom: '1px solid ' + Theme.detailsColor
@@ -75,17 +76,23 @@ class Files extends Component {
 	shouldComponentUpdate(nextProps, nextState) {
 		const { dispatch } = this.props;
 		if (nextProps.pwd !== this.props.pwd && this.state.isSync) {
-			dispatch(SFTP.dispatchActions().getFiles(nextProps.pwd));
+			dispatch(SFTP.dispatchActions().getRawFiles(nextProps.pwd));
+			//dispatch(SFTP.dispatchActions().getFiles(nextProps.pwd));
 		} else if (this.state.isSync === false && nextState.isSync && this.state.rootFile !== this.props.pwd) {
-			dispatch(SFTP.dispatchActions().getFiles(this.props.pwd));
+			dispatch(SFTP.dispatchActions().getRawFiles(nextProps.pwd));
+			//dispatch(SFTP.dispatchActions().getFiles(this.props.pwd));
 		}
 		return true;
 	}
 
 	componentDidMount() {
 		const { dispatch, pwd } = this.props;
-		if (pwd)
-			dispatch(SFTP.dispatchActions().getFiles(pwd));
+
+		if (pwd) {
+			console.log('yea?12234232');
+			dispatch(SFTP.dispatchActions().getRawFiles(pwd));
+			//dispatch(SFTP.dispatchActions().getFiles(pwd));
+		}
 	}
 
 	onBackClick() {
@@ -129,7 +136,10 @@ class Files extends Component {
 
 	onRefresh() {
 		const { dispatch } = this.props;
-		dispatch(SFTP.dispatchActions().getFiles(this.props.pwd));
+
+		console.log('yea?888888');
+		dispatch(SFTP.dispatchActions().getRawFiles(this.props.pwd));
+		//dispatch(SFTP.dispatchActions().getFiles(this.props.pwd));
 	}
 
 	onShowing() {
@@ -188,22 +198,24 @@ class Files extends Component {
 		files.forEach((file, i) => {
 			if (!showHidden && file.name.charAt(0) === '.')
 				return;
-			filesDOM.push(<FlatFile key={file.absolutePath} file={file}
+			console.log('565656 FILE ', file);
+			filesDOM.push(<FlatFile key={file.fabsolutePath} file={file}
 			                        onOpen={(path) => this.onOpen(path)}
 			                        onDownload={(path) => {
+				                        //console.log("path", path);
 				                        this.onDownloadClick(path);
 			                        }}
 			                        tab={1}
 			                        selected={selectedFile === i}
 			                        onClick={() => this.onFileClick(i)}
-			> </FlatFile>);
+			/>);
 		});
 
 
 		return (
 			<div style={{
-				height : "100%",
-				width : "100%",
+				height: '100%',
+				width: '100%'
 				//overflowX : "hidden"
 			}}>
 				<KeyboardEventHandler
@@ -220,7 +232,7 @@ class Files extends Component {
 					}}>
 
 
-						<div size={35} style={buttonDivStyle}>
+						<div size={30} style={buttonDivStyle}>
 
 							<button onClick={() => this.onBackClick()} style={buttonStyle}><Icon>arrow_left</Icon>
 							</button>
@@ -236,19 +248,21 @@ class Files extends Component {
 							<CIconButton onClick={() => this.onRefresh()} type={'refresh'}> </CIconButton>
 						</div>
 
-						<div style={inlineStyles} onKeyPress={(event) => {
-							this.onKeyPress(event);
-						}}>
-							<FlatFile file={
-								{
-									name: rootFile,
-									isDirectory: true
-								}
-							}>
+						<Scroller>
+							<div style={inlineStyles} onKeyPress={(event) => {
+								this.onKeyPress(event);
+							}}>
+								<FlatFile file={
+									{
+										name: rootFile,
+										isDirectory: true
+									}
+								}>
 
-							</FlatFile>
-							{filesDOM.length <= 0 ? <Loading/> : filesDOM}
-						</div>
+								</FlatFile>
+								{filesDOM.length <= 0 ? <Loading/> : filesDOM}
+							</div>
+						</Scroller>
 
 					</Layout2>
 				</KeyboardEventHandler>
