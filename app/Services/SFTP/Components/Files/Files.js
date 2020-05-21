@@ -89,7 +89,6 @@ class Files extends Component {
 		const { dispatch, pwd } = this.props;
 
 		if (pwd) {
-			console.log('yea?12234232');
 			dispatch(SFTP.dispatchActions().getRawFiles(pwd));
 			//dispatch(SFTP.dispatchActions().getFiles(pwd));
 		}
@@ -114,7 +113,6 @@ class Files extends Component {
 	}
 
 	onLocalFileChange(localPath) {
-		console.log('change of localPath', localPath);
 		this.setState({ localPath });
 	}
 

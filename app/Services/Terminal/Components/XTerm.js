@@ -25,7 +25,11 @@ class XTerm extends React.Component {
 	constructor(props, context) {
 		super(props, context);
 		this.state = {
-			isFocused: false
+			isFocused: false,
+			height : 100,
+			width : 100,
+			hasResized : false,
+
 		};
 
 
@@ -45,8 +49,10 @@ class XTerm extends React.Component {
 
 		this.xterm.open(this.container);
 
+		this.onResize = this.onResize.bind(this);
+
 		this.xterm.on('data', this.onInput);
-		this.xterm.on('resize', this.onResize);
+		this.xterm.on('resize',  this.onResize);
 
 		this.xterm.attachCustomKeyEventHandler((e) => {
 			// Ctrl + Shift + C
@@ -69,6 +75,7 @@ class XTerm extends React.Component {
 		});
 		await this.sshClient.openChannel('terminal.resize', (channel) => {
 			this.resizeChannel = channel;
+			//this.onResize();
 		});
 	}
 
@@ -98,6 +105,8 @@ class XTerm extends React.Component {
 		this.xterm.on('focus', this.focusChanged.bind(this, true));
 		this.xterm.on('blur', this.focusChanged.bind(this, false));
 
+		this.xterm.fit();
+
 		fit.fit(this.xterm);
 
 		if (this.props.onContextMenu) {
@@ -109,7 +118,6 @@ class XTerm extends React.Component {
 		if (this.props.value) {
 			this.xterm.write(this.props.value);
 		}
-		this.onResize();
 	}
 
 	componentWillUnmount() {
@@ -176,20 +184,19 @@ class XTerm extends React.Component {
 	};
 
 	onResize() {
+		const  {height, width} = this.state;
 
-		console.log("Terminal resize");
 		// Send a socket message here of a resize
 		if (this.xterm) {
-			this.xterm.fit();
 			var body = JSON.stringify({
-				X: this.container.clientWidth,
-				Y: this.container.clientHeight,
+				X: width,
+				Y: height - 25,
 				Cols: this.xterm.cols,
 				Rows: this.xterm.rows
 			});
-			console.log("Terminal resize 2", {c: this.resizeChannel,body});
 			this.resizeChannel && this.resizeChannel.write(body);
-			this.xterm.fit();
+
+			//this.xterm.fit();
 			//sshClient.sendRequest('terminal.resize', );
 			//this.xterm.resize(Math.round(this.xterm.cols), Math.round(this.xterm.rows));
 		}
@@ -209,6 +216,7 @@ class XTerm extends React.Component {
 
 	render() {
 		const {height} = this.props;
+		const  {hasResized} = this.state;
 		const terminalClassName = 'myTerminal';
 		this.onResize();
 		return (
@@ -218,16 +226,18 @@ class XTerm extends React.Component {
 				onResize={contentRect => {
 					this.setState({
 						width: contentRect.bounds.width,
-						height: contentRect.bounds.height
+						height: contentRect.bounds.height,
+						hasResized : true
 					});
 					this.onResize();
+					this.xterm && this.xterm.fit();
 				}}
 			>{({ measureRef }) => (
 				<div
 					ref={measureRef}
 					style={{
-						height: '100%',
-						width: '100%'
+						height: "100%",
+						width:  '100%'
 					}}>
 
 					<Layout2>
