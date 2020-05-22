@@ -8,9 +8,7 @@ import Terminal from '../../Services/Terminal';
 import RecentCommands from '../../Services/History';
 import CommandList from '../../Services/CommandList';
 
-import FlexLayout from 'flexlayout-react';
 import React from 'react';
-import { goldenLayoutSingleton } from '../GoldenLayout/GoldenLayoutSingleton';
 import type { ConfigPart } from '../../components/DockerLayout/DockerProps';
 import { adaptConfig } from '../../components/FlexLayout/FlexLayout';
 

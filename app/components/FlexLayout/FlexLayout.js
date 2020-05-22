@@ -3,6 +3,7 @@ import type { configType, DockerProps, getComponentType, onConfigChangeType } fr
 import { flexLayoutSingleton } from '../../NonReduxServices/FlexLayout/FlexLayoutSingleton';
 
 import FlexLayout from 'flexlayout-react';
+import './FlexLayout.css';
 
 function setPropetry(obj, modelName, value) {
 	if (value !== undefined) {
@@ -60,16 +61,26 @@ export function FlexLayoutAdapter(props: DockerProps) {
 
 	var model = config;
 
-	if (shouldAdaptConfig){
+	if (shouldAdaptConfig) {
 		var layout = adaptConfig(config);
 		model = {
 			global: {
-				splitterSize : 2,
+				splitterSize: 1,
+				borderBarSize: 20,
+				tabSetTabStripHeight: 20,
+				tabSetHeaderHeight: 22,
+				tabSetClassNameTabStrip: 'tabStrip',
+				tabSetClassNameHeader: 'flexHeader'
 			},
 			borders: [],
 			layout
 		};
 	}
 
-	return { model: FlexLayout.Model.fromJson(model), factory: getComponent, onModelChange: onConfigChange, ref:(ref) => flexLayoutSingleton.setReference(ref) };
+	console.log('Model', FlexLayout.Model.fromJson(model));
+
+	return {
+		model: FlexLayout.Model.fromJson(model), factory: getComponent, onModelChange: onConfigChange,
+		ref: (ref) => flexLayoutSingleton.setReference(ref)
+	};
 }

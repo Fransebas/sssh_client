@@ -27,7 +27,7 @@ class TerminalBar extends React.Component<TerminalBarProps> {
 				<CopyToClipboard size={25} text={pwd}>
 					<CIconButton type={'copy'} />
 				</CopyToClipboard>
-				<Subtitle size={45}>cwd :</Subtitle>
+				<Subtitle size={70}>cwd :</Subtitle>
 				<div style={{
 					width: '100%',
 					height: '100%',

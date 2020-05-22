@@ -18,14 +18,20 @@
     <script>window.ReactDOM = require('react-dom');</script>
     <script>window.React = require('react');</script>
 
-    <link rel="stylesheet" href="../node_modules/sssh-flexlayout-react/style/dark.css" />
+    <!--<link rel="stylesheet" href="../node_modules/sssh-flexlayout-react/style/dark.css" />-->
 
-    <style>
-        .flexlayout__tabset-selected
-        {
-            background-image: linear-gradient(#444, #444) !important;
-        }
-    </style>
+    <!-- Plugin CSS -->
+    <link type="text/css" href="../node_modules/overlayscrollbars/css/OverlayScrollbars.css" rel="stylesheet"/>
+    <!-- Plugin JS -->
+    <script type="text/javascript" src="../node_modules/overlayscrollbars/js/OverlayScrollbars.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            //The first argument are the elements to which the plugin shall be initialized
+            //The second argument has to be at least a empty object or a object with your desired options
+            OverlayScrollbars(document.getElementById("myTerminal"), { });
+        });
+    </script>
 
     <!--<script src="../node_modules/react/umd/react.development.js" ></script>-->
     <!--<script src="../node_modules/react-dom/umd/react-dom.development.js" ></script>-->

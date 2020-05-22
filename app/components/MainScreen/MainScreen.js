@@ -73,7 +73,9 @@ class MainScreen extends Component {
 					<PluginBar onHideClick={() => this.setState({ showPlugin: false })}/>
 				</Drawer>
 
-				<div>
+				<div style={{
+					height: 25,
+				}}>
 					<TopBar showPluginMenu={() => {
 						this.setState({ showPlugin: true });
 					}
@@ -83,9 +85,9 @@ class MainScreen extends Component {
 
 
 				<div style={{
-					height: height - 25,
+					height: height - 26,
 					width:"100%",
-					top:"25px",
+					top:"26px",
 					position:"absolute"
 				}}>
 					<DockerAdapter adapter={FlexLayoutAdapter}
