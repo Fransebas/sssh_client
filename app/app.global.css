@@ -27,17 +27,17 @@ Scrollbar style
 padding-right: 16px;
 */
 
-.scroller::-webkit-scrollbar {
-    /*width: 0px;*/
-    /*height: 0px;*/
+*::-webkit-scrollbar {
+    /* width: 0px;*/
+    /*height: 0px; */
     width: 10px;
     height: 10px;
 }
-.scroller::-webkit-scrollbar-track {
+*::-webkit-scrollbar-track {
     background: rgba(0,0,0,0.1);
 
 }
-.scroller::-webkit-scrollbar-thumb {
+*::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.67);
     /*visibility:hidden;*/
     /*display: none;*/
