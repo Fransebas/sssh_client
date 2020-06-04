@@ -134,8 +134,6 @@ class Files extends Component {
 
 	onRefresh() {
 		const { dispatch } = this.props;
-
-		console.log('yea?888888');
 		dispatch(SFTP.dispatchActions().getRawFiles(this.props.pwd));
 		//dispatch(SFTP.dispatchActions().getFiles(this.props.pwd));
 	}

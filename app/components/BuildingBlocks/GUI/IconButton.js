@@ -37,7 +37,7 @@ import IconButton from '@material-ui/core/IconButton/IconButton';
 The purpose of this class is to abstract the buttons to make it easier to change
 the icons or something else in the future
 ***/
-export function CIconButton({ type, onClick, style }) {
+export function CIconButton({ type, onClick, style, buttonPadding }) {
 	var Component;
 
 	switch (type) {
@@ -130,6 +130,8 @@ export function CIconButton({ type, onClick, style }) {
 		<IconButton aria-label="input" size="small" onClick={(e) => {
 			e.stopPropagation();
 			onClick && onClick();
+		}}  style={{
+			padding : buttonPadding ? buttonPadding : null
 		}}>
 			<Component style={style} htmlColor={Theme.plugin.color} fontSize="small"/>
 		</IconButton>

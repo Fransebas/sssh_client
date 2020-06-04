@@ -15,6 +15,21 @@ import Measure from 'react-measure';
 import TerminalBar from './TerminalBar';
 import { Layout2 } from '../../../components/BuildingBlocks/GUI/Layouts/Layout2';
 
+import ResizeObserver from 'react-resize-observer';
+
+class Observer extends React.Component {
+
+
+	componentDidUpdate() {
+		const { callback } = this.props;
+		callback && callback();
+	}
+
+	render() {
+		return (<></>);
+	}
+}
+
 
 class XTerm extends React.Component {
 	xterm: Terminal;
@@ -26,9 +41,9 @@ class XTerm extends React.Component {
 		super(props, context);
 		this.state = {
 			isFocused: false,
-			height : 100,
-			width : 100,
-			hasResized : false,
+			height: 100,
+			width: 100,
+			hasResized: false
 
 		};
 
@@ -52,7 +67,7 @@ class XTerm extends React.Component {
 		this.onResize = this.onResize.bind(this);
 
 		this.xterm.on('data', this.onInput);
-		this.xterm.on('resize',  this.onResize);
+		this.xterm.on('resize', this.onResize);
 
 		this.xterm.attachCustomKeyEventHandler((e) => {
 			// Ctrl + Shift + C
@@ -87,6 +102,7 @@ class XTerm extends React.Component {
 	}
 
 
+
 	componentDidMount() {
 		const { dispatch } = this.props;
 		//this.xterm = terminalList.link('abc', this.container);
@@ -105,7 +121,7 @@ class XTerm extends React.Component {
 		this.xterm.on('focus', this.focusChanged.bind(this, true));
 		this.xterm.on('blur', this.focusChanged.bind(this, false));
 
-		this.xterm.fit();
+		//this.xterm.fit();
 
 		fit.fit(this.xterm);
 
@@ -125,21 +141,14 @@ class XTerm extends React.Component {
 		this.xterm.dispose();
 	}
 
-	// componentWillReceiveProps(nextProps) {
-	//     if (nextProps.hasOwnProperty('value')) {
-	//         this.setState({ value.value });
-	//     }
-	// }
-
 	shouldComponentUpdate(nextProps, nextState) {
 		const { dispatch } = this.props;
+		if (nextState.height !== this.state.height || nextState.width !== this.state.width){
+			return true;
+		}
 		if (nextProps.command) {
 			this.onInput(nextProps.command);
 			dispatch(terminal.dispatchActions().erase());
-			return false;
-		}
-		if (nextProps.resize !== this.props.resize) {
-			this.onResize();
 			return false;
 		}
 		if (nextProps.hasOwnProperty('value') && nextProps.value != this.props.value) {
@@ -184,21 +193,16 @@ class XTerm extends React.Component {
 	};
 
 	onResize() {
-		const  {height, width} = this.state;
-
-		// Send a socket message here of a resize
+		const { height, width } = this.state;
+		// Send a message to the server that the screen has resized
 		if (this.xterm) {
 			var body = JSON.stringify({
 				X: width,
-				Y: height - 25,
+				Y: height - 26,
 				Cols: this.xterm.cols,
 				Rows: this.xterm.rows
 			});
 			this.resizeChannel && this.resizeChannel.write(body);
-
-			//this.xterm.fit();
-			//sshClient.sendRequest('terminal.resize', );
-			//this.xterm.resize(Math.round(this.xterm.cols), Math.round(this.xterm.rows));
 		}
 	}
 
@@ -214,40 +218,52 @@ class XTerm extends React.Component {
 		this.props.onContextMenu && this.props.onContextMenu(e);
 	}
 
+	// componentDidUpdate(){
+	// 	this.xterm && this.xterm.fit();
+	// }
+
 	render() {
-		const {height} = this.props;
-		const  {hasResized} = this.state;
+		const { height } = this.state;
 		const terminalClassName = 'myTerminal';
-		this.onResize();
+
+		console.log("height", height);
+		this.xterm && this.xterm.fit();
+
 		return (
+			<div
+				//ref={measureRef}
+				style={{
+					height: '100%',
+					width: '100%'
+				}}>
+				<ResizeObserver
+					onResize={(rect) => {
+						console.log("rect", rect);
+						this.setState({
+							width: rect.width,
+							height: rect.height,
+							hasResized: true
+						});
+						this.xterm && this.xterm.fit();
+					}}
 
-			<Measure
-				bounds
-				onResize={contentRect => {
-					this.setState({
-						width: contentRect.bounds.width,
-						height: contentRect.bounds.height,
-						hasResized : true
-					});
-					this.onResize();
-					this.xterm && this.xterm.fit();
-				}}
-			>{({ measureRef }) => (
-				<div
-					ref={measureRef}
-					style={{
-						height: "100%",
-						width:  '100%'
-					}}>
+				/>
 
-					<Layout2>
-						<div id={terminalClassName} ref={ref => (this.container = ref)} className={terminalClassName}> </div>
-						<TerminalBar size={25} />
-					</Layout2>
+
+				<div style={{
+					height: height - 26,
+					width: '100%'
+				}} id={terminalClassName} ref={ref => (this.container = ref)}
+				     className={terminalClassName}>
 				</div>
-			)}
+				<div  style={{
+					height: 25,
+					width: '100%'
+				}}>
+					<TerminalBar size={25}/>
+				</div>
+			</div>
 
-			</Measure>
 		);
 	}
 }

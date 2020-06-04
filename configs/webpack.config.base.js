@@ -60,7 +60,7 @@ export default {
 			NODE_ENV: 'production'
 		}),
 		new WorkerPlugin(),
-		//new MonacoWebpackPlugin(),
+		new MonacoWebpackPlugin(),
 		new webpack.NamedModulesPlugin(),
 		new webpack.ProvidePlugin({
 			React: 'react',

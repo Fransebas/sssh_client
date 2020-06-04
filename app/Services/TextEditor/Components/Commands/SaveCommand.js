@@ -1,7 +1,7 @@
-import { InputManager } from '../../../components/BuildingBlocks/CommandLine/CommandLine';
-import { textEditorActions } from '../textEditor.actions';
-import TextEditor from './TextEditor';
-import { EditorCommand } from './types';
+import { InputManager } from '../../../../components/BuildingBlocks/CommandLine/CommandLine';
+import { textEditorActions } from '../../textEditor.actions';
+import TextEditor from '../TextEditor';
+import { EditorCommand } from '../types';
 
 export class SaveCommand extends EditorCommand {
 

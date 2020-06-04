@@ -1,9 +1,9 @@
-import { InputManager } from '../../../components/BuildingBlocks/CommandLine/CommandLine';
-import TextEditor from './TextEditor';
+import { InputManager } from '../../../../components/BuildingBlocks/CommandLine/CommandLine';
+import TextEditor from '../TextEditor';
 
-import TextEditorModule from '../../TextEditor';
-import { EditorCommand } from './types';
-import { globalAPI } from '../../../NonReduxServices/API/API';
+import TextEditorModule from '../../index';
+import { EditorCommand } from '../types';
+import { globalAPI } from '../../../../NonReduxServices/API/API';
 
 async function showHelp(yargs) {
 	return new Promise((resolve, reject) => yargs.outputHelp(s => resolve(s)));
@@ -33,9 +33,6 @@ export class HelpCommand extends EditorCommand {
 
 	yargsOptions(program) {
 		program.arguments("[command]");
-
-
-		//.help('Show this help message')
 	}
 
 	async start(programs) {

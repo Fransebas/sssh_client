@@ -55,7 +55,7 @@ export const filesService = {
 			return (a.filename + '').localeCompare(b.filename);
 		});
 
-		var filesInfoRaw = await sshClient.sendRequest('exec.once', `command -v gstat >/dev/null 2>&1 && gstat --printf="%N://:%F\\\\n" "${path}"* "${path}".* || stat --printf="%N://:%F\\n" "${path}"* "${path}".*`);
+		var filesInfoRaw = await sshClient.sendRequest('exec.once', `command -v /usr/local/bin/gstat >/dev/null 2>&1 && /usr/local/bin/gstat --printf="%N://:%F\\\\n" "${path}"* "${path}".* || stat --printf="%N://:%F\\n" "${path}"* "${path}".*`);
 		console.log('files res', processFileInfo(filesInfoRaw));
 		let filesInfo = processFileInfo(filesInfoRaw);
 

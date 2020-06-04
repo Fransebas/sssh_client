@@ -23,15 +23,19 @@ import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
 // 	}
 // }
 
+let validLanguages = ["javascript", "python", "java", "csharp", "html", "json", "css", "rust"];
 
-function getLenguage(extension: string) {
-	if (['js', 'jsx'].indexOf(extension) > -1) {
+
+// TODO: there is a typo but I'm afraid to refactor
+function getLenguage(iextension: string) {
+	let extension = iextension.toLowerCase();
+	if (['js', 'jsx', 'javascript'].indexOf(extension) > -1) {
 		return 'javascript';
-	} else if (['py'].indexOf(extension) > -1) {
+	} else if (['py', 'python'].indexOf(extension) > -1) {
 		return 'python';
 	} else if (['java'].indexOf(extension) > -1) {
 		return 'java';
-	} else if (['cs'].indexOf(extension) > -1) {
+	} else if (['cs', 'csharp', 'c#'].indexOf(extension) > -1) {
 		return 'csharp';
 	} else if (['html'].indexOf(extension) > -1) {
 		return 'html';

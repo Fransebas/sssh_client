@@ -1,6 +1,6 @@
-import { InputManager } from '../../../components/BuildingBlocks/CommandLine/CommandLine';
-import TextEditor from './TextEditor';
-import { EditorCommand } from './types';
+import { InputManager } from '../../../../components/BuildingBlocks/CommandLine/CommandLine';
+import TextEditor from '../TextEditor';
+import { EditorCommand } from '../types';
 
 export class GotoCommand extends EditorCommand {
 

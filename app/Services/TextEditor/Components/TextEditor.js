@@ -6,12 +6,15 @@ import { Editors, editors } from '../TextEditorService/TextEditorService';
 import CommandLine, { InputManager } from '../../../components/BuildingBlocks/CommandLine/CommandLine';
 import ResizeObserver from "react-resize-observer";
 import FileSelector from '../../LocalFiles/Components/FileSelector';
-import { SaveCommand } from './SaveCommand';
+import { SaveCommand } from './Commands/SaveCommand';
 import { EditorCommand } from './types';
-import { HelpCommand } from './Help';
-import { FindCommand } from './Find';
-import { ReplaceCommand } from './Replace';
-import { GotoCommand } from './goto';
+import { HelpCommand } from './Commands/Help';
+import { FindCommand } from './Commands/Find';
+import { ReplaceCommand } from './Commands/Replace';
+import { GotoCommand } from './Commands/goto';
+import { LanguageCommand } from './Commands/Language';
+import { Layout2 } from '../../../components/BuildingBlocks/GUI/Layouts/Layout2';
+import { TextEditorStatus } from './TextEditorStatus';
 
 export interface TextEditorProps extends DispatchableComponentInterface {
 
@@ -43,6 +46,10 @@ class TextEditor extends React.Component<TextEditorProps, any> {
 
 	getValue() {
 		return editors.getValue()
+	}
+
+	setLanguage(lang : string){
+		return editors.setLanguage(lang);
 	}
 
 	getEditor() : Editors  {
@@ -78,26 +85,34 @@ class TextEditor extends React.Component<TextEditorProps, any> {
 	}
 
 	render() {
+		const { path } = this.props;
 		const { stdout, prompt, inputSuggest, height } = this.state;
 
 		return (
 			<div style={{
 				height: '100%',
 			}}>
-				<FileSelector isFolder={false} visible={false} activate={(f) => this.activateFileSelector = f} onChange={(path) => this.localFileSelected(path)}> </FileSelector>
+				<FileSelector isFolder={false} visible={false} activate={(f) => this.activateFileSelector = f} onChange={(path) => this.localFileSelected(path)}/>
 				<ResizeObserver onResize={(rect) => {
 					this.sizeChange({ width: rect.width, height: rect.height });
 				}}> </ResizeObserver>
 
-				<div style={{
-					height : height - 40 + 1
-				}} ref={ref => (this.container = ref)}>
-				</div>
-				<div style={{
-					height: '40px'
-				}}>
-					<CommandLine getInputManager={(im) => this.onInputManager(im)} rows={3} scrollback={1}/>
-				</div>
+				<Layout2>
+					<TextEditorStatus style={{
+						height : "100%"
+					}} size={15} path={path}/>
+					<div style={{
+						height : "100%"
+					}} ref={ref => (this.container = ref)}>
+					</div>
+					<div size={40} style={{
+						height : "100%"
+					}}>
+						<CommandLine getInputManager={(im) => this.onInputManager(im)} rows={3} scrollback={1}/>
+					</div>
+				</Layout2>
+
+
 			</div>
 		);
 	}
@@ -128,7 +143,8 @@ class TextEditorCommands {
 			new SaveCommand(),
 			new FindCommand(),
 			new ReplaceCommand(),
-			new GotoCommand()
+			new GotoCommand(),
+			new LanguageCommand()
 		];
 		var helpCommand = new HelpCommand(commandList);
 		commandList.push(helpCommand);

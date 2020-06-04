@@ -1,8 +1,8 @@
-import { InputManager } from '../../../components/BuildingBlocks/CommandLine/CommandLine';
-import TextEditor from './TextEditor';
-import { EditorCommand } from './types';
+import { InputManager } from '../../../../components/BuildingBlocks/CommandLine/CommandLine';
+import TextEditor from '../TextEditor';
+import { EditorCommand } from '../types';
 
-export class ReplaceCommand extends EditorCommand {
+export class FindCommand extends EditorCommand {
 
 	inputManager: InputManager;
 	dispatch;
@@ -17,24 +17,25 @@ export class ReplaceCommand extends EditorCommand {
 	}
 
 	yargsOptions(program){
-		return program.arguments("[regex]")
+		program.arguments('[pattern]');
 	}
 
 	async start(program) {
+
 		var editor = this.editor.getEditor();
 
 		var pattern = "";
 
 		if (program.args.length > 0)
 			pattern = program.args[0];
-		editor.replace(pattern + "")
+		editor.find(pattern + "")
 	}
 
 	description(){
-		return "Find the next match of the given pattern in the text and opens the replace UI"
+		return "Find the next match of the given pattern in the text"
 	}
 
 	nameAndAlias(): string[] {
-		return ["replace", "r"];
+		return ["find", "f"];
 	}
 }
