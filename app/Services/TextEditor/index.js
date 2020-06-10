@@ -6,8 +6,12 @@ import terminalReducer from '../Terminal/terminal.reducer';
 import { terminalConstants } from '../Terminal/terminal.constants';
 import { terminalActions } from '../Terminal/terminal.actions';
 import { Element } from 'react';
+import { Provider } from 'react-redux';
+import { createStore } from 'redux';
+import React from 'react'
 
-import TextEditorComponent from "./Components/TextEditor";
+
+import TextEditorComponent from './Components/TextEditor';
 
 const textEditor = {
 	name: 'textEditor',
@@ -18,36 +22,59 @@ const textEditor = {
 };
 
 //export default textEditor;
-
-export class TextEditor extends CModule {
+//export class TextEditor extends CModule {
+export class TextEditor {
 	name = 'textEditor';
 
 	foreignModuleConstants = {
-		MAN : {
-			FETCH_MANUAL : "FETCH_MANUAL",
-			DISPLAY : "DISPLAY"
+		MAN: {
+			FETCH_MANUAL: 'FETCH_MANUAL',
+			DISPLAY: 'DISPLAY'
 		}
 	};
 
-	getTitle(){
-		return "Text Editor";
+	static PUBLIC_INTERFACE = {
+		OPEN_NEW: 'OPEN_NEW',
+	};
+
+	init() {
 	}
 
-	getName() : string {
+	getTitle() {
+		return 'Text Editor';
+	}
+
+	getName(): string {
 		return this.name;
 	}
 
-	rootComponent() : Element {
-		return TextEditorComponent
+	rootComponent(): Element {
+		let store = createStore(this.reduce);
+		return () => (
+			<Provider store={store}>
+				<TextEditorComponent />
+			</Provider>
+		);
 	}
 
-	reduce(state :any, action : any) : any {
+	reduce(state: any, action: any): any {
 		return textEditorReducer(state, action);
+	}
+
+	messageReceived(action : string, value : any){
+		console.log("TextEditor message reicived");
+		switch (action) {
+			case TextEditor.PUBLIC_INTERFACE.OPEN_NEW:
+				this.API.addComponent(this.getName(), this.getName(), true);
+				break;
+			default:
+				break
+		}
 	}
 
 	constants = textEditorConstants;
 
-	getInitialState() : any {
+	getInitialState(): any {
 		return initialState;
 	}
 
@@ -56,4 +83,9 @@ export class TextEditor extends CModule {
 	}
 }
 
-export default new TextEditor() ;
+export default new TextEditor();
+
+
+class StoreHandler {
+
+}

@@ -6,6 +6,8 @@ import { Element } from 'react';
 import ProcessStatusC from '../ProcessStatus/Components/ProcessStatus.component';
 
 import FilesComponent from "./Components/Files/Files";
+import { createStandardAction } from '../utils';
+import { filesService } from './SFTP.service';
 
 const service = {
 	name: 'files',
@@ -42,8 +44,21 @@ export class Files extends CModule {
 		return initialState;
 	}
 
+	// async openFile(fileText){
+	// 	this.API.sendMessage("OPEN_NEW", fileText);
+	// }
+
 	dispatchActions() {
-		return filesActions;
+		return {
+			//openFile: createStandardAction(this.openFile, filesConstants, 'FILES_OPEN', 'null'),
+			getFiles: createStandardAction(filesService.getFiles, filesConstants, 'FILES_LS_INFO', 'newFiles'),
+			getRawFiles: createStandardAction(filesService.getFiles, filesConstants, 'FILES_LS', 'newFiles'),
+			getPrevRoot: createStandardAction(filesService.getFiles, filesConstants, 'FILES_LS_PREV', 'newFiles'),
+			getNextRoot: createStandardAction(filesService.getFiles, filesConstants, 'FILES_LS_NEXT', 'newFiles'),
+			getFileInfo: createStandardAction(filesService.getFileInfo, filesConstants, 'FILES_INFO', 'info'),
+			scpDownload: createStandardAction(filesService.scpDownload, filesConstants, 'FILES_DOWNLOAD', 'upload'),
+			scpUpload: createStandardAction(filesService.scpUpload, filesConstants, 'FILES_UPLOAD', 'download')
+		};
 	}
 }
 

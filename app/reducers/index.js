@@ -16,7 +16,7 @@ import ProcessStatus from '../Services/ProcessStatus';
 import tail from '../Services/Tail';
 import plugins from '../Services/Plugins';
 
-import { API as API2, globalAPI } from '../NonReduxServices/API/API';
+import { API as API2 } from '../NonReduxServices/API/API';
 import { CModule } from '../Services/types';
 import { createSSSHAction, sshClient } from '../Services/utils';
 
@@ -61,35 +61,6 @@ var Components = [{ Layout }, { InputManager }, { CommandLine }, { HistoryContro
 
 // end of imports for plugins
 
-// /**
-//  * This reducer makes the state returns to the default values
-//  * */
-// function generalReducer(state, action, initialState) {
-// 	switch (action.type) {
-// 		case '@@INIT':
-// 			return {
-// 				...initialState, disconnect: {
-// 					disconnect: true
-// 				}
-// 			};
-// 		case 'DISCONNECT':
-// 			return {
-// 				...initialState, disconnect: {
-// 					disconnect: true
-// 				}
-// 			};
-// 		case 'SSH_CONNECT_SUCCESS':
-// 			return {
-// 				...state, disconnect: {
-// 					disconnect: false
-// 				}
-// 			};
-// 		default:
-// 			return state;
-// 	}
-//
-// }
-
 function disconnect(state = { disconnect: true }, action) {
 	return state;
 }
@@ -127,21 +98,9 @@ export default function createRootReducer(history: History) {
 	modulesSingleton.init(api);
 
 	services.forEach((module: CModule) => {
-		//var moduleInstance : CModule = new module();
+		api.addModule(module);
 		modulesSingleton.initModule2(module, reducers);
-
-		// initialState[moduleInstance.getName()] = { ...moduleInstance.getInitialState() };
-		//
-		// reducers[moduleInstance.getName()] = (state = moduleInstance.getInitialState(), action) => moduleInstance.reduce(state, action);
-		//
-		// moduleInstance.init(api);
-		// initState[module.getName()] = {};
-		//service["API"] = new API(service.getName());
 	});
-
-	console.log("modulesSingleton.initialState",modulesSingleton.initialState);
-
-	//reducers["modules"] = (state = {}, action) => modulesSingleton.modulesReducer(state, action);
 
 	return (state, action) => {
 		var s = modulesSingleton.modulesReducer(state, action);

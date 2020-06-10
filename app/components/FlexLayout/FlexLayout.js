@@ -77,8 +77,6 @@ export function FlexLayoutAdapter(props: DockerProps) {
 		};
 	}
 
-	console.log('Model', FlexLayout.Model.fromJson(model));
-
 	return {
 		model: FlexLayout.Model.fromJson(model), factory: getComponent, onModelChange: onConfigChange,
 		ref: (ref) => flexLayoutSingleton.setReference(ref)

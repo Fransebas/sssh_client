@@ -116,9 +116,17 @@ class FlexLayoutSingleton {
 	}
 
 	getComponent(node){
-
 		var componentName = node.getComponent();
 		return this.components[componentName];
+	}
+
+	addTab(componentName : string, title : string, canClose : boolean = false){
+		this.layout.layout.addTabToActiveTabSet({
+			type: 'component',
+			name: title,
+			componentName,
+			canClose
+		});
 	}
 
 	shouldAdapt(){

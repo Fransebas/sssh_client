@@ -109,7 +109,8 @@ class Files extends Component {
 
 	onOpen(path: string) {
 		const { dispatch } = this.props;
-		dispatch(textEditorActions.open(path));
+		dispatch(textEditorActions.openFile(path));
+		//dispatch(textEditorActions.open(path));
 	}
 
 	onLocalFileChange(localPath) {

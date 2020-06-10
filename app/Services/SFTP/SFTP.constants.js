@@ -7,5 +7,6 @@ export const filesConstants = Constants('FILES', [
 	'INFO',
 	'DOWNLOAD',
 	'UPLOAD',
-	'LS_INFO'
+	'LS_INFO',
+	'OPEN'
 ]);

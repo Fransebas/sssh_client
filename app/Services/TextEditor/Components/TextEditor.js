@@ -95,7 +95,7 @@ class TextEditor extends React.Component<TextEditorProps, any> {
 				<FileSelector isFolder={false} visible={false} activate={(f) => this.activateFileSelector = f} onChange={(path) => this.localFileSelected(path)}/>
 				<ResizeObserver onResize={(rect) => {
 					this.sizeChange({ width: rect.width, height: rect.height });
-				}}> </ResizeObserver>
+				}}/>
 
 				<Layout2>
 					<TextEditorStatus style={{
@@ -120,8 +120,9 @@ class TextEditor extends React.Component<TextEditorProps, any> {
 
 
 function mapStateToProps(state) {
+	console.log("state!!!", state);
 	return {
-		...state.textEditor
+		...state
 	};
 }
 
