@@ -22,8 +22,7 @@ const textEditor = {
 };
 
 //export default textEditor;
-//export class TextEditor extends CModule {
-export class TextEditor {
+export class TextEditor extends CModule {
 	name = 'textEditor';
 
 	foreignModuleConstants = {
@@ -36,9 +35,6 @@ export class TextEditor {
 	static PUBLIC_INTERFACE = {
 		OPEN_NEW: 'OPEN_NEW',
 	};
-
-	init() {
-	}
 
 	getTitle() {
 		return 'Text Editor';
@@ -62,7 +58,6 @@ export class TextEditor {
 	}
 
 	messageReceived(action : string, value : any){
-		console.log("TextEditor message reicived");
 		switch (action) {
 			case TextEditor.PUBLIC_INTERFACE.OPEN_NEW:
 				this.API.addComponent(this.getName(), this.getName(), true);

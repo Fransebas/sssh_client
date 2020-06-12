@@ -109,7 +109,7 @@ class Files extends Component {
 
 	onOpen(path: string) {
 		const { dispatch } = this.props;
-		dispatch(textEditorActions.openFile(path));
+		dispatch(SFTP.dispatchActions().openFile(path));
 		//dispatch(textEditorActions.open(path));
 	}
 

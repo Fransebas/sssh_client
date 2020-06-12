@@ -15,8 +15,7 @@ const service = {
 
 //export default service;
 
-//export class LocalFiles extends CModule {
-export class LocalFiles  {
+export class LocalFiles extends CModule {
 	name = 'localFiles';
 
 	getTitle(){

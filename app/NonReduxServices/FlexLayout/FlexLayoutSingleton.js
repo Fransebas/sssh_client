@@ -11,6 +11,8 @@ import CommandList from '../../Services/CommandList';
 import React from 'react';
 import type { ConfigPart } from '../../components/DockerLayout/DockerProps';
 import { adaptConfig } from '../../components/FlexLayout/FlexLayout';
+import { CModule } from '../../Services/types';
+
 
 var initConfig = {
 	type: 'row',
@@ -117,15 +119,19 @@ class FlexLayoutSingleton {
 
 	getComponent(node){
 		var componentName = node.getComponent();
+		console.log("node",node);
+		console.log("node.getExtraData()",node.getExtraData());
 		return this.components[componentName];
 	}
 
 	addTab(componentName : string, title : string, canClose : boolean = false){
-		this.layout.layout.addTabToActiveTabSet({
-			type: 'component',
+		console.log("this.layout",this.layout);
+		this.layout.addTabToActiveTabSet({
+			type: 'tab',
 			name: title,
-			componentName,
-			canClose
+			component:componentName,
+			canClose,
+			config : "asdaldfjaklsdf"
 		});
 	}
 

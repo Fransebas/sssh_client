@@ -1,4 +1,3 @@
-import { API } from '../../NonReduxServices/API/API';
 import { Element } from 'react';
 
 export interface Service {
@@ -7,13 +6,11 @@ export interface Service {
 	constants: any,
 	actions: any,
 	initialState : any,
-	API : API,
+	API : any,
 }
 
 type actions = { [name] : () => any } ;
-/**
- * TODO: this is not yet in use, but is a good option
- * */
+
 export class CModule {
 
 	foreignModuleConstants;

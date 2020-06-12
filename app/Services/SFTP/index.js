@@ -44,13 +44,13 @@ export class Files extends CModule {
 		return initialState;
 	}
 
-	// async openFile(fileText){
-	// 	this.API.sendMessage("OPEN_NEW", fileText);
-	// }
+	async openFile(fileText){
+		this.API.sendMessage("OPEN_NEW", fileText);
+	}
 
 	dispatchActions() {
 		return {
-			//openFile: createStandardAction(this.openFile, filesConstants, 'FILES_OPEN', 'null'),
+			openFile: createStandardAction((fileText) => this.openFile(fileText), filesConstants, 'FILES_OPEN', 'null'),
 			getFiles: createStandardAction(filesService.getFiles, filesConstants, 'FILES_LS_INFO', 'newFiles'),
 			getRawFiles: createStandardAction(filesService.getFiles, filesConstants, 'FILES_LS', 'newFiles'),
 			getPrevRoot: createStandardAction(filesService.getFiles, filesConstants, 'FILES_LS_PREV', 'newFiles'),

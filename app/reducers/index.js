@@ -2,28 +2,32 @@
 import { combineReducers } from 'redux';
 import { connectRouter } from 'connected-react-router';
 
-import man from '../Services/Man';
-import Files from '../Services/SFTP';
-import LocalFiles from '../Services/LocalFiles';
-import terminal from '../Services/Terminal';
-import recentCommands from '../Services/History';
-import ssh from '../Services/SSH';
-import localStorage from '../Services/LocalStorage';
-import globalVariables from '../Services/GlobalVariables';
-import commandList from '../Services/CommandList';
-import textEditor from '../Services/TextEditor';
-import ProcessStatus from '../Services/ProcessStatus';
 import tail from '../Services/Tail';
-import plugins from '../Services/Plugins';
+
 
 import { API as API2 } from '../NonReduxServices/API/API';
 import { CModule } from '../Services/types';
 import { createSSSHAction, sshClient } from '../Services/utils';
 
+/**
+ *  Modules
+ * */
+import plugins, { Plugins } from '../Services/Plugins';
+import globalVariables, { GlobalVariables } from '../Services/GlobalVariables';
+import localStorage, { LocalStorage } from '../Services/LocalStorage';
+import ssh, { SSHModule } from '../Services/SSH';
+import recentCommands, { RecentCommands } from '../Services/History';
+import terminal, { Terminal } from '../Services/Terminal';
+import localFiles, { LocalFiles } from '../Services/LocalFiles';
+import files, { Files } from '../Services/SFTP';
+import man, { Man } from '../Services/Man';
+import commandList, { CommandList } from '../Services/CommandList';
+import textEditor, { TextEditor } from '../Services/TextEditor';
+import processStatus, { ProcessStatus } from '../Services/ProcessStatus';
 
-/*
-*  Imports for the plugins
-* */
+/**
+ *  Imports for the plugins
+ * */
 
 import Layout from '../components/BuildingBlocks/Layout/Layout.js';
 import { InputManager } from '../components/BuildingBlocks/CommandLine/CommandLine.js';
@@ -78,13 +82,28 @@ export default function createRootReducer(history: History) {
 		ssh,
 		recentCommands,
 		terminal,
-		LocalFiles,
-		Files,
+		localFiles,
+		files,
 		man,
 		commandList,
 		textEditor,
-		ProcessStatus,
+		processStatus,
 	];
+
+	modulesSingleton.moduleClases = {
+		[Plugins.name] : Plugins,
+		[GlobalVariables.name] : GlobalVariables,
+		[LocalStorage.name] : LocalStorage,
+		[SSHModule.name] : SSHModule,
+		[RecentCommands.name] : RecentCommands,
+		[Terminal.name] : Terminal,
+		[LocalFiles.name] : LocalFiles,
+		[Files.name] : Files,
+		[Man.name] : Man,
+		[CommandList.name] : CommandList,
+		[TextEditor.name] : TextEditor,
+		[ProcessStatus.name] : ProcessStatus,
+	};
 
 
 	var api = new API2( createSSSHAction, sshClient);

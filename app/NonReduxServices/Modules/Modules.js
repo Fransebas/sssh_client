@@ -6,6 +6,7 @@ import React, { Component } from 'react';
 
 import reactDOM from "react-dom";
 import { flexLayoutSingleton } from '../FlexLayout/FlexLayoutSingleton';
+import { randomString } from '../../Services/utils';
 
 var fs = require('fs');
 var path = require('path');
@@ -131,12 +132,21 @@ function test2(s) {
 
 export class Modules {
 
+	/** plugins is the list of loaded plugins
+	 * */
 	plugins = [];
+
+
 	pluginsMap = {};
 	api;
 	initialState = {};
+
+	/** modules is the list of loaded modules
+	 * */
 	modules = {};
 	store;
+
+	moduleClases : { [name : string] : CModule} = {};
 
 	init(api : API){
 		this.api = api;
@@ -162,6 +172,15 @@ export class Modules {
 		}
 
 		return state;
+	}
+
+	/** This new method to initialize modules doesn't take into account a global store
+	 * every module takes care of their own store of whatever they use
+	 * */
+	newInitModule(moduleName : string, args, position ?: number[]) : JSX.Element {
+		let module : CModule = this.moduleClases[moduleName](args);
+		module.init(this.api);
+		return module.rootComponent();
 	}
 
 	initModule(module: CModule, store) {

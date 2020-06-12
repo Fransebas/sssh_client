@@ -1,5 +1,4 @@
 import { FilesManager } from '../DirectoriesManager/FilesManager';
-import { CModule } from '../../Services/types';
 import { flexLayoutSingleton } from '../FlexLayout/FlexLayoutSingleton';
 
 
@@ -9,7 +8,7 @@ export class API {
 	createSSSHAction;
 	sshClient;
 	components = {};
-	modules;
+	modules = {};
 
 	constructor(createSSSHAction, sshClient){
 		//this.serviceName = serviceName;
@@ -22,7 +21,7 @@ export class API {
 		return new FilesManager();
 	}
 
-	addModule(module : CModule){
+	addModule(module){
 		this.modules[module.getName()] = module;
 	}
 
@@ -35,6 +34,12 @@ export class API {
 
 	addComponent(componentName : string, title : string, canClose : boolean = false){
 		flexLayoutSingleton.addTab(componentName, title, canClose);
+	}
+
+	/** Analogous to bash run command, of course here most likely the module has a graphic interface
+	 * and it's not just a command  **/
+	run(moduleName : string, args){
+
 	}
 }
 
