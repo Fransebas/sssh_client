@@ -15,7 +15,7 @@ const AppContainer = process.env.PLAIN_HMR ? Fragment : ReactHotAppContainer;
 //var worker = new Worker('./workerTest.js', { type: 'module' }); // , { type: 'module', target: 'node', }
 //worker.onmessage = (e) => { console.log("e", e.data)  };
 
-modulesSingleton.setStore(store);
+
 
 render(
   <AppContainer>

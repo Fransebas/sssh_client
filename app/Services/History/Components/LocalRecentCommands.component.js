@@ -3,16 +3,14 @@ import { connect } from 'react-redux';
 import history from '../index';
 import { Theme } from '../../../Themes/Themes';
 import terminal from '../../Terminal/index';
-
 import { Command } from '../../../components/ComonComponents/Command';
-
-import './RecentCommands.css';
 import { HorizontalLayout, VerticalLayout } from '../../../components/BuildingBlocks/GUI/Layouts/Layouts';
 import { CIconButton } from '../../../components/BuildingBlocks/GUI/IconButton';
 import { Input } from '../../../components/BuildingBlocks/GUI/Input';
 import { Subtitle } from '../../../components/BuildingBlocks/GUI/Subtitle';
 import { Text } from '../../../components/BuildingBlocks/GUI/Text';
 import { ClickableDiv } from '../../../components/BuildingBlocks/GUI/ClickableDiv';
+import './RecentCommands.css';
 
 const parentDiv = {
 	width: '100%',

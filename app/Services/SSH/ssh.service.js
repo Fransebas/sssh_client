@@ -20,7 +20,7 @@ export const sshService = {
 		await sftpClient.start();
 		return true;
 	},
-	selectSession: async (sessionID?: string = null) : Promise<SessionModel> => {
+	selectSession: async (sessionID: string = null) : Promise<SessionModel> => {
 		if (sessionID == null) {
 			sessionID = randomString(9);
 		}

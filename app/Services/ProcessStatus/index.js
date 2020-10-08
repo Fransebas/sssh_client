@@ -7,6 +7,10 @@ import { processStatusService } from './ProcessStatus.service';
 import processStatusReducer from './ProcessStatus.reducer';
 import { Element } from 'react';
 import ProcessStatusC from './Components/ProcessStatus.component';
+import { createStore } from "redux";
+import Provider from 'react-redux/es/components/Provider';
+import ManComponent from '../Man/Components/Man';
+import React from 'react';
 
 export class ProcessStatus extends CModule {
 	name = 'processStatus';
@@ -23,7 +27,12 @@ export class ProcessStatus extends CModule {
 	}
 
 	rootComponent() : Element {
-		return ProcessStatusC
+		let store = createStore(this.reduce);
+		return () => (
+			<Provider store={store}>
+				<ProcessStatusC />
+			</Provider>
+		);
 	}
 
 	reduce(state :any, action : any) : any {

@@ -3,6 +3,10 @@ import { IOChannelWrapper } from '../../NonReduxServices/SSH/SSSHClient';
 import { Element } from 'react';
 
 import TailComponent from './components/tail.component';
+import { createStore } from "redux";
+import Provider from 'react-redux/es/components/Provider';
+import FilesComponent from '../SFTP/Components/Files/Files';
+import React from 'react';
 
 export var Components = null;
 
@@ -73,7 +77,12 @@ export class Tail extends CModule {
 	}
 
 	rootComponent() : Element {
-		return TailComponent
+		let store = createStore(this.reduce);
+		return () => (
+			<Provider store={store}>
+				<TailComponent />
+			</Provider>
+		);
 	}
 
 	gettingFile(data) {

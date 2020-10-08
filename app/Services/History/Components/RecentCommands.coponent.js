@@ -3,21 +3,15 @@ import { connect } from 'react-redux';
 import recentCommands from '../index';
 import { Theme } from '../../../Themes/Themes';
 import terminal from '../../Terminal/index';
-
 import { Command } from '../../../components/ComonComponents/Command';
-
-import './RecentCommands.css';
 import { HorizontalLayout, VerticalLayout } from '../../../components/BuildingBlocks/GUI/Layouts/Layouts';
 import { CIconButton } from '../../../components/BuildingBlocks/GUI/IconButton';
 import { Input } from '../../../components/BuildingBlocks/GUI/Input';
 import { Subtitle } from '../../../components/BuildingBlocks/GUI/Subtitle';
 import { FastList } from '../../../components/BuildingBlocks/AbstractionLayer/List';
-import ResizeObserver from 'react-resize-observer';
 import { IOChannelWrapper } from '../../../NonReduxServices/SSH/SSSHClient';
-
-import ResizeSensor from 'css-element-queries/src/ResizeSensor';
-
 import Measure from 'react-measure';
+import './RecentCommands.css';
 
 const parentDiv = {
 	width: '100%',

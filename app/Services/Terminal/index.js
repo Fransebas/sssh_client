@@ -5,6 +5,9 @@ import { createSSSHAction, sshClient } from '../utils';
 
 import { Element } from 'react';
 import XTerm from './Components/XTerm';
+import { createStore } from "redux";
+import Provider from 'react-redux/es/components/Provider';
+import React from 'react';
 
 
 export class Terminal extends CModule {
@@ -15,7 +18,12 @@ export class Terminal extends CModule {
 	};
 
 	rootComponent() : Element {
-		return XTerm
+		let store = createStore(this.reduce);
+		return () => (
+			<Provider store={store}>
+				<XTerm />
+			</Provider>
+		);
 	}
 
 	getName() : string {

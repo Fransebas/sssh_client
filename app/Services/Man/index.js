@@ -6,6 +6,10 @@ import { Constants } from '../../reducers/Utils';
 import { Element } from 'react';
 
 import ManComponent from "./Components/Man";
+import { createStore } from "redux";
+import Provider from 'react-redux/es/components/Provider';
+import { FileSelector } from '../LocalFiles/Components/FileSelector';
+import React from 'react';
 
 const man: Service = {
 	name: 'man',
@@ -39,7 +43,12 @@ export class Man extends CModule {
 	}
 
 	rootComponent() : Element {
-		return ManComponent;
+		let store = createStore(this.reduce);
+		return () => (
+			<Provider store={store}>
+				<ManComponent />
+			</Provider>
+		);
 	}
 
 	reduce(state: any, action: any): any {

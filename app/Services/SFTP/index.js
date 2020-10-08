@@ -8,6 +8,9 @@ import ProcessStatusC from '../ProcessStatus/Components/ProcessStatus.component'
 import FilesComponent from "./Components/Files/Files";
 import { createStandardAction } from '../utils';
 import { filesService } from './SFTP.service';
+import { createStore } from "redux";
+import Provider from 'react-redux/es/components/Provider';
+import React from 'react';
 
 const service = {
 	name: 'files',
@@ -31,7 +34,12 @@ export class Files extends CModule {
 	}
 
 	rootComponent() : Element {
-		return FilesComponent
+		let store = createStore(this.reduce);
+		return () => (
+			<Provider store={store}>
+				<FilesComponent />
+			</Provider>
+		);
 	}
 
 	reduce(state :any, action : any) : any {

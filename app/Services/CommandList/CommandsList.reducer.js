@@ -13,6 +13,7 @@ const localCommandChange = (state, action) => {
 };
 
 const commandListReducer = (state = initialState, action) => {
+	console.log("List reducer", state);
     switch (action.type) {
         case commandsListConstants.CMND_LIST_GET_FULFILLED:
             return {

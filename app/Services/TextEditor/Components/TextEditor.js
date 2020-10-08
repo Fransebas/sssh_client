@@ -120,7 +120,7 @@ class TextEditor extends React.Component<TextEditorProps, any> {
 
 
 function mapStateToProps(state) {
-	console.log("state!!!", state);
+	console.log("Text Editor State", state);
 	return {
 		...state
 	};

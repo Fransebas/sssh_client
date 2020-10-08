@@ -64,7 +64,7 @@ class CommandsList extends React.Component<CommandsListProps, CommandsListState>
 
 
 	render() {
-		const { commands, onBack } = this.props;
+		const { commands = [], onBack } = this.props;
 		const { searching, query, height, width } = this.state;
 		var DOMCommands = [];
 		var i = 0;
@@ -124,7 +124,7 @@ class CommandsList extends React.Component<CommandsListProps, CommandsListState>
 					height: height - 35,
 					width
 				}}>
-					<FastList elementSize={25} elements={DOMCommands}> </FastList>
+					<FastList elementSize={25} elements={DOMCommands}/>
 				</div>
 			</div>
 		);
@@ -132,8 +132,9 @@ class CommandsList extends React.Component<CommandsListProps, CommandsListState>
 }
 
 function mapStateToProps(state) {
+
 	return {
-		...state.commandsList
+		...state
 	};
 }
 

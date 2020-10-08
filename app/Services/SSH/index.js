@@ -26,7 +26,7 @@ export class SSHModule extends CModule {
 		return this.name;
 	}
 
-	reduce(state :any, action : any) : any {
+	reduce(state :any = initialState, action : any) : any {
 		return sshReducer(state, action);
 	}
 

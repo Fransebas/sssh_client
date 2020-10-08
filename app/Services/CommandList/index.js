@@ -4,6 +4,9 @@ import { commandListActions, commandsListConstants } from './CommandList.service
 import { CModule } from '../types';
 
 import CommandListMenu from './Components/CommandListMenu.component';
+import { createStore } from "redux";
+import Provider from 'react-redux/es/components/Provider';
+import React from 'react';
 
 
 export const commandList: Service = {
@@ -34,6 +37,13 @@ export class CommandList extends CModule {
 	}
 
 	reduce(state :any, action : any) : any {
+		throw "Noooo";
+		console.log("Commands List Reduce", {state, action});
+		return commandListReducer(state, action);
+	}
+
+	reduce2(state :any, action : any) : any {
+		console.log("Commands List Reduce 222", {state, action});
 		return commandListReducer(state, action);
 	}
 
@@ -44,14 +54,17 @@ export class CommandList extends CModule {
 	}
 
 	rootComponent() : Element {
-		return CommandListMenu
+		let store = createStore(this.reduce2);
+		return () => (
+			<Provider store={store}>
+				<CommandListMenu />
+			</Provider>
+		);
 	}
-
 
 	dispatchActions() {
 		return commandListActions;
 	}
-
 
 	messageReceived(action : string, value : any, dispatch){
 		console.log("No current action is public");

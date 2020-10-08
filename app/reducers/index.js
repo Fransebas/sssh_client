@@ -73,6 +73,8 @@ export default function createRootReducer(history: History) {
 	const reducers = {
 		router: connectRouter(history),
 		disconnect: disconnect,
+		ssh : ssh.reduce,
+		localStorage : localStorage.reduce,
 		modules : (state = {}, action) => state
 	};
 	const services: CModule[] = [
@@ -122,7 +124,6 @@ export default function createRootReducer(history: History) {
 	});
 
 	return (state, action) => {
-		var s = modulesSingleton.modulesReducer(state, action);
-		return combineReducers<{}, *>(reducers)(s, action);
+		return combineReducers<{}, *>(reducers)(state, action);
 	};
 }

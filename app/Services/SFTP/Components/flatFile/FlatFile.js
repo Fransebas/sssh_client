@@ -2,19 +2,15 @@ import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import Files from '../../index';
 import Icon from '@material-ui/core/Icon';
-import './FlatFile.css';
-
-
 import { CopyToClipboard } from 'react-copy-to-clipboard';
-import { Text } from '../../../../components/BuildingBlocks/GUI/Text';
 import { CIconButton } from '../../../../components/BuildingBlocks/GUI/IconButton';
-import { HorizontalLayout, VerticalLayout } from '../../../../components/BuildingBlocks/GUI/Layouts/Layouts';
 import { ClickableDiv } from '../../../../components/BuildingBlocks/GUI/ClickableDiv';
 import { FileModel } from '../../../../Models/FileModel';
 import type { DispatchableComponentInterface } from '../../../../Models/model.utils';
 import { Layout2 } from '../../../../components/BuildingBlocks/GUI/Layouts/Layout2';
 import { Theme } from '../../../../Themes/Themes';
 
+import './FlatFile.css';
 
 const childStyle = {
 	paddingLeft: '10px'

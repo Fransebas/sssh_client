@@ -49,7 +49,7 @@ class TerminalKeeper {
 		console.log("hi");
 		if (sshClient.isConnected) {
 			console.log("user input", {data});
-			sshClient.sendInChannel('terminal', data);
+			sshClient.sendInChannel('terminal', data).then(r => {});
 		} else
 			console.log("Not conected")
 	}

@@ -14,7 +14,6 @@ import { autoUpdater } from 'electron-updater';
 import log from 'electron-log';
 import MenuBuilder from './menu';
 
-
 // File selector, it has to be done in node because
 // of stupid restrictions on the web
 const ipc = require('electron').ipcMain;
@@ -23,9 +22,7 @@ ipc.on('open-file-dialog', async function(event, args) {
 	var files = await dialog.showOpenDialog({
 		properties: ['openFile', "openDirectory"]
 	});
-
-	console.log("nnothing?", files);
-	if (files) event.sender.send('selected-file' + args, files)
+	if (files) await event.sender.send('selected-file' + args, files)
 });
 // end
 
@@ -34,7 +31,7 @@ export default class AppUpdater {
 	constructor() {
 		log.transports.file.level = 'info';
 		autoUpdater.logger = log;
-		autoUpdater.checkForUpdatesAndNotify();
+		autoUpdater.checkForUpdatesAndNotify().then();
 	}
 }
 
@@ -66,8 +63,6 @@ const installExtensions = async () => {
  * Add event listeners...
  */
 
-console.log('path', app.getPath('userData'));
-
 app.on('window-all-closed', () => {
 	// Respect the OSX convention of having the application in memory even
 	// after all windows have been closed
@@ -78,55 +73,69 @@ app.on('window-all-closed', () => {
 	//}
 });
 
-app.on('ready', async () => {
-	if (
-		process.env.NODE_ENV === 'development' ||
-		process.env.DEBUG_PROD === 'true'
-	) {
-		await installExtensions();
-	}
+
+app.whenReady().then(async () => {
+
+    console.log("1");
+
+    if (
+        process.env.NODE_ENV === 'development' ||
+        process.env.DEBUG_PROD === 'true'
+    ) {
+        console.log("Mode delevopment");
+        await installExtensions();
+    }
+
+    console.log("2");
 
 
-	//globalShortcut.register('CmdOrCtrl+R', () => {});
+    //globalShortcut.register('CmdOrCtrl+R', () => {});
 
 
-	mainWindow = new BrowserWindow({
-		showServerCreation: false,
-		width: 1024,
-		height: 728,
-		webPreferences: {
-			nodeIntegrationInWorker: true,
-			nodeIntegration: true,
-			allowRunningInsecureContent : true,
-			sandbox : false
-		}
-	});
-	//mainWindow.loadURL(`file://${__dirname}/app.html`);
-	mainWindow.loadFile(`${__dirname}/app.html`);
+    mainWindow = new BrowserWindow({
+        showServerCreation: false,
+        width: 1024,
+        height: 728,
+        webPreferences: {
+            nodeIntegrationInWorker: true,
+            nodeIntegration: true,
+            enableRemoteModule: true,
+            allowRunningInsecureContent : true,
+            sandbox : false
+        }
+    });
+    //mainWindow.loadURL(`file://${__dirname}/app.html`);
+    console.log(`${__dirname}/app.html`);
+    mainWindow.loadFile(`${__dirname}/app.html`).then(() => {
+        console.log("5");
+    }).catch(e => console.log("55"));
+    console.log("3");
 
+    // @TODO: Use 'ready-to-showServerCreation' event
+    //        https://github.com/electron/electron/blob/master/docs/api/browser-window.md#using-ready-to-show-event
+    mainWindow.webContents.on('did-finish-load', () => {
+        if (!mainWindow) {
+            throw new Error('"mainWindow" is not defined');
+        }
+        if (process.env.START_MINIMIZED) {
+            mainWindow.minimize();
+        } else {
+            mainWindow.show();
+            mainWindow.focus();
+        }
+        console.log("6");
+    });
 
-	// @TODO: Use 'ready-to-showServerCreation' event
-	//        https://github.com/electron/electron/blob/master/docs/api/browser-window.md#using-ready-to-show-event
-	mainWindow.webContents.on('did-finish-load', () => {
-		if (!mainWindow) {
-			throw new Error('"mainWindow" is not defined');
-		}
-		if (process.env.START_MINIMIZED) {
-			mainWindow.minimize();
-		} else {
-			mainWindow.show();
-			mainWindow.focus();
-		}
-	});
+    mainWindow.on('closed', () => {
+        mainWindow = null;
+    });
 
-	mainWindow.on('closed', () => {
-		mainWindow = null;
-	});
+    mainWindow.openDevTools();
+    const menuBuilder = new MenuBuilder(mainWindow);
+    menuBuilder.buildMenu();
 
-	const menuBuilder = new MenuBuilder(mainWindow);
-	menuBuilder.buildMenu();
-
-	// Remove this if your app does not use auto updates
-	// eslint-disable-next-line
-	new AppUpdater();
+    // Remove this if your app does not use auto updates
+    // eslint-disable-next-line
+    new AppUpdater();
+    console.log("4");
 });

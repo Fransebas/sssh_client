@@ -78,7 +78,7 @@ class Editors {
 	}
 
 
-	find(pattern, isRegex: boolean = false, matchCase: boolean = false, wordSeparator?: string = null) {
+	find(pattern, isRegex: boolean = false, matchCase: boolean = false, wordSeparator: string = null) {
 		var model = this.editor.getModel();
 		var patternAux = pattern;
 		// if the find string is empty, use the currently selected string
@@ -105,7 +105,7 @@ class Editors {
 		this.editor.setPosition({lineNumber, column})
 	}
 
-	replace(pattern, isRegex: boolean = false, matchCase: boolean = false, wordSeparator?: string = null){
+	replace(pattern, isRegex: boolean = false, matchCase: boolean = false, wordSeparator: string = null){
 		//console.log("this.editor.getSupportedActions()",this.editor.getSupportedActions());
 		this.find(pattern,isRegex,matchCase,wordSeparator);
 		this.editor.getAction('editor.action.startFindReplaceAction').run().then();

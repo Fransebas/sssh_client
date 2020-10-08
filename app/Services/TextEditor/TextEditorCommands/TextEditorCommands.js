@@ -19,8 +19,8 @@ class TextEditorCommands extends Module {
 
 	getInitialState(): any {
 		return {
-			prompt: string = '',
-			stdin: string = ''
+			prompt :'',
+			stdin : ''
 		};
 	}
 

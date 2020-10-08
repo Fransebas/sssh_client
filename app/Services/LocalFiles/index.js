@@ -3,6 +3,10 @@ import { localFileConstants } from './LocalFiles.constants';
 import { localFilesActions } from './LocalFiles.actions';
 import { CModule } from '../types';
 import { FileSelector } from './Components/FileSelector';
+import { createStore } from "redux";
+import Provider from 'react-redux/es/components/Provider';
+import RecentCommandsMenu from '../History/Components/RecentCommandMenu';
+import React from 'react';
 
 
 const service = {
@@ -27,7 +31,12 @@ export class LocalFiles extends CModule {
 	}
 
 	rootComponent() : Element {
-		return FileSelector
+		let store = createStore(this.reduce);
+		return () => (
+			<Provider store={store}>
+				<FileSelector />
+			</Provider>
+		);
 	}
 
 	reduce(state :any, action : any) : any {

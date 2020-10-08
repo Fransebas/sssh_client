@@ -45,7 +45,7 @@ export class TextEditor extends CModule {
 	}
 
 	rootComponent(): Element {
-		let store = createStore(this.reduce);
+		let store = createStore(this.reduce2);
 		return () => (
 			<Provider store={store}>
 				<TextEditorComponent />
@@ -56,6 +56,12 @@ export class TextEditor extends CModule {
 	reduce(state: any, action: any): any {
 		return textEditorReducer(state, action);
 	}
+
+	reduce2(state: any, action: any): any {
+		console.log("Text editor reduce", {state, action});
+		return textEditorReducer(state, action);
+	}
+
 
 	messageReceived(action : string, value : any){
 		switch (action) {

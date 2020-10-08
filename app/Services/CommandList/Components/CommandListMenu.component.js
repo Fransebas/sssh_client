@@ -74,6 +74,7 @@ class CommandListMenu extends Component {
 }
 
 function mapStateToProps(state) {
+	console.log("Command List State", state);
 	return {
 		...state
 	};

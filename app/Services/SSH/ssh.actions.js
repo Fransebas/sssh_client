@@ -19,7 +19,7 @@ export const sshActions = {
 	},
 	disconnect: () => {
 		try {
-			sshService.disconnect();
+			sshService.disconnect().then(r => {});
 		} catch (e) {
 			return {
 				type: sshConstants.DISCONNECT,

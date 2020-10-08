@@ -1,13 +1,13 @@
 import React, { Component, useState } from 'react';
 import { connect } from 'react-redux';
 import { Theme } from '../../../Themes/Themes';
-import './RecentCommands.css';
 import { HorizontalLayout, VerticalLayout } from '../../../components/BuildingBlocks/GUI/Layouts/Layouts';
 import { CIconButton } from '../../../components/BuildingBlocks/GUI/IconButton';
 import { Subtitle } from '../../../components/BuildingBlocks/GUI/Subtitle';
 import { ClickableDiv } from '../../../components/BuildingBlocks/GUI/ClickableDiv';
 import RecentCommands from './RecentCommands.coponent';
 import LocalRecentCommands from './LocalRecentCommands.component';
+import './RecentCommands.css';
 
 const parentDiv = {
 	width: '100%',

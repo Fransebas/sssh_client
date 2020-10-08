@@ -4,6 +4,9 @@ import { globalVariablesActions } from './global-variables.actions';
 import { CModule } from '../types';
 
 import { GlobalVariables as GlobalVariablesComponent } from "./components/GlobalVariables"
+import { createStore } from "redux";
+import Provider from 'react-redux/es/components/Provider';
+import React from 'react';
 
 export const globalVariables = {
 	name: 'globalVariables',
@@ -27,7 +30,12 @@ export class GlobalVariables extends CModule {
 	}
 
 	rootComponent() : Element {
-		return GlobalVariablesComponent;
+		let store = createStore(this.reduce);
+		return () => (
+			<Provider store={store}>
+				<GlobalVariablesComponent />
+			</Provider>
+		);
 	}
 
 	reduce(state: any, action: any): any {

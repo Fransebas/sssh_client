@@ -42,10 +42,7 @@ class MainScreen extends Component {
 
 	}
 
-	onTerminalResize() {
-		const { dispatch } = this.props;
-		dispatch(terminal.dispatchActions().resize());
-	}
+	onTerminalResize() {}
 
 	render() {
 		const { height, showPlugin } = this.state;
@@ -110,4 +107,4 @@ function mapStateToProps(state) {
 	};
 }
 
-export default connect(mapStateToProps)(MainScreen);
+export default MainScreen;

@@ -46,14 +46,14 @@ test('create connections before connection', async () => {
       }
 
       //await sleep(500);
-      server.sendInChannel('echoConnection', payload);
+      server.sendInChannel('echoConnection', payload).then();
       console.log('data : ' + data);
 
       i++;
     });
 
     var boolRes = await server.start();
-    server.sendInChannel('echoConnection', payload);
+    server.sendInChannel('echoConnection', payload).then();
   });
 });
 

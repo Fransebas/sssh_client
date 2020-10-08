@@ -139,7 +139,6 @@ export class Modules {
 
 	pluginsMap = {};
 	api;
-	initialState = {};
 
 	/** modules is the list of loaded modules
 	 * */
@@ -154,24 +153,6 @@ export class Modules {
 
 	setStore(store){
 		this.store = store;
-	}
-
-	modulesReducer(sstate, action) {
-		var state = sstate;
-		state = generalReducer(state, action, {
-			...this.initialState
-		});
-		if (state.modules) {
-			for (var name in this.modules) {
-				var pluginState = state.modules[name];
-
-				if (pluginState === null || pluginState === undefined)
-					pluginState = this.initialState[name];
-				state.modules[name] = this.modules[name].reduce(pluginState, action);
-			}
-		}
-
-		return state;
 	}
 
 	/** This new method to initialize modules doesn't take into account a global store
@@ -196,6 +177,8 @@ export class Modules {
 		try {
 
 			let component = connect(mapStateToProps)(module.rootComponent(store));
+
+			component = module.rootComponent();
 			flexLayoutSingleton.registerComponent(module.getName(), component);
 			//goldenLayoutSingleton.registerComponent(module.getName(), component);
 		} catch (e) {
@@ -208,14 +191,10 @@ export class Modules {
 	 * the rest, like ssh module that needs to be separated
 	* */
 	initModule2(module: CModule, reducers : any) {
-		this.initialState[module.getName()] = { ...module.getInitialState() };
 		module.init(this.api);
-		//reducers[moduleInstance.getName()] = (state = moduleInstance.getInitialState(), action) => moduleInstance.reduce(state, action);
-		reducers[module.getName()] = (state = module.getInitialState(), action) => module.reduce(state, action);
 		try {
 			let component = module.rootComponent();
 			flexLayoutSingleton.registerComponent(module.getName(), component);
-
 			//goldenLayoutSingleton.registerComponent(module.getName(), component);
 		} catch (e) {
 			// The try and catch is needed if someone makes a bad plugin it will not crash everything

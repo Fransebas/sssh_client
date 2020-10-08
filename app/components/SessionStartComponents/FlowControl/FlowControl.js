@@ -1,5 +1,5 @@
 import React, { Component, Dispatch } from 'react';
-import { connect } from 'react-redux';
+import { connect, Provider } from 'react-redux';
 import type { DispatchableComponentInterface } from '../../../Models/model.utils';
 import ssh from '../../../Services/SSH/index';
 import ValidateNewServer from '../ValidateNewServer/ValidateNewServer';
@@ -9,28 +9,58 @@ import AdminMenu from '../../AdminMenu/AdminMenu';
 import MainScreen from '../../MainScreen/MainScreen';
 import { Loading } from '../../BuildingBlocks/GUI/Loading';
 import InvalidHostKey from '../InvalidHostKey/InvalidHostKey';
+import { configureStore } from '../../../store/configureStore';
+import { modulesSingleton } from '../../../NonReduxServices/Modules/Modules';
 
 export interface ValidateNewServerProps extends DispatchableComponentInterface {
-	state : string;
+	state: string;
 }
+
+export const store = configureStore({});
+modulesSingleton.setStore(store);
 
 
 class FlowControl extends React.Component<ValidateNewServerProps, any> {
 
+	constructor(props){
+		super(props);
+		this.state = {
+			state : SSH_STATES.LOGGED_OUT,
+			waiting : false
+		};
+		console.log("store", store);
+		store.subscribe(() => {
+			console.log("store", store);
+			this.onStateChange()
+		})
+	}
+
+	onStateChange(){
+		let props = store.getState()
+
+		const { dispatch } = store;
+		if (props.ssh.state === SSH_STATES.VALID_KEY) {
+			dispatch(ssh.dispatchActions().startConnection());
+		}
+
+		this.setState({ state : props.ssh.state, waiting : props.ssh.waiting })
+	}
+
 	componentWillMount() {
-		const { dispatch } = this.props;
-		console.log("CONTEXT", this.context);
-		if (this.props.state === SSH_STATES.VALID_KEY){
+		const { dispatch } = store;
+
+		console.log('CONTEXT', this.context);
+		if (this.state.state === SSH_STATES.VALID_KEY) {
 			dispatch(ssh.dispatchActions().startConnection());
 		}
 	}
 
-	shouldComponentUpdate(nextProps, nextState){
-		const { dispatch } = this.props;
-		if (nextProps.state === SSH_STATES.VALID_KEY){
-			dispatch(ssh.dispatchActions().startConnection());
-			return false;
-		}
+	shouldComponentUpdate(nextProps, nextState) {
+		const { dispatch } = store;
+		// if (this.state.state === SSH_STATES.VALID_KEY) {
+		// 	dispatch(ssh.dispatchActions().startConnection());
+		// 	return false;
+		// }
 		return true;
 	}
 
@@ -43,23 +73,42 @@ class FlowControl extends React.Component<ValidateNewServerProps, any> {
 		// 		<ValidateNewServer hashedKey={"abc"}/>
 		// 	);
 
-		const { state, waiting } = this.props;
+		const { state, waiting } = this.state;
 
 		switch (state) {
 			case SSH_STATES.LOGGED_OUT:
-				return (<AdminMenu/>);
+				return (
+					<Provider store={store}>
+						<AdminMenu/>
+					</Provider>
+				);
 			case SSH_STATES.CONNECTED_WITH_SESSION:
 				return (<MainScreen/>);
 			case SSH_STATES.VALID_KEY:
-				return (<Loading/>);
+				return (
+					<Provider store={store}>
+						<Loading/>
+					</Provider>);
 			case SSH_STATES.VERIFYING:
-				return (<ValidateNewServer/>);
+				return (
+					<Provider store={store}>
+						<ValidateNewServer/>
+					</Provider>
+				);
 			case SSH_STATES.INVALID_KEY:
-				return (<InvalidHostKey/>);
+				return (
+					<Provider store={store}>
+						<InvalidHostKey/>
+					</Provider>
+				);
 			case SSH_STATES.CONNECTED_NO_SESSION:
 				if (waiting)
 					return (<Loading/>);
-				return (<SessionSelect/>);
+				return (
+					<Provider store={store}>
+						<SessionSelect/>
+					</Provider>
+				);
 			default:
 				return (<p> Loading </p>);
 		}
@@ -67,13 +116,13 @@ class FlowControl extends React.Component<ValidateNewServerProps, any> {
 }
 
 
-function mapStateToProps(state) {
-	return {
-		...state.ssh
-	};
-}
+// function mapStateToProps(state) {
+// 	return {
+// 		...state.ssh
+// 	};
+// }
 
-export default connect(mapStateToProps)(FlowControl);
+export default FlowControl;
 //export default connect(mapStateToProps)(FlowControl);
 
 

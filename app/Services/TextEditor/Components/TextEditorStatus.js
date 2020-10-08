@@ -13,7 +13,7 @@ export class TextEditorStatus extends React.Component<TextEditorStatusProps> {
 	render(){
 		const { path } = this.props;
 
-		console.log("path", path)
+		//console.log("path", path)
 
 		return (
 			<div style={{
