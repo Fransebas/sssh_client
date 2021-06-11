@@ -1,6 +1,5 @@
 import React, { Component, useState } from 'react';
 import { connect } from 'react-redux';
-import { recentCommands } from '../index';
 import { Theme } from '../../../Themes/Themes';
 import terminal from '../../Terminal/index';
 

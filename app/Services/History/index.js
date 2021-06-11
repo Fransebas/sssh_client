@@ -3,10 +3,11 @@ import { recentCommandsConstants } from './recent-commands.constants';
 import { recentCommandsActions } from './recent-commands.actions';
 import { CModule } from '../types';
 import RecentCommandsMenu from './Components/RecentCommandMenu';
-import { createStore } from "redux";
-import Provider from 'react-redux/es/components/Provider';
+import { applyMiddleware } from 'redux';
+import {Provider} from 'react-redux';
 import React from 'react';
-
+import logger from 'redux-logger';
+import { createStore } from '../service.store';
 
 //export default recentCommands;
 

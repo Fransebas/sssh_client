@@ -1,60 +1,8 @@
-import type { configType, DockerProps, getComponentType, onConfigChangeType } from '../DockerLayout/DockerProps';
-
+import type { DockerProps } from '../DockerLayout/DockerProps';
 import { flexLayoutSingleton } from '../../NonReduxServices/FlexLayout/FlexLayoutSingleton';
-
 import FlexLayout from 'flexlayout-react';
 import './FlexLayout.css';
-
-function setPropetry(obj, modelName, value) {
-	if (value !== undefined) {
-
-		if (modelName === 'type') {
-			switch (value) {
-				case 'tab':
-					value = 'tabset';
-					break;
-				case 'row':
-					value = 'row';
-					break;
-				case 'col':
-					value = 'row';
-					break;
-				case 'component':
-					value = 'tab';
-					break;
-			}
-		}
-		obj[modelName] = value;
-	}
-}
-
-export function adaptConfig(config: configType) {
-
-	if (config == null)
-		return null;
-
-	var model = {};
-
-	setPropetry(model, 'type', config.type);
-	setPropetry(model, 'name', config.name);
-	setPropetry(model, 'component', config.componentName);
-	setPropetry(model, 'enableClose', config.canClose);
-	setPropetry(model, 'weight', config.weight);
-
-
-	if (config.children) {
-		var children = [];
-		for (let i = 0; i < config.children.length; i++) {
-			children.push(adaptConfig(config.children[i]));
-		}
-
-
-		if (children.length > 0)
-			setPropetry(model, 'children', children);
-	}
-
-	return model;
-}
+import { adaptConfig } from './FlexLayout.utils';
 
 export function FlexLayoutAdapter(props: DockerProps) {
 	const { config, getComponent, onConfigChange, shouldAdaptConfig = true } = props;

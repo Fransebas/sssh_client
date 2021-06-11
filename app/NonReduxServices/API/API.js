@@ -7,7 +7,6 @@ export class API {
 	serviceName:string;
 	createSSSHAction;
 	sshClient;
-	components = {};
 	modules = {};
 
 	constructor(createSSSHAction, sshClient){
@@ -16,6 +15,10 @@ export class API {
 		this.sshClient = sshClient;
 
 	}
+
+	init(){
+        flexLayoutSingleton.init(this.modules);
+    }
 
 	getFileManager() : FilesManager {
 		return new FilesManager();

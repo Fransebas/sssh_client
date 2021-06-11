@@ -1,6 +1,5 @@
 import React, { Component, useState } from 'react';
 import { connect } from 'react-redux';
-import recentCommands from '../index';
 import { Theme } from '../../../Themes/Themes';
 import terminal from '../../Terminal/index';
 import { Command } from '../../../components/ComonComponents/Command';
@@ -11,7 +10,9 @@ import { Subtitle } from '../../../components/BuildingBlocks/GUI/Subtitle';
 import { FastList } from '../../../components/BuildingBlocks/AbstractionLayer/List';
 import { IOChannelWrapper } from '../../../NonReduxServices/SSH/SSSHClient';
 import Measure from 'react-measure';
+import { recentCommandsActions } from '../recent-commands.actions';
 import './RecentCommands.css';
+import { sshClient } from '../../utils';
 
 const parentDiv = {
 	width: '100%',
@@ -49,16 +50,18 @@ class RecentCommands extends Component<RecentCommandsProps, RecentCommandsState>
 		};
 	}
 
-	onChannelOpen(channel: IOChannelWrapper) {
+	onChannelOpen(channel: WebSocket) {
 		const { dispatch } = this.props;
-		channel.onInput((rawCmd) => {
-			dispatch(recentCommands.dispatchActions().processCommands(rawCmd));
-		});
+        channel.on('message', (rawCmd) => {
+            dispatch(recentCommandsActions.processCommands(rawCmd));
+        });
 	}
 
 	componentDidMount() {
 		const { dispatch } = this.props;
-		dispatch(recentCommands.dispatchActions().gettingCommands((channel) => this.onChannelOpen(channel)));
+        let channel = sshClient.openChannel(sshClient.id,"History/history");
+        this.onChannelOpen(channel);
+		//dispatch(recentCommandsActions.gettingCommands((channel) => this.onChannelOpen(channel)));
 
 	}
 
@@ -69,7 +72,7 @@ class RecentCommands extends Component<RecentCommandsProps, RecentCommandsState>
 
 	OnCommandSave(command: string) {
 		const { dispatch } = this.props;
-		dispatch(recentCommands.dispatchActions().saveLocalCommand(command));
+		dispatch(recentCommandsActions.saveLocalCommand(command));
 	}
 
 
@@ -153,8 +156,9 @@ class RecentCommands extends Component<RecentCommandsProps, RecentCommandsState>
 }
 
 function mapStateToProps(state) {
+    console.log("***************", state);
 	return {
-		...state.recentCommands
+		...state
 	};
 }
 

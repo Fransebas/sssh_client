@@ -22,16 +22,7 @@ export function createSSSHAction(onChannel, tag: string, sshClient: SSSHClient, 
 		}, (error) => {
 			failure(error);
 		});
-
-		// sshClient.openChannel(tag, (data) => {
-		// 	dispatch(success(operation(data)));
-		// }, (error) => {
-		// 	return failure(error);
-		// });
-
-
 		return request();
-
 	};
 
 	function request(...parameters) {

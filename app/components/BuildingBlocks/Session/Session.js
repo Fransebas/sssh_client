@@ -77,11 +77,11 @@ export class Session extends React.Component<SessionProps, any> {
 						</HorizontalLayout>
 						<HorizontalLayout center>
 							<Subtitle> Created at: </Subtitle>
-							<Subtitle> {toDateString(session.TimeCreated * 1000)} </Subtitle>
+							<Subtitle> {toDateString(session.CreatedAt * 1000)} </Subtitle>
 						</HorizontalLayout>
 						<HorizontalLayout center>
 							<Subtitle> Last connection at: </Subtitle>
-							<Subtitle> {toDateString(session.LastConnected * 1000)} </Subtitle>
+							<Subtitle> {toDateString(session.LastConnection * 1000)} </Subtitle>
 						</HorizontalLayout>
 
 						<HorizontalLayout center>

@@ -4,7 +4,7 @@ import { localFilesActions } from './LocalFiles.actions';
 import { CModule } from '../types';
 import { FileSelector } from './Components/FileSelector';
 import { createStore } from "redux";
-import Provider from 'react-redux/es/components/Provider';
+import {Provider} from 'react-redux';
 import RecentCommandsMenu from '../History/Components/RecentCommandMenu';
 import React from 'react';
 

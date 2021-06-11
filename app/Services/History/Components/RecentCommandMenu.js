@@ -33,7 +33,6 @@ class RecentCommandsMenu extends Component {
 		};
 	}
 
-
 	render() {
 		const { state } = this.state;
 

@@ -26,7 +26,6 @@ ipc.on('open-file-dialog', async function(event, args) {
 });
 // end
 
-
 export default class AppUpdater {
 	constructor() {
 		log.transports.file.level = 'info';
@@ -76,21 +75,15 @@ app.on('window-all-closed', () => {
 
 app.whenReady().then(async () => {
 
-    console.log("1");
 
     if (
         process.env.NODE_ENV === 'development' ||
         process.env.DEBUG_PROD === 'true'
     ) {
-        console.log("Mode delevopment");
         await installExtensions();
     }
 
-    console.log("2");
-
-
     //globalShortcut.register('CmdOrCtrl+R', () => {});
-
 
     mainWindow = new BrowserWindow({
         showServerCreation: false,
@@ -105,11 +98,7 @@ app.whenReady().then(async () => {
         }
     });
     //mainWindow.loadURL(`file://${__dirname}/app.html`);
-    console.log(`${__dirname}/app.html`);
-    mainWindow.loadFile(`${__dirname}/app.html`).then(() => {
-        console.log("5");
-    }).catch(e => console.log("55"));
-    console.log("3");
+    mainWindow.loadFile(`${__dirname}/app.html`).then().catch(e => console.log(e));
 
     // @TODO: Use 'ready-to-showServerCreation' event
     //        https://github.com/electron/electron/blob/master/docs/api/browser-window.md#using-ready-to-show-event
@@ -123,19 +112,17 @@ app.whenReady().then(async () => {
             mainWindow.show();
             mainWindow.focus();
         }
-        console.log("6");
     });
 
     mainWindow.on('closed', () => {
         mainWindow = null;
     });
 
-    mainWindow.openDevTools();
+    mainWindow.openDevTools({ mode: 'detach' });
     const menuBuilder = new MenuBuilder(mainWindow);
     menuBuilder.buildMenu();
 
     // Remove this if your app does not use auto updates
     // eslint-disable-next-line
     new AppUpdater();
-    console.log("4");
 });

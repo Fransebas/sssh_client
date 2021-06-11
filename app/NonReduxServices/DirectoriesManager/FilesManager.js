@@ -1,4 +1,3 @@
-import * as fs from 'fs';
 const app = require('electron').remote.app;
 var paths = require('path');
 export class FilesManager {

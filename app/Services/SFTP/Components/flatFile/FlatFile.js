@@ -1,6 +1,5 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import Files from '../../index';
 import Icon from '@material-ui/core/Icon';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import { CIconButton } from '../../../../components/BuildingBlocks/GUI/IconButton';
@@ -9,6 +8,7 @@ import { FileModel } from '../../../../Models/FileModel';
 import type { DispatchableComponentInterface } from '../../../../Models/model.utils';
 import { Layout2 } from '../../../../components/BuildingBlocks/GUI/Layouts/Layout2';
 import { Theme } from '../../../../Themes/Themes';
+import { filesActions } from '../../SFTP.actions';
 
 import './FlatFile.css';
 
@@ -31,7 +31,7 @@ class FlatFile extends Component<FlatFileProps, any> {
 	fileSelected() {
 		const { dispatch, file, selected, onClick } = this.props;
 		if (selected) {
-			dispatch(Files.dispatchActions().getFiles(file.absolutePath));
+			dispatch(filesActions.dispatchActions().getFiles(file.absolutePath));
 			onClick && onClick(file);
 		}
 		else
@@ -42,7 +42,7 @@ class FlatFile extends Component<FlatFileProps, any> {
 		const { dispatch, file, selected, onClick } = this.props;
 		console.log("file?", file);
 		if (file.isRaw){
-			dispatch(Files.dispatchActions().getFileInfo(file.fabsolutePath));
+			dispatch(filesActions.dispatchActions().getFileInfo(file.fabsolutePath));
 		}
 	}
 

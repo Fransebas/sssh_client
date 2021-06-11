@@ -1,103 +1,14 @@
 import { Component } from 'react';
-import GoldenLayout from 'golden-layout';
-
-import TextEditor from '../../Services/TextEditor';
-import Man from '../../Services/Man';
-import Files from '../../Services/SFTP';
-import Terminal from '../../Services/Terminal';
-import RecentCommands from '../../Services/History';
-import CommandList from '../../Services/CommandList';
-
 import React from 'react';
 import type { ConfigPart } from '../../components/DockerLayout/DockerProps';
-import { adaptConfig } from '../../components/FlexLayout/FlexLayout';
-import { CModule } from '../../Services/types';
-
-
-var initConfig = {
-	type: 'row',
-	height : "600",
-	children: [
-		{
-			type: 'tab',
-			weight: 20,
-			children: [{
-				type: 'component',
-				name: Files.getTitle(),
-				componentName: Files.getName()
-			}]
-		},
-		{
-			type: 'col',
-			weight: 60,
-			children: [
-				{
-					type: 'tab',
-					weight: 50,
-					children : [
-						{
-							type: 'component',
-							name: Terminal.getTitle(),
-							componentName: Terminal.getName(),
-							canClose : false
-						},
-					]
-				},
-				{
-					type: 'tab',
-					weight: 50,
-					children : [
-						{
-							type: 'component',
-							name: TextEditor.getTitle(),
-							componentName: TextEditor.getName()
-						},
-						{
-							type: 'component',
-							name: Man.getTitle(),
-							componentName: Man.getName()
-						},
-					]
-				},
-			]
-		},
-		{
-			type: 'col',
-			weight: 20,
-			children: [
-				{
-					type: 'tab',
-					weight: 50,
-					children : [
-						{
-							type: 'component',
-							name: RecentCommands.getTitle(),
-							componentName: RecentCommands.getName()
-						},
-					]
-				},
-				{
-					type: 'tab',
-					weight: 50,
-					children : [
-						{
-							type: 'component',
-							name: CommandList.getTitle(),
-							componentName: CommandList.getName()
-						},
-					]
-				},
-			]
-		}
-	]
-};
-
+import { adaptConfig } from '../../components/FlexLayout/FlexLayout.utils';
 
 class FlexLayoutSingleton {
 
 	components = {};
 	layout;
 	model;
+    initConfig;
 
 	registerComponent(name: string, element: Component) {
 		if (element) {
@@ -107,13 +18,94 @@ class FlexLayoutSingleton {
 		}
 	}
 
+	init(components){
+	    console.log("components", components);
+        this.initConfig = {
+            type: 'row',
+            height : "600",
+            children: [
+                {
+                    type: 'tab',
+                    weight: 20,
+                    children: [{
+                        type: 'component',
+                        name: components.files.getTitle(),
+                        componentName: components.files.getName()
+                    }]
+                },
+                {
+                    type: 'col',
+                    weight: 60,
+                    children: [
+                        {
+                            type: 'tab',
+                            weight: 50,
+                            children : [
+                                {
+                                    type: 'component',
+                                    name: components.terminal.getTitle(),
+                                    componentName: components.terminal.getName(),
+                                    canClose : false
+                                },
+                            ]
+                        },
+                        {
+                            type: 'tab',
+                            weight: 50,
+                            children : [
+                                {
+                                    type: 'component',
+                                    name: components.textEditor.getTitle(),
+                                    componentName: components.textEditor.getName()
+                                },
+                                {
+                                    type: 'component',
+                                    name: components.man.getTitle(),
+                                    componentName: components.man.getName()
+                                },
+                            ]
+                        },
+                    ]
+                },
+                {
+                    type: 'col',
+                    weight: 20,
+                    children: [
+                        {
+                            type: 'tab',
+                            weight: 50,
+                            children : [
+                                {
+                                    type: 'component',
+                                    name: components.recentCommands.getTitle(),
+                                    componentName: components.recentCommands.getName()
+                                },
+                            ]
+                        },
+                        {
+                            type: 'tab',
+                            weight: 50,
+                            children : [
+                                {
+                                    type: 'component',
+                                    name: components.commandsList.getTitle(),
+                                    componentName: components.commandsList.getName()
+                                },
+                            ]
+                        },
+                    ]
+                }
+            ]
+        };
+    }
+
 	getComponents() {
 		return this.components;
 	}
 
 	getConfig() {
 		if (this.shouldAdapt())
-			return initConfig;
+			return this.initConfig;
 		return this.model;
 	}
 

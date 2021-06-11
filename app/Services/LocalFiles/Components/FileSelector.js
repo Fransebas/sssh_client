@@ -1,8 +1,8 @@
 import React, { Component } from 'react';
-import LocalFile from '../index';
 import { connect } from 'react-redux';
 import { CButton } from '../../../components/BuildingBlocks/GUI/CButton/CButton';
 import type { ComponentInterface } from '../../../Models/model.utils';
+import { localFilesActions } from '../LocalFiles.actions';
 
 
 function FileCreator(props) {
@@ -45,7 +45,7 @@ export class FileSelector extends Component<FileSelectorProps, any> {
 	onFileSelected(e) {
 		const { dispatch } = this.props;
 		console.log('e', e);
-		dispatch(LocalFile.dispatchActions().onFileSelected('path lol'));
+		dispatch(localFilesActions.dispatchActions().onFileSelected('path lol'));
 	}
 
 	_onClick() {

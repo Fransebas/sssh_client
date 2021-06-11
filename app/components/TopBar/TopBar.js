@@ -50,6 +50,7 @@ export class TopBar extends React.Component<TopBarProps, any> {
 
 	onBackButton() {
 		const { dispatch } = this.props;
+		console.log("ABCHHHHHHHHHHHHHH");
 		dispatch(ssh.dispatchActions().disconnect());
 	}
 
@@ -74,7 +75,7 @@ export class TopBar extends React.Component<TopBarProps, any> {
 
 				</div>
 
-				<div className="item"> {server.username}  @ {server.host} in session : { session.Name } </div>
+				<div className="item"> {server.username}  @ {server.host} in session : { session?.Name } </div>
 
 				<div className="item">
 					<CIconButton onClick={() => this.showConfig()} type={"settings"}/>

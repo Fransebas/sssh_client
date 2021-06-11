@@ -2,11 +2,10 @@ import type { Service } from '../types';
 import commandListReducer, { initialState } from './CommandsList.reducer';
 import { commandListActions, commandsListConstants } from './CommandList.service';
 import { CModule } from '../types';
-
 import CommandListMenu from './Components/CommandListMenu.component';
-import { createStore } from "redux";
-import Provider from 'react-redux/es/components/Provider';
+import {Provider} from 'react-redux';
 import React from 'react';
+import { createStore } from '../service.store';
 
 
 export const commandList: Service = {
@@ -22,12 +21,6 @@ export const commandList: Service = {
 export class CommandList extends CModule {
 	name = 'commandsList';
 
-	foreignModuleConstants = {
-		MAN : {
-			FETCH_MANUAL : "FETCH_MANUAL"
-		}
-	};
-
 	getName() : string {
 		return this.name;
 	}
@@ -38,12 +31,10 @@ export class CommandList extends CModule {
 
 	reduce(state :any, action : any) : any {
 		throw "Noooo";
-		console.log("Commands List Reduce", {state, action});
 		return commandListReducer(state, action);
 	}
 
 	reduce2(state :any, action : any) : any {
-		console.log("Commands List Reduce 222", {state, action});
 		return commandListReducer(state, action);
 	}
 

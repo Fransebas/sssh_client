@@ -1,7 +1,5 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { commandListActions } from '../CommandList.service';
-
 import terminal from '../../Terminal/index';
 import { FastList } from '../../../components/BuildingBlocks/AbstractionLayer/List';
 import type { CommandModel, ComponentInterface } from '../../../Models/model.utils';
@@ -12,7 +10,8 @@ import { Subtitle } from '../../../components/BuildingBlocks/GUI/Subtitle';
 import { Input } from '../../../components/BuildingBlocks/GUI/Input';
 import ResizeObserver from 'react-resize-observer';
 import { globalAPI } from '../../../NonReduxServices/API/API';
-import CommandList from '../index';
+import { commandListActions } from '../CommandList.service';
+import { foreignModuleConstants } from '../CommandList.constants';
 
 
 function isNullOrEmpty(s: string) {
@@ -43,23 +42,25 @@ class CommandsList extends React.Component<CommandsListProps, CommandsListState>
 
 	componentDidMount() {
 		const { dispatch } = this.props;
-		dispatch(CommandList.dispatchActions().getCommands());
+		dispatch(commandListActions.getCommands());
 	}
 
 	OnRunComndClick(command) {
 		const { dispatch } = this.props;
+
+		// TODO: change this with send message
 		dispatch(terminal.dispatchActions().write(command));
 	}
 
 	OnInfoComndClick(command) {
 		const { dispatch } = this.props;
-		globalAPI.sendMessage(CommandList.foreignModuleConstants.MAN.FETCH_MANUAL, command, dispatch);
+		globalAPI.sendMessage(foreignModuleConstants.MAN.FETCH_MANUAL, command, dispatch);
 		//dispatch(manActions.getManPage(command));
 	}
 
 	OnSaveClick(command) {
 		const { dispatch } = this.props;
-		dispatch(CommandList.dispatchActions().saveLocalCommand(command));
+		dispatch(commandListActions.saveLocalCommand(command));
 	}
 
 

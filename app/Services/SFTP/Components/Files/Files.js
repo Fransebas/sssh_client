@@ -1,13 +1,9 @@
 import React, { Component, useState } from 'react';
 import { connect } from 'react-redux';
 import FlatFile from '../flatFile/FlatFile';
-import SFTP from '../../index';
 import Icon from '@material-ui/core/Icon';
-
 import { Theme } from '../../../../Themes/Themes';
 import Modal from '../../../../components/BuildingBlocks/Modal/Modal';
-
-import { textEditorActions } from '../../../TextEditor/textEditor.actions';
 import { CIconButton } from '../../../../components/BuildingBlocks/GUI/IconButton';
 import FileUploader from '../FileSelector/FileUploader';
 import FileDownloader from '../FileSelector/FileDownloader';
@@ -15,6 +11,7 @@ import { Loading } from '../../../../components/BuildingBlocks/GUI/Loading';
 import KeyboardEventHandler from 'react-keyboard-event-handler';
 import { Layout2 } from '../../../../components/BuildingBlocks/GUI/Layouts/Layout2';
 import { Scroller } from '../../../../components/BuildingBlocks/GUI/Scroller';
+import { filesActions } from '../../SFTP.actions';
 
 
 function FileModal({ Component, getSetShow, show, remotePath, onAccept, onCancel }) {
@@ -76,11 +73,11 @@ class Files extends Component {
 	shouldComponentUpdate(nextProps, nextState) {
 		const { dispatch } = this.props;
 		if (nextProps.pwd !== this.props.pwd && this.state.isSync) {
-			dispatch(SFTP.dispatchActions().getRawFiles(nextProps.pwd));
-			//dispatch(SFTP.dispatchActions().getFiles(nextProps.pwd));
+			dispatch(filesActions.dispatchActions().getRawFiles(nextProps.pwd));
+			//dispatch(filesActions.dispatchActions().getFiles(nextProps.pwd));
 		} else if (this.state.isSync === false && nextState.isSync && this.state.rootFile !== this.props.pwd) {
-			dispatch(SFTP.dispatchActions().getRawFiles(nextProps.pwd));
-			//dispatch(SFTP.dispatchActions().getFiles(this.props.pwd));
+			dispatch(filesActions.dispatchActions().getRawFiles(nextProps.pwd));
+			//dispatch(filesActions.dispatchActions().getFiles(this.props.pwd));
 		}
 		return true;
 	}
@@ -89,27 +86,27 @@ class Files extends Component {
 		const { dispatch, pwd } = this.props;
 
 		if (pwd) {
-			dispatch(SFTP.dispatchActions().getRawFiles(pwd));
-			//dispatch(SFTP.dispatchActions().getFiles(pwd));
+			dispatch(filesActions.dispatchActions().getRawFiles(pwd));
+			//dispatch(filesActions.dispatchActions().getFiles(pwd));
 		}
 	}
 
 	onBackClick() {
 		const { dispatch, prevRoot } = this.props;
 		//dispatch(filesActions.getFiles(rootFile.getPrevFile()));
-		dispatch(SFTP.dispatchActions().getPrevRoot(prevRoot));
+		dispatch(filesActions.dispatchActions().getPrevRoot(prevRoot));
 		this.setState({ isSync: false });
 	}
 
 	onNextClick() {
 		const { dispatch, nextRoot } = this.props;
-		dispatch(SFTP.dispatchActions().getNextRoot(nextRoot));
+		dispatch(filesActions.dispatchActions().getNextRoot(nextRoot));
 		this.setState({ isSync: false });
 	}
 
 	onOpen(path: string) {
 		const { dispatch } = this.props;
-		dispatch(SFTP.dispatchActions().openFile(path));
+		dispatch(filesActions.dispatchActions().openFile(path));
 		//dispatch(textEditorActions.open(path));
 	}
 
@@ -121,7 +118,7 @@ class Files extends Component {
 	// 	const { dispatch } = this.props;
 	// 	const { localPath, remotePath } = this.state;
 	//
-	// 	dispatch(SFTP.dispatchActions().scpDownload(remotePath, localPath, (percentage => this.setState({ percentage }))));
+	// 	dispatch(filesActions.dispatchActions().scpDownload(remotePath, localPath, (percentage => this.setState({ percentage }))));
 	// }
 
 	onUpload() {
@@ -135,8 +132,8 @@ class Files extends Component {
 
 	onRefresh() {
 		const { dispatch } = this.props;
-		dispatch(SFTP.dispatchActions().getRawFiles(this.props.pwd));
-		//dispatch(SFTP.dispatchActions().getFiles(this.props.pwd));
+		dispatch(filesActions.dispatchActions().getRawFiles(this.props.pwd));
+		//dispatch(filesActions.dispatchActions().getFiles(this.props.pwd));
 	}
 
 	onShowing() {
@@ -180,7 +177,7 @@ class Files extends Component {
 
 
 	render() {
-		const { rootFile, files, pwd, loadingState } = this.props;
+		const { rootFile, files, loadingState } = this.props;
 		const {
 			isSync, showModal, remotePath, percentage,
 			showDownloadModal, showUploaderModal, selectedFile,
@@ -270,8 +267,7 @@ class Files extends Component {
 
 function mapStateToProps(state) {
 	return {
-		...state.files,
-		...state.terminal
+		...state,
 	};
 }
 

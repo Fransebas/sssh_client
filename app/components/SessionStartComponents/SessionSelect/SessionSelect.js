@@ -8,6 +8,7 @@ import { HorizontalLayout, VerticalLayout } from '../../BuildingBlocks/GUI/Layou
 import { CIconButton } from '../../BuildingBlocks/GUI/IconButton';
 import { ClickableDiv } from '../../BuildingBlocks/GUI/ClickableDiv';
 import { Subtitle } from '../../BuildingBlocks/GUI/Subtitle';
+import { SSH_STATES } from '../../../Services/SSH/ssh.reducer';
 
 export interface SessionProps extends DispatchableComponentInterface {
 	sessions?: SessionModel[];
@@ -17,6 +18,13 @@ export interface SessionProps extends DispatchableComponentInterface {
 class SessionSelect extends React.Component<SessionProps, any> {
 
 	props: SessionProps;
+
+	constructor() {
+        super();
+        this.state = {
+            connecting : false
+        };
+    }
 
 	componentWillMount() {
 		const { dispatch } = this.props;
@@ -30,7 +38,7 @@ class SessionSelect extends React.Component<SessionProps, any> {
 
 	onNewSessionClick() {
 		const { dispatch } = this.props;
-		dispatch(ssh.dispatchActions().selectSession());
+		dispatch(ssh.dispatchActions().createSession());
 	}
 
 	onBack() {
@@ -40,8 +48,7 @@ class SessionSelect extends React.Component<SessionProps, any> {
 
 	onSessionEdited(session: SessionModel) {
 		const { dispatch } = this.props;
-		console.log('session edited', session);
-		dispatch(ssh.dispatchActions().changeSessionName(session));
+		dispatch(ssh.dispatchActions().changeSessionName(session.ID,session.Name));
 	}
 
 	onSessionDeleted(session: SessionModel) {
@@ -51,9 +58,9 @@ class SessionSelect extends React.Component<SessionProps, any> {
 	}
 
 	render() {
-		const { sessions } = this.props;
-		const { dispatch } = this.props;
-		//var session : SessionModel;
+		const { dispatch, sessions } = this.props;
+		const { connecting } = this.state;
+        //var session : SessionModel;
 
 		if (!sessions) {
 			return (
@@ -61,8 +68,9 @@ class SessionSelect extends React.Component<SessionProps, any> {
 			);
 		}
 
-		if (sessions.length === 0) {
-			dispatch(ssh.dispatchActions().selectSession());
+		if (sessions.length === 0 && !connecting) {
+		    this.setState({connecting : true})
+			dispatch(ssh.dispatchActions().createSession());
 		}
 
 		var sessionDOM: JSX.Element[] = [];

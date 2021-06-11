@@ -1,31 +1,20 @@
 // @flow
-import { createStore, applyMiddleware } from 'redux';
+import { applyMiddleware, createStore } from 'redux';
 import thunk from 'redux-thunk';
 import { createHashHistory } from 'history';
 import { routerMiddleware } from 'connected-react-router';
 import promise from 'redux-promise-middleware';
-import logger from 'redux-logger';
 import createRootReducer from '../reducers';
 import type { counterStateType } from '../reducers/types';
 import { loadingMiddleware } from './LoadingMiddleware';
-import isPromise from './LoadingMiddleware';
-
-
-export const hadToDoItMiddleware = store => next => action  => {
-	if (action.payload){
-		var nAction = {
-			...action,
-			...action.payload
-		};
-		return next(nAction);
-	}
-	return next(action);
-};
+import { hadToDoItMiddleware } from './configureStore.middleware';
+import { createLogger } from 'redux-logger';
 
 const history = createHashHistory();
 const rootReducer = createRootReducer(history);
 const router = routerMiddleware(history);
-const enhancer = applyMiddleware( loadingMiddleware, promise, hadToDoItMiddleware, thunk, router, logger);
+const enhancer = applyMiddleware( loadingMiddleware, promise, hadToDoItMiddleware, thunk, router, createLogger());
+//const enhancer = applyMiddleware( loadingMiddleware, promise, hadToDoItMiddleware, thunk, router);
 
 
 function configureStore(initialState?) {

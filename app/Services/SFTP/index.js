@@ -3,14 +3,14 @@ import { filesConstants } from './SFTP.constants';
 import { filesActions } from './SFTP.actions';
 import { CModule } from '../types';
 import { Element } from 'react';
-import ProcessStatusC from '../ProcessStatus/Components/ProcessStatus.component';
 
 import FilesComponent from "./Components/Files/Files";
 import { createStandardAction } from '../utils';
 import { filesService } from './SFTP.service';
-import { createStore } from "redux";
-import Provider from 'react-redux/es/components/Provider';
+
+import {Provider} from 'react-redux';
 import React from 'react';
+import { createStore } from '../service.store';
 
 const service = {
 	name: 'files',

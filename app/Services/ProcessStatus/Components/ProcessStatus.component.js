@@ -1,13 +1,12 @@
 import React, { Component, useState } from 'react';
 import { connect } from 'react-redux';
 import { Theme } from '../../../Themes/Themes';
-import ProcessStatus from '../index';
 import { ClickableDiv } from '../../../components/BuildingBlocks/GUI/ClickableDiv';
-import { SelectableItem } from '../../../components/BuildingBlocks/GUI/SelectableItem';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import { Layout2 } from '../../../components/BuildingBlocks/GUI/Layouts/Layout2';
 import { CIconButton } from '../../../components/BuildingBlocks/GUI/IconButton';
 import { Loading } from '../../../components/BuildingBlocks/GUI/Loading';
+import { ProcessStatusActions } from '../ProcessStatus.actions';
 
 const parentDiv = {
 	width: '100%',
@@ -115,12 +114,12 @@ class ProcessStatusC extends Component<ProcessStatusCProps, ProcessStatusCState>
 
 	componentWillMount() {
 		const { dispatch } = this.props;
-		dispatch(ProcessStatus.dispatchActions().getProcess());
+		dispatch(ProcessStatusActions.dispatchActions().getProcess());
 	}
 
 	OnRefreshClick() {
 		const { dispatch } = this.props;
-		dispatch(ProcessStatus.dispatchActions().getProcess());
+		dispatch(ProcessStatusActions.dispatchActions().getProcess());
 	}
 
 	OnRowClick(i) {

@@ -15,13 +15,14 @@ import { GotoCommand } from './Commands/goto';
 import { LanguageCommand } from './Commands/Language';
 import { Layout2 } from '../../../components/BuildingBlocks/GUI/Layouts/Layout2';
 import { TextEditorStatus } from './TextEditorStatus';
+import type { ITextEditor } from './TextEditor.interface';
 
 export interface TextEditorProps extends DispatchableComponentInterface {
 
 }
 
 
-class TextEditor extends React.Component<TextEditorProps, any> {
+class TextEditor extends React.Component<TextEditorProps, any> implements ITextEditor{
 
 	container;
 	activateFileSelector;

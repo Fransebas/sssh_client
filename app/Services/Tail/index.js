@@ -4,7 +4,7 @@ import { Element } from 'react';
 
 import TailComponent from './components/tail.component';
 import { createStore } from "redux";
-import Provider from 'react-redux/es/components/Provider';
+import {Provider} from 'react-redux';
 import FilesComponent from '../SFTP/Components/Files/Files';
 import React from 'react';
 

@@ -2,12 +2,9 @@ import { textEditorActions } from './textEditor.actions';
 import { textEditorConstants } from './textEditor.constants';
 import textEditorReducer, { initialState } from './textEditor.reducer';
 import { CModule } from '../types';
-import terminalReducer from '../Terminal/terminal.reducer';
-import { terminalConstants } from '../Terminal/terminal.constants';
-import { terminalActions } from '../Terminal/terminal.actions';
 import { Element } from 'react';
 import { Provider } from 'react-redux';
-import { createStore } from 'redux';
+import { createStore } from '../service.store';
 import React from 'react'
 
 

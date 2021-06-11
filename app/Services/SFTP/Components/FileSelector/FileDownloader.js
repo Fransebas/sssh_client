@@ -6,12 +6,11 @@ import { Input } from '../../../../components/BuildingBlocks/GUI/Input';
 import { HorizontalLayout, VerticalLayout } from '../../../../components/BuildingBlocks/GUI/Layouts/Layouts';
 import { Subtitle } from '../../../../components/BuildingBlocks/GUI/Subtitle';
 import type { ComponentInterface } from '../../../../Models/model.utils';
-import type { SessionModel } from '../../../../Models/Session';
 import { LinearLoading } from '../../../../components/BuildingBlocks/GUI/Loading';
 import { ErrorText } from '../../../../components/BuildingBlocks/GUI/ErrorText';
 import { CButton } from '../../../../components/BuildingBlocks/GUI/CButton/CButton';
-import SFTP from '../../index';
 import { Theme } from '../../../../Themes/Themes';
+import { filesActions } from '../../SFTP.actions';
 
 interface FileCreatorProps extends ComponentInterface {
 
@@ -71,7 +70,7 @@ export class FileDownloader extends React.Component<FileCreatorProps, FileCreato
 		const { dispatch, remotePath } = this.props;
 		const { path } = this.state;
 
-		dispatch(SFTP.dispatchActions().scpDownload(remotePath, path, (percentage => this.setState({ percentage }))));
+		dispatch(filesActions.dispatchActions().scpDownload(remotePath, path, (percentage => this.setState({ percentage }))));
 	}
 
 	render() {

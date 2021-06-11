@@ -13,7 +13,7 @@ import { configureStore } from '../../../store/configureStore';
 import { modulesSingleton } from '../../../NonReduxServices/Modules/Modules';
 
 export interface ValidateNewServerProps extends DispatchableComponentInterface {
-	state: string;
+    state: string;
 }
 
 export const store = configureStore({});
@@ -22,97 +22,105 @@ modulesSingleton.setStore(store);
 
 class FlowControl extends React.Component<ValidateNewServerProps, any> {
 
-	constructor(props){
-		super(props);
-		this.state = {
-			state : SSH_STATES.LOGGED_OUT,
-			waiting : false
-		};
-		console.log("store", store);
-		store.subscribe(() => {
-			console.log("store", store);
-			this.onStateChange()
-		})
-	}
+    constructor(props) {
+        super(props);
+        this.state = {
+            state: SSH_STATES.LOGGED_OUT,
+            waiting: false
+        };
+        store.subscribe(() => {
+            this.onStateChange();
+        });
+    }
 
-	onStateChange(){
-		let props = store.getState()
+    onStateChange() {
+        const { state } = this.state;
+        let props = store.getState();
 
-		const { dispatch } = store;
-		if (props.ssh.state === SSH_STATES.VALID_KEY) {
-			dispatch(ssh.dispatchActions().startConnection());
-		}
+        const { dispatch } = store;
+        if (state !== props.ssh.state && props.ssh.state === SSH_STATES.VALID_KEY) {
+            this.setState({ state: props.ssh.state, waiting: props.ssh.waiting });
+            dispatch(ssh.dispatchActions().startConnection());
+        }
 
-		this.setState({ state : props.ssh.state, waiting : props.ssh.waiting })
-	}
+        console.log("props.ssh", props.ssh);
 
-	componentWillMount() {
-		const { dispatch } = store;
+        this.setState({ state: props.ssh.state, waiting: props.ssh.waiting });
+    }
 
-		console.log('CONTEXT', this.context);
-		if (this.state.state === SSH_STATES.VALID_KEY) {
-			dispatch(ssh.dispatchActions().startConnection());
-		}
-	}
+    componentWillMount() {
+        const { dispatch } = store;
 
-	shouldComponentUpdate(nextProps, nextState) {
-		const { dispatch } = store;
-		// if (this.state.state === SSH_STATES.VALID_KEY) {
-		// 	dispatch(ssh.dispatchActions().startConnection());
-		// 	return false;
-		// }
-		return true;
-	}
+        console.log('CONTEXT', this.context);
+        if (this.state.state === SSH_STATES.VALID_KEY) {
+            dispatch(ssh.dispatchActions().startConnection());
+        }
+    }
 
-	render() {
-		var debug = true;
+    shouldComponentUpdate(nextProps, nextState) {
+        const { dispatch } = store;
+        // if (this.state.state === SSH_STATES.VALID_KEY) {
+        // 	dispatch(ssh.dispatchActions().startConnection());
+        // 	return false;
+        // }
+        return true;
+    }
+
+    render() {
+        var debug = true;
 
 
-		// if (debug)
-		// 	return (
-		// 		<ValidateNewServer hashedKey={"abc"}/>
-		// 	);
+        // if (debug)
+        // 	return (
+        // 		<ValidateNewServer hashedKey={"abc"}/>
+        // 	);
 
-		const { state, waiting } = this.state;
+        console.log("state", this.state);
 
-		switch (state) {
-			case SSH_STATES.LOGGED_OUT:
-				return (
-					<Provider store={store}>
-						<AdminMenu/>
-					</Provider>
-				);
-			case SSH_STATES.CONNECTED_WITH_SESSION:
-				return (<MainScreen/>);
-			case SSH_STATES.VALID_KEY:
-				return (
-					<Provider store={store}>
-						<Loading/>
-					</Provider>);
-			case SSH_STATES.VERIFYING:
-				return (
-					<Provider store={store}>
-						<ValidateNewServer/>
-					</Provider>
-				);
-			case SSH_STATES.INVALID_KEY:
-				return (
-					<Provider store={store}>
-						<InvalidHostKey/>
-					</Provider>
-				);
-			case SSH_STATES.CONNECTED_NO_SESSION:
-				if (waiting)
-					return (<Loading/>);
-				return (
-					<Provider store={store}>
-						<SessionSelect/>
-					</Provider>
-				);
-			default:
-				return (<p> Loading </p>);
-		}
-	}
+        const { state, waiting } = this.state;
+        switch (state) {
+            case SSH_STATES.LOGGED_OUT:
+                return (
+                    <Provider store={store}>
+                        <AdminMenu/>
+                    </Provider>
+                );
+            case SSH_STATES.CONNECTED_WITH_SESSION:
+                return (
+                    <Provider store={store}>
+                        <MainScreen store={store}/>
+                    </Provider>
+                );
+            case SSH_STATES.VALID_KEY:
+                return (
+                    <Provider store={store}>
+                        <Loading/>
+                    </Provider>);
+            case SSH_STATES.VERIFYING:
+                return (
+                    <Provider store={store}>
+                        <ValidateNewServer/>
+                    </Provider>
+                );
+            case SSH_STATES.INVALID_KEY:
+                return (
+                    <Provider store={store}>
+                        <InvalidHostKey/>
+                    </Provider>
+                );
+            case SSH_STATES.CONNECTED_NO_SESSION:
+                if (waiting)
+                    return (<Loading/>);
+                return (
+                    <Provider store={store}>
+                        <SessionSelect/>
+                    </Provider>
+                );
+            default:
+                return (<p> Loading </p>);
+        }
+
+    }
 }
 
 

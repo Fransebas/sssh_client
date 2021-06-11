@@ -1,25 +1,16 @@
 import * as React from 'react';
 import { Terminal } from 'xterm';
-import className from 'classnames';
 import './XTerm.css';
+import '../../../../node_modules/xterm/dist/xterm.css';
 import * as fit from 'xterm/lib/addons/fit/fit';
 import { connect } from 'react-redux';
-import '../../../../node_modules/xterm/dist/xterm.css';
-
-import terminal from '../../../Services/Terminal';
-
-import { sshClient } from '../../../Services/utils';
-import { erase, LogTime } from '../../../DebugUtils';
+import { sshClient } from '../../utils';
 import { IOChannelWrapper } from '../../../NonReduxServices/SSH/SSSHClient';
-import Measure from 'react-measure';
 import TerminalBar from './TerminalBar';
-import { Layout2 } from '../../../components/BuildingBlocks/GUI/Layouts/Layout2';
-
 import ResizeObserver from 'react-resize-observer';
+import { terminalActions } from '../terminal.actions';
 
 class Observer extends React.Component {
-
-
 	componentDidUpdate() {
 		const { callback } = this.props;
 		callback && callback();
@@ -46,16 +37,14 @@ class XTerm extends React.Component {
 			hasResized: false
 
 		};
-
-
 	}
 
 	applyAddon(addon) {
 		Terminal.applyAddon(addon);
 	}
 
-
 	async init() {
+
 		// TODO this only work once
 		this.sshClient = sshClient;
 		this.xterm = new Terminal({
@@ -82,25 +71,20 @@ class XTerm extends React.Component {
 			}
 		});
 
-		await this.sshClient.openChannel('terminal', (channel) => {
-			this.terminalChannel = channel;
-			this.terminalChannel.onInput((data) => {
-				this.xterm.write(data);
-			});
-		});
-		await this.sshClient.openChannel('terminal.resize', (channel) => {
-			this.resizeChannel = channel;
-			//this.onResize();
-		});
+        this.sshClient.runCommand(`/usr/local/bin/sssh_server -mode=proxy -command=Terminal -superbashID=${sshClient.id}`, (error, conn) => {
+            this.terminalChannel = conn;
+            this.terminalChannel.on("data", (data : Buffer) => {
+                this.xterm.write(data.toString());
+            });
+        });
 	}
 
-	onPWDChannel(channel: IOChannelWrapper) {
+	onPWDChannel(channel: WebSocket) {
 		const { dispatch } = this.props;
-		channel.onInput((pwd) => {
-			dispatch(terminal.dispatchActions().processPWD(pwd));
-		});
+        channel.on("message", (pwd : string) => {
+            dispatch(terminalActions.processPWD(pwd));
+        });
 	}
-
 
 
 	componentDidMount() {
@@ -108,7 +92,8 @@ class XTerm extends React.Component {
 		//this.xterm = terminalList.link('abc', this.container);
 		this.init().then();
 
-		dispatch(terminal.dispatchActions().gettingPWD((channel) => this.onPWDChannel(channel)));
+		let socket = sshClient.openChannel(sshClient.id, "Terminal/pwd");
+        this.onPWDChannel(socket);
 
 		if (this.props.addons) {
 			this.props.addons.forEach(s => {
@@ -148,7 +133,7 @@ class XTerm extends React.Component {
 		}
 		if (nextProps.command) {
 			this.onInput(nextProps.command);
-			dispatch(terminal.dispatchActions().erase());
+			dispatch(terminalActions.erase());
 			return false;
 		}
 		if (nextProps.hasOwnProperty('value') && nextProps.value != this.props.value) {
@@ -189,20 +174,21 @@ class XTerm extends React.Component {
 
 	onInput = data => {
 		this.terminalChannel && this.terminalChannel.write(data);
-		this.props.onInput && this.props.onInput(data);
+		//this.props.onInput && this.props.onInput(data);
 	};
 
 	onResize() {
 		const { height, width } = this.state;
+        const { session } = this.props;
 		// Send a message to the server that the screen has resized
 		if (this.xterm) {
-			var body = JSON.stringify({
+			let body = JSON.stringify({
 				X: width,
 				Y: height - 26,
 				Cols: this.xterm.cols,
 				Rows: this.xterm.rows
 			});
-			this.resizeChannel && this.resizeChannel.write(body);
+			this.sshClient.sendRequest(session,'Terminal/terminal/resize', body).then();
 		}
 	}
 
@@ -271,7 +257,8 @@ class XTerm extends React.Component {
 function mapStateToProps(state) {
 	return {
 		...state.terminal,
-		...state.disconnect
+		...state.disconnect,
+        ...state.ssh,
 	};
 }
 

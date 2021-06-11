@@ -62,6 +62,16 @@ export class KnownHosts {
 		return lines.map(line => HostKey.fromString(line) );
 	}
 
+    async getPublicKeysFromServer(remoteHost : string) : Promise<string[]> {
+        const output = await exec(`ssh-keyscan "${remoteHost}"`, { encoding: 'utf-8' });  // the default is 'buffer'
+        if (output === '')
+            return [];
+        let lines: string[] = output.split('\n');
+        lines = lines.filter((val) => val !== "");
+        lines = lines.filter((val) => val[0] !== "#");
+        return lines;
+    }
+
 	/**
 	 * returns a list of host/keys related to host (ip or url)
 	 **/
@@ -117,12 +127,11 @@ export class KnownHosts {
 		});
 	}
 
-
 	/**
 	 * Returns a HostKey object from a given public hostKey string and
 	 * */
 	async getHostKeyFromStr(hostKey: string) {
-		var keyfilename = await this._createTempFile(`localhost ${hostKey}`);
+		var keyfilename = await this._createTempFile(hostKey);
 		const output = await exec(`ssh-keygen -q -l -F localhost -f "${keyfilename}"`, { encoding: 'utf-8' });  // the default is 'buffer'
 		return HostKey.fromString(output);
 	}

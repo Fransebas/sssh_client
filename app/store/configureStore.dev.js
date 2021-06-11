@@ -8,7 +8,7 @@ import * as counterActions from '../actions/counter';
 import type { counterStateType } from '../reducers/types';
 import promise from 'redux-promise-middleware';
 import { loadingMiddleware } from './LoadingMiddleware';
-import { hadToDoItMiddleware } from './configureStore.prod';
+import { hadToDoItMiddleware } from './configureStore.middleware';
 
 
 const history = createHashHistory();
@@ -43,6 +43,8 @@ const configureStore = (initialState?: counterStateType) => {
 	if (process.env.NODE_ENV !== 'test') {
 		middleware.push(logger);
 	}
+
+    middleware.push(logger);
 
 	// Router Middleware
 	const router = routerMiddleware(history);

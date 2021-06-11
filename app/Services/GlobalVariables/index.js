@@ -5,7 +5,7 @@ import { CModule } from '../types';
 
 import { GlobalVariables as GlobalVariablesComponent } from "./components/GlobalVariables"
 import { createStore } from "redux";
-import Provider from 'react-redux/es/components/Provider';
+import {Provider} from 'react-redux';
 import React from 'react';
 
 export const globalVariables = {

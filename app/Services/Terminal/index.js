@@ -5,9 +5,10 @@ import { createSSSHAction, sshClient } from '../utils';
 
 import { Element } from 'react';
 import XTerm from './Components/XTerm';
-import { createStore } from "redux";
-import Provider from 'react-redux/es/components/Provider';
+import {Provider} from 'react-redux';
 import React from 'react';
+import { terminalActions } from './terminal.actions';
+import { createStore } from '../service.store';
 
 
 export class Terminal extends CModule {
@@ -59,23 +60,9 @@ export class Terminal extends CModule {
 				return state
 		}
 	}
-//
+
 	dispatchActions() {
-		return {
-			gettingPWD: (f) => createSSSHAction(f, 'terminal.pwd', sshClient, terminalConstants, 'TERM_RECEIVING_PWD', 'pwd'),
-			processPWD: (pwd) => {
-				return { type: terminalConstants.PWD_PROCESSED, pwd };
-			},
-			write: (command) => {
-				return { type: terminalConstants.NEW_COMMAND, command };
-			},
-			erase: () => {
-				return { type: terminalConstants.ERASE_COMMAND };
-			},
-			resize: () => {
-				return { type: terminalConstants.RESIZE };
-			}
-		};
+		return terminalActions;
 	}
 }
 

@@ -9,7 +9,7 @@ import { LinearLoading } from '../../../../components/BuildingBlocks/GUI/Loading
 import { ErrorText } from '../../../../components/BuildingBlocks/GUI/ErrorText';
 import { CButton } from '../../../../components/BuildingBlocks/GUI/CButton/CButton';
 import { Theme } from '../../../../Themes/Themes';
-import SFTP from '../../index';
+import { filesActions } from '../../SFTP.actions';
 
 interface FileUploaderProps extends ComponentInterface {
 
@@ -61,7 +61,7 @@ export class FileUploader extends React.Component<FileUploaderProps, FileUploade
 	onUpload(){
 		const { remotePath, localPath } = this.state;
 		const { dispatch } = this.props;
-		dispatch(SFTP.dispatchActions().scpUpload(localPath, remotePath, (percentage => this.setState({ percentage }))));
+		dispatch(filesActions.dispatchActions().scpUpload(localPath, remotePath, (percentage => this.setState({ percentage }))));
 	}
 
 	render() {

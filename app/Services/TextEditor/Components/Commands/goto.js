@@ -1,15 +1,15 @@
 import { InputManager } from '../../../../components/BuildingBlocks/CommandLine/CommandLine';
-import TextEditor from '../TextEditor';
 import { EditorCommand } from '../types';
+import type { ITextEditor } from '../TextEditor.interface';
 
 export class GotoCommand extends EditorCommand {
 
 	inputManager: InputManager;
 	dispatch;
-	editor: TextEditor;
+	editor: ITextEditor;
 	yargs;
 
-	init(dispatch, inputManager: InputManager, editor: TextEditor, yargs) {
+	init(dispatch, inputManager: InputManager, editor: ITextEditor, yargs) {
 		this.inputManager = inputManager;
 		this.dispatch = dispatch;
 		this.editor = editor;

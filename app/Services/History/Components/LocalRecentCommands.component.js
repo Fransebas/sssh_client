@@ -1,6 +1,5 @@
 import React, { Component, useState } from 'react';
 import { connect } from 'react-redux';
-import history from '../index';
 import { Theme } from '../../../Themes/Themes';
 import terminal from '../../Terminal/index';
 import { Command } from '../../../components/ComonComponents/Command';
@@ -10,6 +9,7 @@ import { Input } from '../../../components/BuildingBlocks/GUI/Input';
 import { Subtitle } from '../../../components/BuildingBlocks/GUI/Subtitle';
 import { Text } from '../../../components/BuildingBlocks/GUI/Text';
 import { ClickableDiv } from '../../../components/BuildingBlocks/GUI/ClickableDiv';
+import { recentCommandsActions } from '../recent-commands.actions';
 import './RecentCommands.css';
 
 const parentDiv = {
@@ -70,7 +70,7 @@ class LocalRecentCommands extends Component<RecentCommandsProps, RecentCommandsS
 	componentWillMount() {
 		const { dispatch } = this.props;
 
-		dispatch(history.dispatchActions().getLocalCommand());
+		dispatch(recentCommandsActions.dispatchActions().getLocalCommand());
 	}
 
 	OnCommandClick(command) {
@@ -81,7 +81,7 @@ class LocalRecentCommands extends Component<RecentCommandsProps, RecentCommandsS
 
 	OnDelete(id) {
 		const { dispatch } = this.props;
-		dispatch(history.dispatchActions().deleteLocalCommand(id));
+		dispatch(recentCommandsActions.dispatchActions().deleteLocalCommand(id));
 	}
 
 

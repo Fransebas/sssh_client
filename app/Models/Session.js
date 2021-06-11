@@ -1,6 +1,6 @@
 export interface SessionModel {
   Name: string;
-  TimeCreated: number;
-  LastConnected: number;
+  CreatedAt: number;
+  LastConnection: number;
   ID: string;
 }

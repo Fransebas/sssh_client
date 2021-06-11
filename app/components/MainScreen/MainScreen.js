@@ -1,7 +1,7 @@
 // @flow
 //require('module').globalPaths.push("/Users/fransebas/Documents/aux");
 import React, { Component } from 'react';
-import { connect } from 'react-redux';
+import { connect, Provider } from 'react-redux';
 
 import { Container, Section, Bar } from 'react-simple-resizer';
 import terminal from '../../Services/Terminal';
@@ -15,6 +15,7 @@ import { DockerAdapter } from '../DockerLayout/DockerAdapter';
 import { FlexLayoutAdapter } from '../FlexLayout/FlexLayout';
 
 import {flexLayoutSingleton} from '../../NonReduxServices/FlexLayout/FlexLayoutSingleton';
+import { store } from '../SessionStartComponents/FlowControl/FlowControl';
 
 const styleFull = {
 	height: '100%',
@@ -45,6 +46,7 @@ class MainScreen extends Component {
 	onTerminalResize() {}
 
 	render() {
+        const { store } = this.props;
 		const { height, showPlugin } = this.state;
 
 		var components = flexLayoutSingleton.getComponents();
@@ -67,16 +69,20 @@ class MainScreen extends Component {
 					// 	paper: classes.drawerPaper,
 					// }}
 				>
-					<PluginBar onHideClick={() => this.setState({ showPlugin: false })}/>
+                    <Provider store={store}>
+					    <PluginBar onHideClick={() => this.setState({ showPlugin: false })}/>
+                    </Provider>
 				</Drawer>
 
 				<div style={{
 					height: 25,
 				}}>
-					<TopBar showPluginMenu={() => {
-						this.setState({ showPlugin: true });
-					}
-					}/>
+                    <Provider store={store}>
+                        <TopBar showPluginMenu={() => {
+                            this.setState({ showPlugin: true });
+                        }
+                        }/>
+                    </Provider>
 				</div>
 
 

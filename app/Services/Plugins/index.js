@@ -22,6 +22,11 @@ export class Plugins extends CModule {
 	}
 
 	reduce(state: any, action: any): any {
+	    if (state === undefined)
+	        return {
+                loading: false,
+                plugins : []
+            };
 		switch (action.type) {
 			case Plugins.constants.PLUGINS_LOAD_PENDING:
 				return {

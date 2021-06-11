@@ -89,7 +89,6 @@ const sshReducerLoading = (state, action) => {
 
 const sshReducer = (storeStatei = initialState, action) => {
 
-
 	var storeState = {
 		...storeStatei,
 		connectionStatus : sshReducerLoading(storeStatei.connectionStatus, action)
@@ -116,11 +115,16 @@ const sshReducer = (storeStatei = initialState, action) => {
 				isConnected: action.isConnected,
 				state: SSH_STATES.CONNECTED_NO_SESSION
 			};
+        case sshConstants.DISCONNECT:
+            return {
+                ...storeState,
+                ...initialState,
+                state: SSH_STATES.LOGGED_OUT,
+            };
 		case sshConstants.SERVER_SELECTED:
 			return {
 				...storeState,
-				server: action.server
-				//state : SSH_STATES.VERIFYING
+				server: action.server,
 			};
 		case sshConstants.SSH_ADD_HOST_FULFILLED:
 			return {
@@ -128,12 +132,18 @@ const sshReducer = (storeStatei = initialState, action) => {
 				//server: action.server,
 				state: SSH_STATES.VALID_KEY
 			};
-		case sshConstants.SSH_SESSION_SELECT_FULFILLED:
+		case sshConstants.SSH_SESSION_SELECT:
 			return {
 				...storeState,
 				session: action.session,
 				state: SSH_STATES.CONNECTED_WITH_SESSION
 			};
+        case sshConstants.SSH_SESSION_SELECT_FULFILLED:
+            return {
+                ...storeState,
+                session: action.session,
+                state: SSH_STATES.CONNECTED_WITH_SESSION
+            };
 		case sshConstants.SSH_GET_SESSIONS_FULFILLED:
 			return {
 				...storeState,
@@ -158,6 +168,7 @@ const sshReducer = (storeStatei = initialState, action) => {
 				})
 			};
 		default:
+            console.log("DEFAULT");
 			return storeState;
 	}
 };

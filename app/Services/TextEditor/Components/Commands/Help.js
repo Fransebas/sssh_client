@@ -1,9 +1,7 @@
 import { InputManager } from '../../../../components/BuildingBlocks/CommandLine/CommandLine';
-import TextEditor from '../TextEditor';
-
-import TextEditorModule from '../../index';
 import { EditorCommand } from '../types';
-import { globalAPI } from '../../../../NonReduxServices/API/API';
+import type { ITextEditor } from '../TextEditor.interface';
+//import { globalAPI } from '../../../../NonReduxServices/API/API';
 
 async function showHelp(yargs) {
 	return new Promise((resolve, reject) => yargs.outputHelp(s => resolve(s)));
@@ -21,7 +19,7 @@ export class HelpCommand extends EditorCommand {
 		this.commands = commands;
 	}
 
-	init(dispatch, inputManager: InputManager, editor: TextEditor) {
+	init(dispatch, inputManager: InputManager, editor: ITextEditor) {
 		this.dispatch = dispatch;
 		this.inputManager = inputManager;
 		this.editor = editor;
@@ -47,7 +45,7 @@ export class HelpCommand extends EditorCommand {
 
 			s += "\n";
 			var r = await showHelp(programs);
-			globalAPI.sendMessage(TextEditorModule.foreignModuleConstants.MAN.DISPLAY, s + r, this.dispatch);
+			//globalAPI.sendMessage(TextEditorModule.foreignModuleConstants.MAN.DISPLAY, s + r, this.dispatch);
 		} else {
 			var commandName = programs.args[0];
 			var command = null;
@@ -80,7 +78,7 @@ export class HelpCommand extends EditorCommand {
 			//program.parse([]);
 			var r = await showHelp(program);
 
-			globalAPI.sendMessage(TextEditorModule.foreignModuleConstants.MAN.DISPLAY, r, this.dispatch);
+			//globalAPI.sendMessage(TextEditorModule.foreignModuleConstants.MAN.DISPLAY, r, this.dispatch);
 		}
 	}
 

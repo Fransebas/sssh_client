@@ -5,7 +5,7 @@ import { CIconButton } from '../../../components/BuildingBlocks/GUI/IconButton';
 import { Subtitle } from '../../../components/BuildingBlocks/GUI/Subtitle';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 
-import globalVariables from '../index'
+import { globalVariablesActions } from '../global-variables.actions';
 
 const divStyle = {
 	//height: "25px",
@@ -34,7 +34,7 @@ export class Variable extends Component {
 
 	onCheckClick() {
 		const { dispatch } = this.props;
-		dispatch(globalVariables.dispatchActions().setVar());
+		dispatch(globalVariablesActions.dispatchActions().setVar());
 	}
 
 	render(): React.ReactElement<any, string | React.JSXElementConstructor<any>> | string | number | {} | React.ReactNodeArray | React.ReactPortal | boolean | null | undefined {
@@ -83,7 +83,7 @@ export class GlobalVariables extends Component {
 
 	componentDidMount(): void {
 		const { dispatch } = this.props;
-		dispatch(globalVariables.dispatchActions().getGlobalVars());
+		dispatch(globalVariablesActions.dispatchActions().getGlobalVars());
 	}
 
 	render() {

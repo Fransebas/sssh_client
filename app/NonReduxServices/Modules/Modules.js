@@ -28,24 +28,6 @@ export class Plugin {
 
 	load() {
 
-
-		// console.log("HHHEHEHEHEHEHEHEHEHEHE", require.cache);
-		//
-		// try{
-		//
-		// 	require = (name) => {
-		// 		return require.cache[name];
-		// 	};
-		// 	var r = require("react" + plugin.path.substr(0,0));
-		// 	console.log("I guess it works");
-		// 	require = require2;
-		// } catch (e) {
-		// 	console.log("testing", e);
-		// 	require = require2;
-		// }
-		//
-		// console.log("12341234123412341243");
-
 		let require2 = global.require;
 		try {
 			var myRequire = (name) => {
@@ -102,7 +84,6 @@ function initModule(module: CModule, initialState : any, api : API) {
 }
 
 function test1(s) {
-	console.log("HHHEHEHEHEHEHEHEHEHEHE", require.cache);
 	var require2 = require;
 	try{
 
@@ -116,8 +97,6 @@ function test1(s) {
 		console.log("testing", e);
 		require = require2;
 	}
-
-	console.log("12341234123412341243");
 }
 
 function test2(s) {
@@ -232,8 +211,6 @@ export class Modules {
 				this.pluginsMap = {};
 
 				plugins.forEach((plugin: Plugin) => {
-					test1(plugin.path);
-					test2(plugin.path);
 					try {
 						var module = plugin.load();
 						this.pluginsMap[module.getName()] = module;

@@ -75,7 +75,8 @@ export default function createRootReducer(history: History) {
 		disconnect: disconnect,
 		ssh : ssh.reduce,
 		localStorage : localStorage.reduce,
-		modules : (state = {}, action) => state
+		modules : (state = {}, action) => state,
+        plugins : plugins.reduce
 	};
 	const services: CModule[] = [
 		plugins,
@@ -116,12 +117,16 @@ export default function createRootReducer(history: History) {
 		}
 	});
 
+
+
 	modulesSingleton.init(api);
 
 	services.forEach((module: CModule) => {
 		api.addModule(module);
 		modulesSingleton.initModule2(module, reducers);
 	});
+
+    api.init();
 
 	return (state, action) => {
 		return combineReducers<{}, *>(reducers)(state, action);

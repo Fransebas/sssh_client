@@ -7,7 +7,7 @@ import { Element } from 'react';
 
 import ManComponent from "./Components/Man";
 import { createStore } from "redux";
-import Provider from 'react-redux/es/components/Provider';
+import {Provider} from 'react-redux';
 import { FileSelector } from '../LocalFiles/Components/FileSelector';
 import React from 'react';
 
